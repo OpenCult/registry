@@ -1,0 +1,37 @@
+schema = "opencult/v0"
+
+[listing]
+id = "statusclear"
+name = "StatusClear"
+tagline = "Posts your WhatsApp Status in HD instead of blurry, with no ads"
+description = "WhatsApp shrinks any Status above about 1.4 Mbps to 360x640. StatusClear re-encodes your videos and photos with x264 to stay under that limit in a portrait frame, splits long videos into clips, and shares them straight to WhatsApp. Android app, plus an iPhone web app for HD+ clips."
+categories = ["video", "social"]
+license = "GPL-3.0"
+source = "https://github.com/Conqueror102/StatusClear"
+homepage = "https://statusclear.hub2.workers.dev"
+alternative_to = ["PureStatus"]
+
+[listing.charter]
+cost = "free"
+data = "disclosed"
+notes = "GPL-3.0 per the GitHub API. No account, ads, in-app purchases or tracking code (checked at 8d2fdd2). On Android everything is encoded on the phone; the optional HD+ mode uploads finished clips to the developer's server (statusclear-hd.onrender.com), which sends them back through WhatsApp. The iPhone web app is HD+ only, so it always uploads. The app reads version.json from the website once a day to announce updates; this can be turned off. Not affiliated with WhatsApp or Meta."
+
+[[access]]
+type = "web"
+url = "https://statusclear.hub2.workers.dev/app/"
+host = "Conqueror102"
+
+[[access]]
+type = "download"
+
+[[access.assets]]
+os = "android"
+arch = "arm64-v8a"
+url = "https://github.com/Conqueror102/StatusClear/releases/latest/download/StatusClear-arm64-v8a.apk"
+label = "StatusClear-arm64-v8a.apk (most phones)"
+
+[[access.assets]]
+os = "android"
+arch = "armeabi-v7a"
+url = "https://github.com/Conqueror102/StatusClear/releases/latest/download/StatusClear-armeabi-v7a.apk"
+label = "StatusClear-armeabi-v7a.apk (older 32-bit phones)"
