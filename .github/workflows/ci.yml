@@ -23,9 +23,10 @@ jobs:
             grep -q '^type = "compose"' "$dir/opencult.toml" || continue
             opencult deploy "$dir" --yes --dry-run --dir "$RUNNER_TEMP/$(basename "$dir")"
           done
-      - name: Build the index
+      - name: Build the index and publish each listing's files next to it
         run: |
           mkdir -p site
+          cp -R listings/. site/
           opencult index listings --out site/index.json
       - uses: actions/upload-pages-artifact@v5
         with:
