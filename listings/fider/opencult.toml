@@ -1,0 +1,46 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/fider). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "fider"
+name = "Fider"
+tagline = "Open-source feedback portal for collecting, discussing, and prioritizing feature requests"
+categories = ["marketing", "project-management"]
+license = "AGPL-3.0"
+source = "https://github.com/getfider/fider"
+homepage = "https://fider.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Fider on"
+required = true
+
+[env]
+BASE_URL = "https://${q.main_domain}"
+DATABASE_URL = "postgres://fider:${env.POSTGRES_PASSWORD}@db:5432/fider?sslmode=disable"
+EMAIL = "smtp"
+EMAIL_NOREPLY = "noreply@${q.main_domain}"
+EMAIL_SMTP_ENABLE_STARTTLS = "true"
+EMAIL_SMTP_HOST = "mailhog"
+EMAIL_SMTP_PASSWORD = ""
+EMAIL_SMTP_PORT = "1025"
+EMAIL_SMTP_USERNAME = ""
+JWT_SECRET = "${password:64}"
+POSTGRES_DB = "fider"
+POSTGRES_PASSWORD = "${password:32}"
+POSTGRES_USER = "fider"
+
+[[domains]]
+service = "fider"
+port = 3000
+host = "${q.main_domain}"

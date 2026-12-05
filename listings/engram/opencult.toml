@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/engram). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "engram"
+name = "Engram"
+tagline = "Persistent memory for AI coding agents — self-hosted Engram Cloud sync server with a web dashboard, backed by PostgreSQL"
+categories = ["ai", "developer-tools"]
+license = "MIT"
+source = "https://github.com/Gentleman-Programming/engram"
+homepage = ""
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Engram on"
+required = true
+
+[env]
+ENGRAM_CLOUD_ADMIN = "${password:48}"
+ENGRAM_CLOUD_ALLOWED_PROJECTS = "*"
+ENGRAM_CLOUD_TOKEN = "${password:48}"
+ENGRAM_JWT_SECRET = "${password:64}"
+
+[[domains]]
+service = "engram"
+port = 8080
+host = "${q.main_domain}"
+path = "/dashboard"

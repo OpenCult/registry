@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/openfault). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "openfault"
+name = "OpenFault"
+tagline = "Self-hosted, Sentry-compatible error tracker"
+description = "One container, SQLite inside, built for coding agents."
+categories = ["monitoring"]
+license = "MIT"
+source = "https://github.com/OpenFault/openfault"
+homepage = "https://openfault.dev"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OpenFault on"
+required = true
+
+[env]
+OPENFAULT_HOST = "${q.main_domain}"
+OPENFAULT_SETUP_TOKEN = "${password:32}"
+
+[[domains]]
+service = "openfault"
+port = 8080
+host = "${q.main_domain}"

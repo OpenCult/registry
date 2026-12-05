@@ -1,0 +1,65 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/nodelink). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "nodelink"
+name = "NodeLink"
+tagline = "Lightweight Lavalink-compatible audio server built in Node.js for Discord music bots and real-time audio systems"
+categories = ["music", "chat"]
+license = "GPL-3.0"
+source = "https://github.com/PerformanC/NodeLink"
+homepage = "https://nodelink.js.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve NodeLink on"
+required = true
+
+[env]
+NODELINK_LOGGING_FILE_ENABLED = "false"
+NODELINK_LOGGING_LEVEL = "info"
+NODELINK_METRICS_ENABLED = "false"
+NODELINK_SERVER_PASSWORD = "${password:32}"
+NODELINK_SOURCES_LOCAL_ENABLED = "false"
+
+[[domains]]
+service = "nodelink"
+port = 2333
+host = "${q.main_domain}"
+path = "/"
+
+[[mounts]]
+path = "files/README.md"
+content = """
+# NodeLink
+
+This template deploys NodeLink, a Lavalink-compatible audio server for Discord music bots and real-time audio systems.
+
+## Connection
+
+Use the deployed domain as your NodeLink/Lavalink server URL:
+
+- Host: `https://${q.main_domain}`
+- Port: `443` when connecting through the Dokploy domain
+- Password: the generated `server_password` value
+
+NodeLink exposes the `/version`, `/v4/stats`, and Lavalink-compatible WebSocket/API endpoints through the same domain.
+
+## Local Music
+
+The template creates a persistent `nodelink-local-music` volume mounted at `/app/local-music`. Set `local_source_enabled` to `true` before deployment if you want NodeLink to resolve `file:///app/local-music/...` tracks.
+
+## Metrics
+
+Set `metrics_enabled` to `true` to expose Prometheus metrics at `/v4/metrics`. Keep this disabled unless your deployment is protected and monitored.
+"""

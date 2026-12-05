@@ -1,0 +1,52 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/freescout). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "freescout"
+name = "FreeScout"
+tagline = "Free open source help desk and shared inbox system"
+description = "It's a self-hosted alternative to HelpScout, Zendesk, and similar services that allows you to manage customer communications through email and a clean web interface. FreeScout makes it easy to organize support requests, track customer conversations, and collaborate with your team."
+categories = ["communication", "email"]
+license = "AGPL-3.0"
+source = "https://github.com/freescout-helpdesk/freescout"
+homepage = "https://freescout.net/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "admin_email"
+type = "email"
+prompt = "Email for the FreeScout admin account"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve FreeScout on"
+required = true
+
+[env]
+ADMIN_EMAIL = "${q.admin_email}"
+ADMIN_FIRST_NAME = "Admin"
+ADMIN_LAST_NAME = "User"
+ADMIN_PASS = "${password:16}"
+APPLICATION_NAME = "Customer Support"
+APP_PROXY = ""
+APP_TRUSTED_PROXIES = "172.16.0.0/12,192.168.0.0/16,10.0.0.0/8"
+DB_NAME = "freescout"
+DB_PASS = "${password:16}"
+DB_USER = "freescout_user"
+MYSQL_ROOT_PASSWORD = "${password:16}"
+SITE_URL = "http://${q.main_domain}"
+
+[[domains]]
+service = "freescout"
+port = 80
+host = "${q.main_domain}"

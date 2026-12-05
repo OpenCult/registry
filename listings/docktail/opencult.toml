@@ -1,0 +1,28 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/docktail). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "docktail"
+name = "DockTail"
+tagline = "DockTail exposes Docker containers as native Tailscale Services using labels"
+description = "DockTail exposes Docker containers as native Tailscale Services using labels, with no published ports and no per-container Tailscale devices."
+categories = ["networking", "developer-tools"]
+license = "AGPL-3.0"
+source = "https://github.com/marvinvr/docktail"
+homepage = "https://docktail.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[env]
+TAILSCALE_AUTH_KEY = ""
+TAILSCALE_HOSTNAME = "docktail"
+TAILSCALE_OAUTH_CLIENT_ID = ""
+TAILSCALE_OAUTH_CLIENT_SECRET = ""
+TAILSCALE_TAGS = "tag:server"

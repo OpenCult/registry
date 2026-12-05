@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/maily). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "maily"
+name = "Maily"
+tagline = "Temporary email REST API gateway with multi-provider rotation, real-time SSE streaming, and persistent storage"
+categories = ["email", "developer-tools", "networking"]
+license = "MIT"
+source = "https://github.com/stormsia/maily"
+homepage = "https://github.com/stormsia/maily"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Maily on"
+required = true
+
+[env]
+MAILY_API_KEY = "${password:32}"
+MAILY_SECRET_KEY = ""
+
+[[domains]]
+service = "maily"
+port = 8477
+host = "${q.main_domain}"

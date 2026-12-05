@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/emby). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "emby"
+name = "Emby"
+tagline = "Emby Server is a personal media server with apps on just about every device"
+categories = ["media"]
+license = "GPL-2.0"
+source = "https://github.com/MediaBrowser/Emby"
+homepage = "https://emby.media/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "api_domain"
+type = "domain"
+prompt = "Domain to serve Emby on"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Emby on"
+required = true
+
+[[domains]]
+service = "emby"
+port = 8096
+host = "${q.main_domain}"

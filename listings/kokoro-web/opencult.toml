@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/kokoro-web). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "kokoro-web"
+name = "Kokoro Web"
+tagline = "Kokoro Web provides an interface for text-to-speech using advanced AI voice synthesis"
+description = "It allows model caching and API integration with authentication."
+categories = ["ai"]
+license = "MIT"
+source = "https://github.com/eduardolat/kokoro-web"
+homepage = "https://github.com/eduardolat/kokoro-web"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Kokoro Web on"
+required = true
+
+[env]
+KW_PUBLIC_NO_TRACK = "false"
+KW_SECRET_API_KEY = "${password:32}"
+
+[[domains]]
+service = "kokoro-web"
+port = 3000
+host = "${q.main_domain}"

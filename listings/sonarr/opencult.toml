@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/sonarr). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "sonarr"
+name = "Sonarr"
+tagline = "PVR for Usenet and BitTorrent users"
+description = "Sonarr is a PVR for Usenet and BitTorrent users — it monitors RSS feeds for new episodes of your favourite shows and grabs, sorts and renames them for your media server."
+categories = ["media", "automation"]
+license = "GPL-3.0"
+source = "https://github.com/Sonarr/Sonarr"
+homepage = "https://sonarr.tv"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Sonarr on"
+required = true
+
+[env]
+DOWNLOADS_PATH = "/path/to/downloads"
+TV_PATH = "/path/to/tv"
+
+[[domains]]
+service = "sonarr"
+port = 8989
+host = "${q.main_domain}"

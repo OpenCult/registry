@@ -1,0 +1,93 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/whatomate). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "whatomate"
+name = "Whatomate"
+tagline = "Modern, open-source WhatsApp Business Platform with real-time chat"
+description = "Modern, open-source WhatsApp Business Platform with real-time chat, chatbot automation, bulk campaigns, template management, and voice calling via Meta's Cloud API."
+categories = ["communication", "automation", "business"]
+license = "AGPL-3.0"
+source = "https://github.com/shridarpatil/whatomate"
+homepage = "https://whatomate.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Whatomate on"
+required = true
+
+[env]
+ENCRYPTION_KEY = "${password:32}"
+JWT_SECRET = "${password:64}"
+WEBHOOK_VERIFY_TOKEN = "${password:32}"
+
+[[domains]]
+service = "whatomate"
+port = 8080
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/config.toml"
+content = """
+[app]
+name = "Whatomate"
+environment = "staging"
+debug = false
+encryption_key = "${env.ENCRYPTION_KEY}"
+
+[server]
+host = "0.0.0.0"
+port = 8080
+read_timeout = 30
+write_timeout = 30
+base_path = ""
+allowed_origins = ""
+
+[database]
+host = "db"
+port = 5432
+user = "whatomate"
+password = "whatomate"
+name = "whatomate"
+ssl_mode = "disable"
+max_open_conns = 25
+max_idle_conns = 5
+conn_max_lifetime = 300
+
+[redis]
+host = "redis"
+port = 6379
+username = ""
+password = ""
+db = 0
+tls = false
+
+[jwt]
+secret = "${env.JWT_SECRET}"
+access_expiry_mins = 15
+refresh_expiry_days = 1
+
+[storage]
+type = "local"
+local_path = "./uploads"
+
+[whatsapp]
+webhook_verify_token = "${env.WEBHOOK_VERIFY_TOKEN}"
+api_version = "v24.0"
+base_url = "https://graph.facebook.com"
+
+[default_admin]
+email = "admin@admin.com"
+password = "admin"
+full_name = "Admin"
+"""

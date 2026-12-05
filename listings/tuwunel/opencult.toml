@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/tuwunel). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "tuwunel"
+name = "Tuwunel"
+tagline = "High performance Matrix homeserver written in Rust"
+description = "Official successor to conduwuit - a scalable, low-cost, enterprise-ready alternative to Synapse."
+categories = ["chat", "developer-tools"]
+license = "Apache-2.0"
+source = "https://github.com/matrix-construct/tuwunel"
+homepage = "https://tuwunel.chat"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Tuwunel on"
+required = true
+
+[env]
+TUWUNEL_REGISTRATION_TOKEN = "${password:32}"
+TUWUNEL_SERVER_NAME = "${q.main_domain}"
+
+[[domains]]
+service = "tuwunel"
+port = 6167
+host = "${q.main_domain}"

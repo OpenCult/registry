@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/honcho). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "honcho"
+name = "Honcho"
+tagline = "Open-source memory infrastructure for building stateful AI agents that understand people, agents and projects over time"
+description = "It gives agents user-centric memory, reasoning and social cognition through a FastAPI service, with a background deriver that builds representations of peers from their interactions."
+categories = ["ai", "developer-tools"]
+license = "AGPL-3.0"
+source = "https://github.com/plastic-labs/honcho"
+homepage = "https://honcho.dev"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Honcho on"
+required = true
+
+[env]
+DB_PASSWORD = "${password:32}"
+LLM_OPENAI_API_KEY = ""
+
+[[domains]]
+service = "honcho"
+port = 8000
+host = "${q.main_domain}"

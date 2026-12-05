@@ -1,0 +1,47 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/kener). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "kener"
+name = "Kener"
+tagline = "Open-source status page system for monitoring and alerting"
+description = "It provides a modern interface for tracking service uptime and sending notifications."
+categories = ["monitoring"]
+license = "MIT"
+source = "https://github.com/rajnandan1/kener"
+homepage = "https://kener.ing/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Kener on"
+required = true
+
+[[questions]]
+id = "kener_secret_key"
+type = "secret"
+prompt = "KENER_SECRET_KEY"
+required = true
+
+[env]
+DATABASE_URL = "sqlite://./database/kener.sqlite.db"
+KENER_SECRET_KEY = "${q.kener_secret_key}"
+ORIGIN = "http://localhost:3000"
+REDIS_URL = "redis://redis:6379"
+RESEND_API_KEY = ""
+RESEND_SENDER_EMAIL = ""
+TZ = "Etc/UTC"
+
+[[domains]]
+service = "kener"
+port = 3000
+host = "${q.main_domain}"

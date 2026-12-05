@@ -1,0 +1,55 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/crawlab-master). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "crawlab-master"
+name = "Crawlab"
+tagline = "Crawlab is a distributed web crawler admin platform supporting multiple programming languages and frameworks"
+description = "This template deploys the master node with MongoDB."
+categories = ["search"]
+license = "BSD-3-Clause"
+source = "https://github.com/crawlab-team/crawlab"
+homepage = "https://crawlab.cn"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License BSD-3-Clause as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve Crawlab (Master) on"
+required = true
+
+[[questions]]
+id = "mongo_username"
+type = "secret"
+prompt = "MONGO_USERNAME"
+required = true
+
+[[questions]]
+id = "mongo_password"
+type = "secret"
+prompt = "MONGO_PASSWORD"
+required = true
+
+[[questions]]
+id = "cpu_limit"
+type = "secret"
+prompt = "CPU_LIMIT"
+required = true
+
+[env]
+CPU_LIMIT = "${q.cpu_limit}"
+MONGO_PASSWORD = "${q.mongo_password}"
+MONGO_USERNAME = "${q.mongo_username}"
+
+[[domains]]
+service = "crawlab-master"
+port = 8080
+host = "${q.domain}"

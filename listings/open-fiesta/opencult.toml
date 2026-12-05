@@ -1,0 +1,61 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/open-fiesta). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "open-fiesta"
+name = "Open Fiesta"
+tagline = "Open-source AI chat and inference UI, supporting multiple backends such as OpenRouter, Gemini, and Ollama"
+categories = ["ai"]
+license = "MIT"
+source = "https://github.com/jaainil/open-fiesta"
+homepage = "https://github.com/jaainil/open-fiesta"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Open Fiesta on"
+required = true
+
+[[questions]]
+id = "gemini_api_key"
+type = "secret"
+prompt = "GEMINI_API_KEY"
+required = true
+
+[[questions]]
+id = "ollama_url"
+type = "secret"
+prompt = "OLLAMA_URL"
+required = true
+
+[[questions]]
+id = "openrouter_api_key"
+type = "secret"
+prompt = "OPENROUTER_API_KEY"
+required = true
+
+[[questions]]
+id = "unstable_inference_api_key"
+type = "secret"
+prompt = "UNSTABLE_INFERENCE_API_KEY"
+required = true
+
+[env]
+GEMINI_API_KEY = "${q.gemini_api_key}"
+OLLAMA_URL = "${q.ollama_url}"
+OPENROUTER_API_KEY = "${q.openrouter_api_key}"
+UNSTABLE_INFERENCE_API_KEY = "${q.unstable_inference_api_key}"
+
+[[domains]]
+service = "ai_fiesta"
+port = 3000
+host = "${q.main_domain}"

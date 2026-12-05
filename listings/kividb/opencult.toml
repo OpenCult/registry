@@ -1,0 +1,23 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/kividb). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "kividb"
+name = "KiviDB"
+tagline = "Redis-compatible in-memory database written in Rust, with full-text and vector search (FT.*) built in"
+categories = ["databases"]
+license = "AGPL-3.0"
+source = "https://github.com/kividbio/kividb"
+homepage = "https://kividb.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[env]
+KIVIDB_PASSWORD = "${password:32}"

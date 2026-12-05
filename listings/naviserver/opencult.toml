@@ -1,0 +1,40 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/naviserver). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "naviserver"
+name = "NaviServer"
+tagline = "A lightweight Minecraft server manager with a web interface"
+description = "A lightweight Minecraft server manager with a web interface, CLI, automatic JVM management, monitoring, and support for Vanilla, Paper, Fabric, Forge, and NeoForge."
+categories = ["games"]
+license = "MIT"
+source = "https://github.com/andre-carbajal/NaviServer"
+homepage = "https://github.com/andre-carbajal/NaviServer"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve NaviServer on"
+required = true
+
+[env]
+CURSEFORGE_API_KEY = ""
+NAVISERVER_ALLOWED_ORIGINS = ""
+NAVISERVER_CLI_TOKEN = "${password:64}"
+NAVISERVER_HOST = "0.0.0.0"
+NAVISERVER_PORT = "23008"
+NAVISERVER_SECRET_KEY = "${password:64}"
+
+[[domains]]
+service = "naviserver"
+port = 23008
+host = "${q.main_domain}"

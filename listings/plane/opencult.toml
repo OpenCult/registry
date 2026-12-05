@@ -1,0 +1,73 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/plane). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "plane"
+name = "Plane"
+tagline = "Project management tool and an open-source alternative to Jira and Asana"
+categories = ["productivity", "project-management"]
+license = "AGPL-3.0"
+source = "https://github.com/makeplane/plane"
+homepage = "https://plane.so"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Plane on"
+required = true
+
+[env]
+# = "==== App runtime ====="
+AMQP_URL = "amqp://plane:${env.RABBITMQ_PASSWORD}@plane-mq:5672/plane"
+API_BASE_URL = "http://plane-api:8000"
+API_KEY_RATE_LIMIT = "60/minute"
+APP_DOMAIN = "${q.main_domain}"
+APP_RELEASE = "v1.3.1"
+AWS_ACCESS_KEY_ID = "access-key"
+AWS_REGION = ""
+AWS_S3_BUCKET_NAME = "uploads"
+AWS_S3_ENDPOINT_URL = "http://plane-minio:9000"
+AWS_SECRET_ACCESS_KEY = "${password:32}"
+CORS_ALLOWED_ORIGINS = "https://${q.main_domain}"
+DATABASE_URL = "postgresql://plane:${env.POSTGRES_PASSWORD}@plane-db:5432/plane"
+DEBUG = "0"
+FILE_SIZE_LIMIT = "5242880"
+GUNICORN_WORKERS = "1"
+LIVE_SERVER_SECRET_KEY = "${base64:48}"
+MINIO_ENDPOINT_SSL = "0"
+PGDATA = "/var/lib/postgresql/data"
+PGDATABASE = "plane"
+PGHOST = "plane-db"
+POSTGRES_DB = "plane"
+POSTGRES_PASSWORD = "${password:32}"
+POSTGRES_PORT = "5432"
+POSTGRES_USER = "plane"
+RABBITMQ_HOST = "plane-mq"
+RABBITMQ_PASSWORD = "${password:32}"
+RABBITMQ_PORT = "5672"
+RABBITMQ_USER = "plane"
+RABBITMQ_VHOST = "plane"
+REDIS_HOST = "plane-redis"
+REDIS_PORT = "6379"
+REDIS_URL = "redis://plane-redis:6379/"
+SECRET_KEY = "${base64:48}"
+SITE_ADDRESS = ":80"
+TRUSTED_PROXIES = "private_ranges"
+USE_MINIO = "1"
+WEBHOOK_ALLOWED_HOSTS = ""
+WEBHOOK_ALLOWED_IPS = ""
+WEB_URL = "https://${q.main_domain}"
+
+[[domains]]
+service = "proxy"
+port = 80
+host = "${q.main_domain}"

@@ -1,0 +1,47 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/ezbookkeeping). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "ezbookkeeping"
+name = "EZBookkeeping"
+tagline = "Self-hosted bookkeeping application that helps you manage your personal and business finances"
+description = "It provides features for tracking income, expenses, accounts, and generating financial reports."
+categories = ["finance"]
+license = "MIT"
+source = "https://github.com/mayswind/ezbookkeeping"
+homepage = "https://github.com/mayswind/ezbookkeeping"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve EZBookkeeping on"
+required = true
+
+[env]
+EBK_DATABASE_HOST = "mysql:3306"
+EBK_DATABASE_NAME = "ezbookkeeping"
+EBK_DATABASE_PASSWD = "${password:32}"
+EBK_DATABASE_TYPE = "mysql"
+EBK_DATABASE_USER = "ezbookkeeping"
+EBK_LOG_MODE = "file"
+EBK_SECURITY_SECRET_KEY = "${password:64}"
+EBK_SERVER_DOMAIN = "${q.main_domain}"
+EBK_SERVER_ENABLE_GZIP = "true"
+MYSQL_DATABASE = "${env.EBK_DATABASE_NAME}"
+MYSQL_PASSWORD = "${env.EBK_DATABASE_PASSWD}"
+MYSQL_ROOT_PASSWORD = "${password:32}"
+MYSQL_USER = "${env.EBK_DATABASE_USER}"
+
+[[domains]]
+service = "ezbookkeeping"
+port = 8080
+host = "${q.main_domain}"

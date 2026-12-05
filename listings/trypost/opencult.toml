@@ -1,0 +1,50 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/trypost). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "trypost"
+name = "TryPost"
+tagline = "Open source social media scheduler with team workspaces"
+description = "TryPost is an open source social media scheduler with team workspaces, a post composer, publishing queues, analytics, a REST API, and MCP tools."
+categories = ["social", "marketing", "calendar"]
+license = "AGPL-3.0"
+source = "https://github.com/trypostit/trypost"
+homepage = "https://trypost.it"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve TryPost on"
+required = true
+
+[env]
+APP_KEY = "base64:${env.APP_KEY_VALUE}"
+APP_KEY_VALUE = "${base64:32}"
+APP_URL = "http://${q.main_domain}"
+DB_PASSWORD = "${password:48}"
+INITIAL_USER_EMAIL = "admin@example.com"
+INITIAL_USER_NAME = "Administrator"
+INITIAL_USER_PASSWORD = "${password:32}"
+MAIL_MAILER = "log"
+REDIS_PASSWORD = "${password:48}"
+REVERB_APP_ID = "${uuid}"
+REVERB_APP_KEY = "${hex:32}"
+REVERB_APP_SECRET = "${password:64}"
+SESSION_SECURE_COOKIE = "false"
+TRYPOST_HOST = "${q.main_domain}"
+TRYPOST_PUBLIC_PORT = "80"
+TRYPOST_PUBLIC_SCHEME = "http"
+
+[[domains]]
+service = "trypost"
+port = 80
+host = "${q.main_domain}"

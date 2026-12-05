@@ -1,0 +1,31 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/cookie-cloud). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "cookie-cloud"
+name = "CookieCloud"
+tagline = "CookieCloud lets you sync and manage browser cookies across devices securely using a self-hosted backend"
+categories = ["file-sharing", "security"]
+license = "GPL-3.0"
+source = "https://github.com/easychen/cookiecloud"
+homepage = "https://github.com/easychen/cookiecloud"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve CookieCloud on"
+required = true
+
+[[domains]]
+service = "cookiecloud"
+port = 8088
+host = "${q.main_domain}"

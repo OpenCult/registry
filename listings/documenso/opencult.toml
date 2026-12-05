@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/documenso). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "documenso"
+name = "Documenso"
+tagline = "Open source alternative to DocuSign for signing documents digitally"
+categories = ["documents"]
+license = "AGPL-3.0"
+source = "https://github.com/documenso/documenso"
+homepage = "https://documenso.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Documenso on"
+required = true
+
+[env]
+DOCUMENSO_HOST = "${q.main_domain}"
+DOCUMENSO_PORT = "3000"
+NEXTAUTH_SECRET = "${base64:32}"
+NEXT_PRIVATE_ENCRYPTION_KEY = "${password:32}"
+NEXT_PRIVATE_ENCRYPTION_SECONDARY_KEY = "${password:64}"
+
+[[domains]]
+service = "documenso"
+port = 3000
+host = "${q.main_domain}"

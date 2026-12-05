@@ -1,0 +1,31 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/beszel). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "beszel"
+name = "Beszel"
+tagline = "A lightweight server monitoring hub with historical data, docker stats, and alerts"
+categories = ["monitoring", "developer-tools"]
+license = "MIT"
+source = "https://github.com/henrygd/beszel"
+homepage = "https://beszel.dev"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Beszel on"
+required = true
+
+[[domains]]
+service = "beszel"
+port = 8090
+host = "${q.main_domain}"

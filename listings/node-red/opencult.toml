@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/node-red). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "node-red"
+name = "Node-RED"
+tagline = "Flow-based programming tool for wiring together hardware devices, APIs and online services"
+description = "Node-RED is a flow-based programming tool for wiring together hardware devices, APIs and online services — drag nodes onto a canvas, connect them, and deploy automations for your smart home, MQTT devices and webhooks."
+categories = ["automation", "home-automation"]
+license = "Apache-2.0"
+source = "https://github.com/node-red/node-red"
+homepage = "https://nodered.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Node-RED on"
+required = true
+
+[[domains]]
+service = "node-red"
+port = 1880
+host = "${q.main_domain}"

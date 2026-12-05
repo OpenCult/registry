@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/wallos). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "wallos"
+name = "Wallos"
+tagline = "Self-hosted subscription tracking application that helps you manage and monitor your subscriptions"
+description = "Wallos is a self-hosted subscription tracking application that helps you manage and monitor your subscriptions, providing insights into your spending habits."
+categories = ["finance"]
+license = "GPL-3.0"
+source = "https://github.com/ellite/wallos"
+homepage = "https://wallosapp.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Wallos on"
+required = true
+
+[[domains]]
+service = "wallos"
+port = 80
+host = "${q.main_domain}"

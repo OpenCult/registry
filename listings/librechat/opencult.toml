@@ -1,0 +1,86 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/librechat). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "librechat"
+name = "LibreChat"
+tagline = "Ultimate open-source app for all your AI conversations"
+description = "LibreChat is the ultimate open-source app for all your AI conversations, fully customizable and compatible with any AI provider (Openai, Ollama, Google etc.) — all in one sleek interface."
+categories = ["ai"]
+license = "MIT"
+source = "https://github.com/danny-avila/librechat"
+homepage = "https://librechat.ai"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve LibreChat on"
+required = true
+
+[env]
+ALLOW_EMAIL_LOGIN = "true"
+ALLOW_REGISTRATION = "false"
+ALLOW_SOCIAL_LOGIN = "false"
+ANTHROPIC_API_KEY = ""
+APP_TITLE = "LibreChat"
+CHUNK_OVERLAP = "100"
+CHUNK_SIZE = "1500"
+CREDS_IV = "e2341419ec3dd3d19b13a1a87fafcbfb"
+CREDS_KEY = "f34be427ebb29de8d88c107a71546019685ed8b241d8f2ed00c3df97ad2566f0"
+CUSTOM_FOOTER = "Made with ❤️ by LibreChat"
+DOMAIN_CLIENT = "https://${q.main_domain}"
+DOMAIN_SERVER = "https://${q.main_domain}"
+EMBEDDINGS_MODEL = "text-embedding-3-small"
+EMBEDDINGS_PROVIDER = "openai"
+GOOGLE_KEY = ""
+HOST = "0.0.0.0"
+JWT_REFRESH_SECRET = "${password:64}"
+JWT_SECRET = "${password:64}"
+MEILI_MASTER_KEY = "${password:32}"
+MONGO_PASSWORD = "${password:16}"
+OPENAI_API_KEY = ""
+OPENROUTER_KEY = ""
+PORT = "3080"
+POSTGRES_DB = "librechat_db"
+POSTGRES_PASSWORD = "${password:16}"
+POSTGRES_USER = "librechat_user"
+RAG_GOOGLE_API_KEY = ""
+RAG_OPENAI_API_KEY = ""
+
+[[domains]]
+service = "librechat"
+port = 3080
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/librechat.yaml"
+content = """
+### librechat.yaml configs ###
+
+version: 1.2.8
+cache: true
+endpoints:
+  custom:
+    - name: "OpenRouter"
+      apiKey: "${env.OPENROUTER_KEY}"
+      baseURL: "https://openrouter.ai/api/v1"
+      models:
+        default: ["meta-llama/llama-3.3-70b-instruct:free"]
+        fetch: true
+      titleConvo: true
+      titleModel: "current_model"
+      summarize: false
+      summaryModel: "current_model"
+      forcePrompt: false
+      dropParams: ["stop"]
+      modelDisplayLabel: "OpenRouter"
+"""

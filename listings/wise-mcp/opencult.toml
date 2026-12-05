@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/wise-mcp). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "wise-mcp"
+name = "Wise MCP (unofficial)"
+tagline = "Self-hosted MCP connector that lets Claude and ChatGPT read your Wise balances"
+description = "Self-hosted MCP connector that lets Claude and ChatGPT read your Wise balances, card payments and transfers, and prepare transfers you approve twice."
+categories = ["ai", "mcp", "finance"]
+license = "MIT"
+source = "https://github.com/BlanketByte/wise-mcp"
+homepage = "https://blanketbyte.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Wise MCP (unofficial) on"
+required = true
+
+[env]
+ALLOWED_WISE_USERS = ""
+PUBLIC_URL = "https://${q.main_domain}"
+TOKEN_ENCRYPTION_KEY = "${password:48}"
+WRITES_ENABLED = "true"
+
+[[domains]]
+service = "wise-mcp"
+port = 3000
+host = "${q.main_domain}"

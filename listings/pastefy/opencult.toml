@@ -1,0 +1,59 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/pastefy). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "pastefy"
+name = "Pastefy"
+tagline = "Open-source pastebin with support for syntax highlighting and OAuth2 authentication"
+categories = ["developer-tools", "file-sharing", "productivity", "identity"]
+license = "MIT"
+source = "https://github.com/interaapps/pastefy"
+homepage = "https://pastefy.app"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Pastefy on"
+required = true
+
+[env]
+DB_NAME = "pastefy"
+DB_PASSWORD = "${password:32}"
+DB_ROOT_PASSWORD = "${password:32}"
+DB_USER = "pastefy"
+HTTP_SERVER_CORS = "*"
+OAUTH2_DISCORD_CLIENT_ID = "${env.OAUTH2_DISCORD_CLIENT_ID_VALUE} # Discord API Key (optional)"
+OAUTH2_DISCORD_CLIENT_ID_VALUE = "NONE"
+OAUTH2_DISCORD_CLIENT_SECRET = "${env.OAUTH2_DISCORD_CLIENT_SECRET_VALUE} # Discord API Secret (optional)"
+OAUTH2_DISCORD_CLIENT_SECRET_VALUE = ""
+OAUTH2_GITHUB_CLIENT_ID = "${env.OAUTH2_GITHUB_CLIENT_ID_VALUE} # GitHub API Key (optional)"
+OAUTH2_GITHUB_CLIENT_ID_VALUE = "NONE"
+OAUTH2_GITHUB_CLIENT_SECRET = "${env.OAUTH2_GITHUB_CLIENT_SECRET_VALUE} # GitHub API Secret (optional)"
+OAUTH2_GITHUB_CLIENT_SECRET_VALUE = ""
+OAUTH2_GOOGLE_CLIENT_ID = "${env.OAUTH2_GOOGLE_CLIENT_ID_VALUE} # Google API Key (optional)"
+OAUTH2_GOOGLE_CLIENT_ID_VALUE = "NONE"
+OAUTH2_GOOGLE_CLIENT_SECRET = "${env.OAUTH2_GOOGLE_CLIENT_SECRET_VALUE} # Google API Secret (optional)"
+OAUTH2_GOOGLE_CLIENT_SECRET_VALUE = ""
+OAUTH2_INTERAAPPS_CLIENT_ID = "${env.OAUTH2_INTERAAPPS_CLIENT_ID_VALUE} # Interaapps API Key (optional)"
+OAUTH2_INTERAAPPS_CLIENT_ID_VALUE = "NONE"
+OAUTH2_INTERAAPPS_CLIENT_SECRET = "${env.OAUTH2_INTERAAPPS_CLIENT_SECRET_VALUE} # Interaapps API Secret (optional)"
+OAUTH2_INTERAAPPS_CLIENT_SECRET_VALUE = ""
+OAUTH2_TWITCH_CLIENT_ID = "${env.OAUTH2_TWITCH_CLIENT_ID_VALUE} # Twitch API Key (optional)"
+OAUTH2_TWITCH_CLIENT_ID_VALUE = "NONE"
+OAUTH2_TWITCH_CLIENT_SECRET = "${env.OAUTH2_TWITCH_CLIENT_SECRET_VALUE} # Twitch API Secret (optional)"
+OAUTH2_TWITCH_CLIENT_SECRET_VALUE = ""
+SERVER_NAME = "https://${q.main_domain}"
+
+[[domains]]
+service = "pastefy"
+port = 80
+host = "${q.main_domain}"

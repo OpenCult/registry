@@ -1,0 +1,84 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/registry). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "registry"
+name = "Docker Registry"
+tagline = "Distribution implementation for storing and distributing of Docker container images and artifacts"
+categories = ["developer-tools"]
+license = "Apache-2.0"
+source = "https://github.com/distribution/distribution"
+homepage = "https://hub.docker.com/_/registry"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Docker Registry on"
+required = true
+
+[[questions]]
+id = "username"
+type = "text"
+prompt = "Username for the Docker Registry admin account"
+default = "admin"
+
+[env]
+PASSWORD = "${password:32}"
+USERNAME = "${q.username}"
+
+[[domains]]
+service = "registry"
+port = 5000
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/./config.yml"
+content = """
+version: 0.1
+
+log:
+  fields:
+    service: registry
+storage:
+  cache:
+    blobdescriptor: inmemory
+  filesystem:
+    rootdirectory: /var/lib/registry
+http:
+  addr: :5000
+  headers:
+    X-Content-Type-Options: [nosniff]
+health:
+  storagedriver:
+    enabled: true
+    interval: 10s
+    threshold: 3
+"""
+
+[[mounts]]
+path = "files/./entrypoint.sh"
+content = """
+#!/usr/bin/env sh
+
+set -e 
+
+if [ -z "$USERNAME" ] || [ -z "$PASSWORD" ]; then
+    echo "Error: USERNAME and PASSWORD environment variables must be set"
+    exit 1
+fi
+
+apk add --no-cache apache2-utils
+mkdir -p "$(dirname "$REGISTRY_AUTH_HTPASSWD_PATH")"
+chmod 755 "$(dirname "$REGISTRY_AUTH_HTPASSWD_PATH")"
+htpasswd -Bbc "$REGISTRY_AUTH_HTPASSWD_PATH" "$USERNAME" "$PASSWORD"
+registry serve /etc/docker/registry/config.yml
+"""

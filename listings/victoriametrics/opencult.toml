@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/victoriametrics). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "victoriametrics"
+name = "VictoriaMetrics"
+tagline = "Fast, cost-effective, and scalable monitoring solution and time series database"
+description = "It is a drop-in replacement for Prometheus."
+categories = ["monitoring", "databases"]
+license = "Apache-2.0"
+source = "https://github.com/VictoriaMetrics/VictoriaMetrics"
+homepage = "https://victoriametrics.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve VictoriaMetrics on"
+required = true
+
+[env]
+RETENTION_PERIOD = "90d"
+
+[[domains]]
+service = "victoriametrics"
+port = 8428
+host = "${q.main_domain}"

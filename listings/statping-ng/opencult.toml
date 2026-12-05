@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/statping-ng). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "statping-ng"
+name = "Statping-NG"
+tagline = "Easy-to-use status page for monitoring websites and applications with beautiful metrics, analytics, and health checks"
+categories = ["monitoring"]
+license = "GPL-3.0"
+source = "https://github.com/adamboutcher/statping-ng"
+homepage = "https://statping-ng.github.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Statping-NG on"
+required = true
+
+[env]
+DB_CONN = "sqlite"
+TZ = "UTC"
+
+[[domains]]
+service = "statping-ng"
+port = 8080
+host = "${q.main_domain}"

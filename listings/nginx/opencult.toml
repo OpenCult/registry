@@ -1,0 +1,31 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/nginx). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "nginx"
+name = "Nginx"
+tagline = "High-performance web server and reverse proxy"
+categories = ["networking"]
+license = "BSD-2-Clause"
+source = "https://github.com/nginx/nginx"
+homepage = "https://nginx.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License BSD-2-Clause as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Nginx on"
+required = true
+
+[[domains]]
+service = "nginx"
+port = 80
+host = "${q.main_domain}"

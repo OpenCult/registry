@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/flaresolverr). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "flaresolverr"
+name = "FlareSolverr"
+tagline = "Proxy server to bypass Cloudflare and DDoS-GUARD protection"
+categories = ["networking"]
+license = "MIT"
+source = "https://github.com/FlareSolverr/FlareSolverr"
+homepage = "https://github.com/FlareSolverr/FlareSolverr"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve FlareSolverr on"
+required = true
+
+[env]
+CAPTCHA_SOLVER = "none"
+LOG_HTML = "false"
+LOG_LEVEL = "info"
+TZ = "Europe/London"
+
+[[domains]]
+service = "flaresolverr"
+port = 8191
+host = "${q.main_domain}"

@@ -1,0 +1,42 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/bdr). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "bdr"
+name = "BDR Self-Hosted"
+tagline = "Open source backup and disaster recovery platform"
+description = "BDR Self-Hosted is an open source backup and disaster recovery platform: a single control plane with a web panel, agents for Linux, Windows and macOS, and client-side encrypted file backups powered by Kopia. It also runs native SQL Server and PostgreSQL backups and verifies that restore points are recoverable."
+categories = ["backup", "storage"]
+license = "Apache-2.0"
+source = "https://github.com/juansoler/bdr"
+homepage = "https://juansoler.github.io/bdr/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve BDR Self-Hosted on"
+required = true
+
+[env]
+BDR_ADMIN_TOKEN = "${hex:32}"
+BDR_AGENT_PORT = "8443"
+BDR_KOPIA_CONTROL_PASSWORD = "${hex:32}"
+BDR_KOPIA_PASSWORD = "${hex:32}"
+BDR_KOPIA_PORT = "51515"
+BDR_PUBLIC_HOST = "${q.main_domain}"
+BDR_PUBLIC_URL = "https://${q.main_domain}"
+BDR_SECRET_KEY = "${base64:32}"
+
+[[domains]]
+service = "bdr"
+port = 8080
+host = "${q.main_domain}"

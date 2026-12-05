@@ -1,0 +1,41 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/pulse). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "pulse"
+name = "Pulse"
+tagline = "A responsive monitoring platform for Proxmox VE, PBS, and Docker with real-time metrics across nodes and containers"
+categories = ["monitoring", "developer-tools"]
+license = "MIT"
+source = "https://github.com/rcourtman/Pulse"
+homepage = "https://pulserelay.pro/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Pulse on"
+required = true
+
+[[questions]]
+id = "pulse_auth_user"
+type = "text"
+prompt = "Username for the Pulse admin account"
+default = "admin"
+
+[env]
+PULSE_AUTH_PASS = "${password:32}"
+PULSE_AUTH_USER = "${q.pulse_auth_user}"
+
+[[domains]]
+service = "pulse"
+port = 7655
+host = "${q.main_domain}"

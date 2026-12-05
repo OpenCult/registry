@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/openlmnp). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "openlmnp"
+name = "OpenLMNP"
+tagline = "Self-hosted accounting for French furnished rentals (LMNP)"
+description = "Self-hosted accounting for French furnished rentals (LMNP): depreciation schedules, ready-to-file 2031/2033 tax forms, FEC export and Airbnb CSV import."
+categories = ["finance", "business"]
+license = "AGPL-3.0"
+source = "https://github.com/manganate006/openlmnp"
+homepage = "https://openlmnp.fr"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OpenLMNP on"
+required = true
+
+[env]
+OPENLMNP_HOST = "${q.main_domain}"
+
+[[domains]]
+service = "openlmnp"
+port = 8000
+host = "${q.main_domain}"

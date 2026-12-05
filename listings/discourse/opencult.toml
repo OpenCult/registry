@@ -1,0 +1,43 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/discourse). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "discourse"
+name = "Discourse"
+tagline = "Forum software for running online communities"
+categories = ["social"]
+license = "GPL-2.0"
+source = "https://github.com/discourse/discourse"
+homepage = "https://www.discourse.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "admin_email"
+type = "email"
+prompt = "Email for the Discourse admin account"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Discourse on"
+required = true
+
+[env]
+DISCOURSE_ADMIN_EMAIL = "${q.admin_email}"
+DISCOURSE_HOST = "${q.main_domain}"
+POSTGRES_PASSWORD = "${password:32}"
+REDIS_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "discourse-app"
+port = 80
+host = "${q.main_domain}"

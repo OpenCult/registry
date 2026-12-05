@@ -1,0 +1,53 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/arche). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "arche"
+name = "Arche"
+tagline = "Self-hosted AI workspace platform that spawns per-user OpenCode coding containers backed by a shared Knowledge Base"
+description = "Requires the `arche-internal` external Docker network and `/opt/arche/{kb-content,kb-config,users}` directories on the host before deploy. Images are linux/amd64 by default; override `ARCHE_WEB_IMAGE` and `ARCHE_WORKSPACE_IMAGE` to the `-arm64` tag variants for ARM64 hosts."
+categories = ["ai", "developer-tools", "office"]
+license = "Apache-2.0"
+source = "https://github.com/peaberry-studio/arche"
+homepage = "https://github.com/peaberry-studio/arche"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Arche on"
+required = true
+
+[[questions]]
+id = "seed_admin_email"
+type = "email"
+prompt = "Email for the Arche admin account"
+required = true
+
+[env]
+ARCHE_CONNECTOR_OAUTH_STATE_SECRET = "${base64:32}"
+ARCHE_DOMAIN = "${q.main_domain}"
+ARCHE_ENCRYPTION_KEY = "${base64:32}"
+ARCHE_GATEWAY_TOKEN_SECRET = "${base64:32}"
+ARCHE_INTERNAL_TOKEN = "${base64:32}"
+ARCHE_SEED_ADMIN_EMAIL = "${q.seed_admin_email}"
+ARCHE_SEED_ADMIN_PASSWORD = "${password:16}"
+ARCHE_SEED_ADMIN_SLUG = "admin"
+ARCHE_SESSION_PEPPER = "${base64:32}"
+ARCHE_WEB_IMAGE = "ghcr.io/peaberry-studio/arche/web:latest"
+ARCHE_WORKSPACE_IMAGE = "ghcr.io/peaberry-studio/arche/workspace:latest"
+OPENCODE_NETWORK = ""
+POSTGRES_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "web"
+port = 3000
+host = "${q.main_domain}"

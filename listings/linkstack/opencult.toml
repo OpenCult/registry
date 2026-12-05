@@ -1,0 +1,47 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/linkstack). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "linkstack"
+name = "LinkStack"
+tagline = "Open-source link-in-bio platform for sharing multiple links using a customizable landing page"
+categories = ["cms", "developer-tools"]
+license = "AGPL-3.0"
+source = "https://github.com/linkstackorg/linkstack"
+homepage = "https://linkstack.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "admin_email"
+type = "email"
+prompt = "Email for the LinkStack admin account"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve LinkStack on"
+required = true
+
+[env]
+HTTPS_SERVER_NAME = "${q.main_domain}"
+HTTP_SERVER_NAME = "${q.main_domain}"
+LOG_LEVEL = "info"
+MYSQL_ROOT_PASSWORD = "${password:32}"
+PHP_MEMORY_LIMIT = "256M"
+SERVER_ADMIN = "${q.admin_email}"
+TZ = "Europe/Berlin"
+UPLOAD_MAX_FILESIZE = "8M"
+
+[[domains]]
+service = "linkstack"
+port = 80
+host = "${q.main_domain}"

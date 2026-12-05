@@ -1,0 +1,55 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/seaweedfs). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "seaweedfs"
+name = "SeaweedFS"
+tagline = "Fast distributed storage system for blobs, objects, and files"
+description = "Features S3-compatible API, POSIX FUSE mount, and WebDAV support."
+categories = ["storage"]
+license = "Apache-2.0"
+source = "https://github.com/seaweedfs/seaweedfs"
+homepage = "https://seaweedfs.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve SeaweedFS on"
+required = true
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve SeaweedFS on"
+required = true
+
+[env]
+FILER_DOMAIN = "filer.${q.domain}"
+MASTER_DOMAIN = "master.${q.domain}"
+S3_ACCESS_KEY = "admin"
+S3_DOMAIN = "s3.${q.domain}"
+S3_SECRET_KEY = "${password:16}"
+
+[[domains]]
+service = "filer"
+port = 8888
+host = "${env.FILER_DOMAIN}"
+
+[[domains]]
+service = "master"
+port = 9333
+host = "${env.MASTER_DOMAIN}"
+
+[[domains]]
+service = "s3"
+port = 8333
+host = "${env.S3_DOMAIN}"

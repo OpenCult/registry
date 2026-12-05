@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/lfsx). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "lfsx"
+name = "LFSX"
+tagline = "Self-hosted Git LFS server that keeps large binaries off your forge's metered storage"
+categories = ["git-hosting", "developer-tools", "storage"]
+license = "MPL-2.0"
+source = "https://github.com/FerrLabs/LFSX"
+homepage = "https://lfsx.dev"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MPL-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve LFSX on"
+required = true
+
+[env]
+LFSX_AUTH = "github"
+LFSX_PUBLIC_URL = "https://${q.main_domain}"
+
+[[domains]]
+service = "lfsx"
+port = 8080
+host = "${q.main_domain}"

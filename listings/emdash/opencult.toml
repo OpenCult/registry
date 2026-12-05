@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/emdash). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "emdash"
+name = "EmDash"
+tagline = "Astro-native CMS with a visual editor, structured content, media library, and passkey authentication"
+description = "This template builds the official blog site with persistent SQLite and local media storage."
+categories = ["cms", "blogging"]
+license = "MIT"
+source = "https://github.com/emdash-cms/emdash"
+homepage = "https://emdashcms.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve EmDash on"
+required = true
+
+[env]
+EMDASH_ENCRYPTION_KEY = ""
+EMDASH_SITE_URL = "https://${q.main_domain}"
+
+[[domains]]
+service = "emdash"
+port = 4321
+host = "${q.main_domain}"

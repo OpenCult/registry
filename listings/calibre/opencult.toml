@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/calibre). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "calibre"
+name = "Calibre"
+tagline = "Comprehensive e-book management tool designed to organize, convert, and read your e-book collection"
+description = "It supports most of the major e-book formats and is compatible with various e-book reader devices."
+categories = ["documents", "e-commerce"]
+license = "GPL-3.0"
+source = "https://github.com/kovidgoyal/calibre"
+homepage = "https://calibre-ebook.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Calibre on"
+required = true
+
+[env]
+PASSWORD = "${password:16}"
+
+[[domains]]
+service = "calibre"
+port = 8080
+host = "${q.main_domain}"

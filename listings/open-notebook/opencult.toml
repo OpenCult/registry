@@ -1,0 +1,53 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/open_notebook). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "open-notebook"
+name = "Open Notebook"
+tagline = "Open Notebook with SurrealDB for data storage and AI-powered features"
+categories = ["developer-tools", "ai", "databases"]
+license = "MIT"
+source = "https://github.com/lfnovo/open_notebook"
+homepage = "https://www.open-notebook.ai/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Open Notebook on"
+required = true
+
+[env]
+OPEN_NOTEBOOK_PORT = "8502"
+SURREALDB_PORT = "8000"
+SURREAL_DATABASE = "staging"
+SURREAL_NAMESPACE = "open_notebook"
+SURREAL_PASSWORD = "root"
+SURREAL_URL = "ws://surrealdb:8000/rpc"
+SURREAL_USER = "root"
+
+[[domains]]
+service = "surrealdb"
+port = 8000
+host = "surrealdb-${q.main_domain}"
+
+[[domains]]
+service = "open_notebook"
+port = 8502
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/files/surreal_data"
+content = ""
+
+[[mounts]]
+path = "files/files/notebook_data"
+content = ""

@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/code-server). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "code-server"
+name = "code-server"
+tagline = "Version of VS Code that runs in your browser"
+categories = ["developer-tools"]
+license = "MIT"
+source = "https://github.com/coder/code-server"
+homepage = "https://coder.com/docs/code-server"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve code-server on"
+required = true
+
+[env]
+PASSWORD = "${password:32}"
+TZ = "UTC"
+
+[[domains]]
+service = "code-server"
+port = 8080
+host = "${q.main_domain}"

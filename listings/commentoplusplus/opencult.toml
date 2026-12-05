@@ -1,0 +1,46 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/commentoplusplus). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "commentoplusplus"
+name = "Commento++"
+tagline = "Free, open-source application designed to provide a fast"
+description = "Commento++ is a free, open-source application designed to provide a fast, lightweight comments box that you can embed in your static website. It offers features like Markdown support, Disqus import, voting, automated spam detection, moderation tools, sticky comments, thread locking, and OAuth login."
+categories = ["social", "cms"]
+license = "MIT"
+source = "https://github.com/souramoo/commentoplusplus"
+homepage = "https://commento.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve Commento++ on"
+required = true
+
+[[questions]]
+id = "postgres_password"
+type = "secret"
+prompt = "POSTGRES_PASSWORD"
+required = true
+
+[env]
+COMMENTO_ENABLE_WILDCARDS = "true"
+COMMENTO_ORIGIN = "http://${q.domain}"
+COMMENTO_POSTGRES = "postgres://postgres:${env.POSTGRES_PASSWORD}@postgres:5432/postgres?sslmode=disable"
+POSTGRES_DB = "postgres"
+POSTGRES_PASSWORD = "${q.postgres_password}"
+POSTGRES_USER = "postgres"
+
+[[domains]]
+service = "commentoplusplus"
+port = 8080
+host = "${q.domain}"

@@ -1,0 +1,44 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/checkmate). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "checkmate"
+name = "Checkmate"
+tagline = "Open-source, self-hosted tool designed to track and monitor server hardware"
+description = "Checkmate is an open-source, self-hosted tool designed to track and monitor server hardware, uptime, response times, and incidents in real-time with beautiful visualizations."
+categories = ["monitoring"]
+license = "AGPL-3.0"
+source = "https://github.com/bluewave-labs/checkmate"
+homepage = "https://checkmate.so/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Checkmate on"
+required = true
+
+[env]
+CLIENT_HOST = "http://${q.main_domain}"
+DB_CONNECTION_STRING = "mongodb://mongodb:27017/uptime_db?replicaSet=rs0"
+JWT_SECRET = "${password:32}"
+REDIS_URL = "redis://redis:6379"
+UPTIME_APP_API_BASE_URL = "http://${q.main_domain}:52345/api/v1"
+UPTIME_APP_CLIENT_HOST = "http://${q.main_domain}"
+
+[[domains]]
+service = "server"
+port = 52345
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/files/mongo-data"
+content = ""

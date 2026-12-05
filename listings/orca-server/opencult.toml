@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/orca-server). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "orca-server"
+name = "Orca Server"
+tagline = "Headless Orca runtime: run a fleet of parallel coding agents in isolated git worktrees on your server and drive them…"
+description = "Headless Orca runtime: run a fleet of parallel coding agents in isolated git worktrees on your server and drive them from the Orca desktop, web or mobile app."
+categories = ["ai", "developer-tools"]
+license = "MIT"
+source = "https://github.com/stablyai/orca"
+homepage = "https://www.onorca.dev"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Orca Server on"
+required = true
+
+[env]
+ORCA_PAIRING_ADDRESS = "http://${q.main_domain}"
+ORCA_SERVE_ARGS = ""
+
+[[domains]]
+service = "orca-server"
+port = 6768
+host = "${q.main_domain}"

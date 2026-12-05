@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/chroma). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "chroma"
+name = "Chroma"
+tagline = "Open-source embedding database for AI applications, with persistent vector storage and a simple HTTP API"
+categories = ["ai", "databases"]
+license = "Apache-2.0"
+source = "https://github.com/chroma-core/chroma"
+homepage = "https://www.trychroma.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve Chroma on"
+required = true
+
+[[domains]]
+service = "chroma"
+port = 8000
+host = "${q.domain}"
+path = "/api/v2/heartbeat"

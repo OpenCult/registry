@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/mage-ai). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "mage-ai"
+name = "Mage AI"
+tagline = "Build, run, and manage data pipelines for integrating and transforming data"
+categories = ["automation"]
+license = "Apache-2.0"
+source = "https://github.com/mage-ai/mage-ai"
+homepage = "https://mage.ai"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Mage AI on"
+required = true
+
+[env]
+ENV = "production"
+PROJECT_NAME = "mage-ai"
+
+[[domains]]
+service = "mage-ai"
+port = 6789
+host = "${q.main_domain}"

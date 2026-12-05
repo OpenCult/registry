@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/embroidery-converter). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "embroidery-converter"
+name = "Embroidery File Converter"
+tagline = "A browser-only viewer and converter for PES, DST, JEF, EXP and VP3 embroidery files"
+description = "Files never leave the device: the container only serves a static page. A TypeScript port of pystitch (the library Ink/Stitch uses), free and MIT licensed. Made by MavenWright, the team behind StitchKit. SHOW_CREDIT=false removes the footer link."
+categories = ["productivity", "media"]
+license = "MIT"
+source = "https://github.com/mavenwright/embroidery-converter"
+homepage = "https://mavenwright.com/en/stitchkit/tools/embroidery-file-converter"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Embroidery File Converter on"
+required = true
+
+[env]
+SHOW_CREDIT = "true"
+
+[[domains]]
+service = "embroidery-converter"
+port = 8080
+host = "${q.main_domain}"

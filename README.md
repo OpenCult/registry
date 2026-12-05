@@ -27,7 +27,7 @@ Install the CLI: `npx opencult`, `cargo install opencult`, or a binary from [rel
 
 ## Add a listing
 
-1. **From a Dokploy template:** `scripts/import-dokploy.sh <blueprint-id>...` (needs `opencult`, `gh` and `jq`). It fills in the license from the project's GitHub repo and marks the listing `data = "unreviewed"`.
+1. **From Dokploy's templates:** `node scripts/import-dokploy-all.mjs` re-imports every [Dokploy template](https://github.com/Dokploy/templates) whose project has an OSI-approved license on GitHub (needs `opencult`, `gh`, `git` and Node 18+). Exclusions and hand fixes live in `scripts/dokploy-overrides.json`; what it skipped, and why, is in `scripts/dokploy-skipped.md`. For a single template: `scripts/import-dokploy.sh <blueprint-id>`. Imports are marked `data = "unreviewed"`; the license comes from the GitHub API. Dokploy's MIT notice is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 2. **By hand:** copy a listing, edit `opencult.toml`, keep the directory name equal to `listing.id`.
 3. Run `opencult validate listings` and, for compose listings, `opencult deploy listings/<id> --dry-run`.
 4. Open a pull request. The template asks for the charter review.

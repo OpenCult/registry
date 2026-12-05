@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/pocket-id). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "pocket-id"
+name = "Pocket ID"
+tagline = "Simple OpenID Connect and OAuth 2.0 provider that lets users authenticate to applications with passkeys"
+categories = ["identity", "security"]
+license = "BSD-2-Clause"
+source = "https://github.com/pocket-id/pocket-id"
+homepage = "https://pocket-id.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License BSD-2-Clause as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Pocket ID on"
+required = true
+
+[env]
+APP_URL = "https://${q.main_domain}"
+ENCRYPTION_KEY = "${base64:32}"
+TRUST_PROXY = "true"
+
+[[domains]]
+service = "pocket-id"
+port = 1411
+host = "${q.main_domain}"

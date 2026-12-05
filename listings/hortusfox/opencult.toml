@@ -1,0 +1,83 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/hortusfox). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "hortusfox"
+name = "HortusFox"
+tagline = "Open source task and photo management app"
+description = "HortusFox is an open source task and photo management app, designed for photographers and creatives to manage projects, tasks, and images effectively."
+categories = ["productivity", "photos", "developer-tools", "databases"]
+license = "MIT"
+source = "https://github.com/danielbrendel/hortusfox-web"
+homepage = "https://www.hortusfox.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "app_admin_email"
+type = "email"
+prompt = "Email for the HortusFox admin account"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve HortusFox on"
+required = true
+
+[[questions]]
+id = "app_admin_password"
+type = "secret"
+prompt = "APP_ADMIN_PASSWORD"
+required = true
+
+[[questions]]
+id = "app_timezone"
+type = "secret"
+prompt = "APP_TIMEZONE"
+required = true
+
+[[questions]]
+id = "db_database"
+type = "secret"
+prompt = "DB_DATABASE"
+required = true
+
+[[questions]]
+id = "db_password"
+type = "secret"
+prompt = "DB_PASSWORD"
+required = true
+
+[[questions]]
+id = "db_username"
+type = "secret"
+prompt = "DB_USERNAME"
+required = true
+
+[[questions]]
+id = "mariadb_root_password"
+type = "secret"
+prompt = "MARIADB_ROOT_PASSWORD"
+required = true
+
+[env]
+APP_ADMIN_EMAIL = "${q.app_admin_email}"
+APP_ADMIN_PASSWORD = "${q.app_admin_password}"
+APP_TIMEZONE = "${q.app_timezone}"
+DB_DATABASE = "${q.db_database}"
+DB_PASSWORD = "${q.db_password}"
+DB_USERNAME = "${q.db_username}"
+MARIADB_ROOT_PASSWORD = "${q.mariadb_root_password}"
+
+[[domains]]
+service = "app"
+port = 80
+host = "${q.main_domain}"

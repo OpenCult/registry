@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/navidrome). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "navidrome"
+name = "Navidrome"
+tagline = "Modern music server and streamer compatible with Subsonic/Airsonic"
+description = "Stream your music collection anywhere."
+categories = ["music", "media"]
+license = "GPL-3.0"
+source = "https://github.com/navidrome/navidrome"
+homepage = "https://www.navidrome.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Navidrome on"
+required = true
+
+[[domains]]
+service = "navidrome"
+port = 4533
+host = "${q.main_domain}"

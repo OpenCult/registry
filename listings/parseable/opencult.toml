@@ -1,0 +1,41 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/parseable). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "parseable"
+name = "Parseable"
+tagline = "Fast observability and log analytics platform on object storage"
+categories = ["monitoring", "analytics"]
+license = "AGPL-3.0"
+source = "https://github.com/parseablehq/parseable"
+homepage = "https://www.parseable.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Parseable on"
+required = true
+
+[[questions]]
+id = "parseable_username"
+type = "text"
+prompt = "Username for the Parseable admin account"
+default = "admin"
+
+[env]
+PARSEABLE_PASSWORD = "${password:32}"
+PARSEABLE_USERNAME = "${q.parseable_username}"
+
+[[domains]]
+service = "parseable"
+port = 8000
+host = "${q.main_domain}"

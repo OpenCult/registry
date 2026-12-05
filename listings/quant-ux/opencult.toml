@@ -1,0 +1,68 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/quant-ux). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "quant-ux"
+name = "Quant-UX"
+tagline = "Open-source UX design and prototyping tool that allows you to create interactive prototypes"
+description = "Quant-UX is an open-source UX design and prototyping tool that allows you to create interactive prototypes, conduct user research, and analyze user behavior."
+categories = ["drawing", "marketing", "analytics"]
+license = "GPL-3.0"
+source = "https://github.com/KlausSchaefers/quant-ux"
+homepage = "https://www.quant-ux.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Quant-UX on"
+required = true
+
+[[questions]]
+id = "qux_mail_user"
+type = "email"
+prompt = "Email for the Quant-UX admin account"
+required = true
+
+[[questions]]
+id = "ws_domain"
+type = "domain"
+prompt = "Domain to serve Quant-UX on"
+required = true
+
+[env]
+QUX_AUTH = "qux"
+QUX_AUTH_SERVICE = "qux"
+QUX_HTTP_HOST = "https://${q.main_domain}"
+QUX_JWT_PASSWORD = "${password:64}"
+QUX_KEYCLOAK_CLIENT = ""
+QUX_KEYCLOAK_REALM = ""
+QUX_KEYCLOAK_SERVER = ""
+QUX_KEYCLOAK_URL = ""
+QUX_MAIL_HOST = "mail.example.com"
+QUX_MAIL_PASSWORD = "${password:32}"
+QUX_MAIL_USER = "${q.qux_mail_user}"
+QUX_MONGO_DB_NAME = "quantux"
+QUX_MONGO_TABLE_PREFIX = "quantux"
+QUX_USER_ALLOWED_DOMAINS = "*"
+QUX_USER_ALLOW_SIGNUP = "true"
+QUX_WS_URL = "wss://${q.ws_domain}"
+TZ = "America/Chicago"
+
+[[domains]]
+service = "qux-fe"
+port = 8082
+host = "${q.main_domain}"
+
+[[domains]]
+service = "qux-ws"
+port = 8086
+host = "${q.ws_domain}"

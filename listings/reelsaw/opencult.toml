@@ -1,0 +1,45 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/reelsaw). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "reelsaw"
+name = "Reelsaw"
+tagline = "Self-hosted, AI-powered video clipper"
+description = "Reelsaw is a self-hosted, AI-powered video clipper: paste a YouTube link or upload a video and it transcribes it, asks a language model for the most clippable moments, reframes the speaker into vertical 9:16 with face tracking, cuts fillers and burns in word-highlight captions. Open source (AGPL-3.0), any model provider (OpenAI, Anthropic, Google, Groq, Deepgram, or a local Ollama and Whisper), and an MCP server so agents can drive it."
+categories = ["video", "ai"]
+license = "AGPL-3.0"
+source = "https://github.com/osbytes/reelsaw"
+homepage = "https://reelsaw.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Reelsaw on"
+required = true
+
+[env]
+AI_MODEL = "openai:gpt-4o-mini"
+ANTHROPIC_API_KEY = ""
+APP_URL = "https://${q.main_domain}"
+BETTER_AUTH_SECRET = "${base64:48}"
+DB_PASSWORD = "${password:32}"
+DEEPGRAM_API_KEY = ""
+GOOGLE_GENERATIVE_AI_API_KEY = ""
+GROQ_API_KEY = ""
+OPENAI_API_KEY = ""
+SIGNUP_MODE = "open"
+TRANSCRIPTION_MODEL = "openai:whisper-1"
+
+[[domains]]
+service = "reelsaw"
+port = 3000
+host = "${q.main_domain}"

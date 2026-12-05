@@ -1,0 +1,64 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/openalgo). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "openalgo"
+name = "OpenAlgo"
+tagline = "Open-source algorithmic trading platform with a unified API layer across 38+ broker plugins"
+description = "OpenAlgo is an open-source algorithmic trading platform with a unified API layer across 38+ broker plugins, a strategy and flow builder, and live trading from the web UI."
+categories = ["finance", "automation"]
+license = "AGPL-3.0"
+source = "https://github.com/marketcalls/openalgo"
+homepage = "https://openalgo.in"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OpenAlgo on"
+required = true
+
+[env]
+API_KEY_PEPPER = "${password:32}"
+APP_KEY = "${password:32}"
+BROKER_API_KEY = ""
+BROKER_API_SECRET = ""
+DATABASE_URL = "sqlite:////app/db/openalgo.db"
+ENV_CONFIG_VERSION = "1.0.7"
+FERNET_SALT = "${password:32}"
+FLASK_DEBUG = "False"
+FLASK_ENV = "production"
+FLASK_HOST_IP = "0.0.0.0"
+FLASK_PORT = "5000"
+HEALTH_DATABASE_URL = "sqlite:////app/db/health.db"
+HISTORIFY_DATABASE_URL = "sqlite:////app/db/historify.db"
+HOST_SERVER = "https://${q.main_domain}"
+LATENCY_DATABASE_URL = "sqlite:////app/db/latency.db"
+LOGS_DATABASE_URL = "sqlite:////app/db/logs.db"
+MKL_NUM_THREADS = "2"
+NGROK_ALLOW = "FALSE"
+NUMBA_NUM_THREADS = "2"
+NUMEXPR_NUM_THREADS = "2"
+OMP_NUM_THREADS = "2"
+OPENBLAS_NUM_THREADS = "2"
+REDIRECT_URL = "https://${q.main_domain}/<broker>/callback"
+SANDBOX_DATABASE_URL = "sqlite:////app/db/sandbox.db"
+STRATEGY_MEMORY_LIMIT_MB = "1024"
+TZ = "Asia/Kolkata"
+VALID_BROKERS = "fivepaisa,fivepaisaxts,aliceblue,angel,arrow,compositedge,dhan,dhan_sandbox,definedge,deltaexchange,firstock,flattrade,fyers,groww,hdfcsecurities,hdfcsky,ibulls,iifl,iiflcapital,indmoney,jainamxts,kotak,motilal,mstock,nubra,nuvama,paytm,pocketful,rmoney,rupeezy,sahi,samco,shoonya,tradejini,tradesmart,upstox,wisdom,zebu,zerodha"
+WEBSOCKET_HOST = "0.0.0.0"
+WEBSOCKET_PORT = "8765"
+WEBSOCKET_URL = "wss://${q.main_domain}"
+
+[[domains]]
+service = "openalgo"
+port = 5000
+host = "${q.main_domain}"

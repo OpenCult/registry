@@ -1,0 +1,49 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/etherpad). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "etherpad"
+name = "Etherpad"
+tagline = "Real-time collaborative text editor that allows multiple users to edit documents simultaneously"
+categories = ["productivity", "developer-tools"]
+license = "Apache-2.0"
+source = "https://github.com/ether/etherpad-lite"
+homepage = "https://etherpad.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Etherpad on"
+required = true
+
+[env]
+ADMIN_PASSWORD = "${password:32}"
+DB_CHARSET = "utf8mb4"
+DB_HOST = "postgres"
+DB_NAME = "etherpad"
+DB_PASS = "${password:32}"
+DB_PORT = "5432"
+DB_TYPE = "postgres"
+DB_USER = "admin"
+DEFAULT_PAD_TEXT = " "
+DISABLE_IP_LOGGING = "false"
+NODE_ENV = "production"
+POSTGRES_DB = "etherpad"
+POSTGRES_PASSWORD = "${env.DB_PASS}"
+POSTGRES_USER = "admin"
+SOFFICE = "null"
+TRUST_PROXY = "true"
+
+[[domains]]
+service = "app"
+port = 9001
+host = "${q.main_domain}"

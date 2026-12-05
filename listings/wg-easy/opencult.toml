@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/wg-easy). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "wg-easy"
+name = "WG-Easy"
+tagline = "Simple and user-friendly WireGuard VPN server with a web interface for easy management"
+categories = ["networking"]
+license = "AGPL-3.0"
+source = "https://github.com/wg-easy/wg-easy"
+homepage = "https://wg-easy.github.io/wg-easy/latest/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve WG-Easy on"
+required = true
+
+[env]
+WIREGUARD_HOST = "${q.main_domain}"
+WIREGUARD_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "wg-easy"
+port = 51821
+host = "${q.main_domain}"

@@ -1,0 +1,43 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/databasement). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "databasement"
+name = "Databasement"
+tagline = "Self-hosted database backup manager with a web UI"
+description = "Schedule, backup, and restore MySQL, PostgreSQL, MariaDB, Microsoft SQL Server, MongoDB, SQLite, Firebird and Redis to S3, SFTP, Samba or local storage. SSH tunnel support."
+categories = ["backup", "databases"]
+license = "MIT"
+source = "https://github.com/David-Crty/databasement"
+homepage = "https://david-crty.github.io/databasement/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Databasement on"
+required = true
+
+[env]
+APP_DISPLAY_TIMEZONE = "UTC"
+APP_KEY = "base64:${env.APP_KEY_VALUE}"
+APP_KEY_VALUE = "${base64:32}"
+APP_URL = "https://${q.main_domain}"
+DB_CONNECTION = "sqlite"
+DB_DATABASE = "/data/database.sqlite"
+ENABLE_QUEUE_WORKER = "true"
+LOG_CHANNEL = "stderr"
+TRUSTED_PROXIES = "*"
+
+[[domains]]
+service = "databasement"
+port = 2226
+host = "${q.main_domain}"

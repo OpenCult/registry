@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/harbor). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "harbor"
+name = "Harbor"
+tagline = "Open source container and OCI artifact registry with access control and Trivy vulnerability scanning"
+categories = ["developer-tools", "security"]
+license = "Apache-2.0"
+source = "https://github.com/goharbor/harbor"
+homepage = "https://goharbor.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Harbor on"
+required = true
+
+[env]
+HARBOR_ADMIN_PASSWORD = "${password:32}"
+HARBOR_DB_PASSWORD = "${password:32}"
+HARBOR_HOSTNAME = "${q.main_domain}"
+HARBOR_INSTANCE_ID = "harbor-${uuid}"
+
+[[domains]]
+service = "proxy"
+port = 8080
+host = "${q.main_domain}"
+path = "/"

@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/chevereto). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "chevereto"
+name = "Chevereto"
+tagline = "Powerful, self-hosted image and video hosting platform designed for individuals, communities, and businesses"
+description = "It allows users to upload, organize, and share media effortlessly."
+categories = ["photos"]
+license = "AGPL-3.0"
+source = "https://github.com/chevereto/chevereto"
+homepage = "https://chevereto.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Chevereto on"
+required = true
+
+[env]
+DB_PASSWORD = "${password:16}"
+DOMAIN = "${q.main_domain}"
+
+[[domains]]
+service = "chevereto"
+port = 80
+host = "${q.main_domain}"

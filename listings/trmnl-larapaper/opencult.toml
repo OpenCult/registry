@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/trmnl-larapaper). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "trmnl-larapaper"
+name = "TRMNL LaraPaper"
+tagline = "LaraPaper is a self-hosted application (BYOS) to manage TRMNL e-ink devices"
+categories = ["home-automation"]
+license = "MIT"
+source = "https://github.com/usetrmnl/larapaper"
+homepage = "https://docs.usetrmnl.com/go/diy/byos"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve TRMNL LaraPaper on"
+required = true
+
+[env]
+APP_TIMEZONE = "UTC"
+APP_URL = "${q.main_domain}"
+FORCE_HTTPS = "0"
+PHP_OPCACHE_ENABLE = "1"
+REGISTRATION_ENABLED = "1"
+
+[[domains]]
+service = "trmnl-larapaper"
+port = 8080
+host = "${q.main_domain}"

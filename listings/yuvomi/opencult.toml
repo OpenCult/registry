@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/yuvomi). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "yuvomi"
+name = "Yuvomi"
+tagline = "Privacy-first, self-hosted family planner: tasks, calendar sync, shopping, meals, budget, health and more in one PWA"
+description = "No cloud, no subscriptions, no tracking."
+categories = ["productivity", "calendar"]
+license = "MIT"
+source = "https://github.com/ulsklyc/yuvomi"
+homepage = "https://yuvomi.cloud/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Yuvomi on"
+required = true
+
+[env]
+DB_ENCRYPTION_KEY = "${password:64}"
+DOCUMENT_STORAGE_LOCAL_ENABLED = "false"
+SESSION_SECRET = "${password:64}"
+SESSION_SECURE = "true"
+TRUST_PROXY = "1"
+
+[[domains]]
+service = "yuvomi"
+port = 3000
+host = "${q.main_domain}"

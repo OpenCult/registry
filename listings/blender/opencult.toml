@@ -1,0 +1,40 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/blender). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "blender"
+name = "Blender"
+tagline = "Free and open-source 3D creation suite"
+description = "It supports the entire 3D pipeline—modeling, rigging, animation, simulation, rendering, compositing and motion tracking, video editing and 2D animation pipeline."
+categories = ["drawing"]
+license = "GPL-2.0-or-later"
+source = "https://projects.blender.org/blender/blender"
+homepage = "https://www.blender.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy, whose image is a third-party wrapper. License GPL-2.0-or-later is the upstream project's (checked: Blender COPYING → doc/license/GPL-license.txt (GPL-2.0-or-later per doc/license/SPDX-license-identifiers.txt)). Cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Blender on"
+required = true
+
+[env]
+NVIDIA_DRIVER_CAPABILITIES = "all"
+NVIDIA_VISIBLE_DEVICES = "all"
+PGID = "1000"
+PUID = "1000"
+SUBFOLDER = "/"
+TZ = "Etc/UTC"
+
+[[domains]]
+service = "blender"
+port = 3000
+host = "${q.main_domain}"

@@ -1,0 +1,46 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/cachkey). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "cachkey"
+name = "Cachkey"
+tagline = "Open-source, self-hosted manager for secrets and environment variables"
+description = "Cachkey is an open-source, self-hosted manager for secrets and environment variables: encrypted values, per-environment access for your team, a CLI and a read-only API for servers and CI."
+categories = ["security", "passwords"]
+license = "AGPL-3.0"
+source = "https://github.com/Joyboy-dy/cachkey"
+homepage = "https://github.com/Joyboy-dy/cachkey"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Cachkey on"
+required = true
+
+[env]
+APP_URL = "http://${q.main_domain}"
+BETTER_AUTH_SECRET = "${base64:48}"
+EMAIL_FROM = "Cachkey <no-reply@example.com>"
+EMAIL_PROVIDER = "smtp"
+ENCRYPTION_KEY = "${base64:32}"
+POSTGRES_PASSWORD = "${hex:32}"
+RESEND_API_KEY = ""
+SMTP_HOST = ""
+SMTP_PASSWORD = ""
+SMTP_PORT = "587"
+SMTP_SECURE = "false"
+SMTP_USER = ""
+
+[[domains]]
+service = "cachkey"
+port = 3000
+host = "${q.main_domain}"

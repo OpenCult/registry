@@ -1,0 +1,56 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/corsfix). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "corsfix"
+name = "Corsfix"
+tagline = "Open source CORS proxy platform for fetching APIs from browser applications"
+description = "Corsfix is an open source CORS proxy platform for fetching APIs from browser applications, with origin and target allowlists, encrypted API secrets, response caching, and a management dashboard."
+categories = ["networking", "developer-tools"]
+license = "AGPL-3.0"
+source = "https://github.com/corsfix/corsfix"
+homepage = "https://corsfix.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "app_domain"
+type = "domain"
+prompt = "Domain to serve Corsfix on"
+required = true
+
+[[questions]]
+id = "proxy_domain"
+type = "domain"
+prompt = "Domain to serve Corsfix on"
+required = true
+
+[env]
+ALLOWED_ORIGINS = ""
+ALLOWED_TARGETS = ""
+APP_DOMAIN = "${q.app_domain}"
+AUTH_SECRET = "${base64:32}"
+AUTH_URL = "http://${q.app_domain}"
+DISABLE_SIGNUP = "false"
+KEK_VERSION_1 = "${base64:32}"
+MONGODB_PASSWORD = "${hex:64}"
+PROXY_DOMAIN = "${q.proxy_domain}"
+REDIS_PASSWORD = "${hex:64}"
+RPM = "180"
+
+[[domains]]
+service = "corsfix"
+port = 3000
+host = "${q.app_domain}"
+
+[[domains]]
+service = "corsfix-proxy"
+port = 80
+host = "${q.proxy_domain}"

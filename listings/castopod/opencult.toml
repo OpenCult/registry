@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/castopod). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "castopod"
+name = "Castopod"
+tagline = "Free, open-source podcast hosting platform made for podcasters who want to engage and interact with their audience"
+description = "Castopod is a free, open-source podcast hosting platform made for podcasters who want to engage and interact with their audience: publish episodes, follow download analytics, and federate with the Fediverse over ActivityPub, with Podcasting 2.0 features built in."
+categories = ["music", "media", "social", "blogging"]
+license = "AGPL-3.0"
+source = "https://github.com/ad-aures/castopod"
+homepage = "https://castopod.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Castopod on"
+required = true
+
+[env]
+ANALYTICS_SALT = "${password:64}"
+CP_BASEURL = "https://${q.main_domain}"
+DB_PASSWORD = "${password:32}"
+DB_ROOT_PASSWORD = "${password:32}"
+REDIS_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "castopod"
+port = 8080
+host = "${q.main_domain}"

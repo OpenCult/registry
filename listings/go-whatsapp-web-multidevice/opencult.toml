@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/go-whatsapp-web-multidevice). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "go-whatsapp-web-multidevice"
+name = "WhatsApp API Multi Device Version"
+tagline = "WhatsApp API Multi Device Version the open-source, self-hosted whatsapp api"
+description = "Send a chat, image and voice note with your own server."
+categories = ["chat", "developer-tools"]
+license = "MIT"
+source = "https://github.com/aldinokemal/go-whatsapp-web-multidevice"
+homepage = "https://github.com/aldinokemal/go-whatsapp-web-multidevice"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve WhatsApp API Multi Device Version on"
+required = true
+
+[env]
+WA_PASSWORD = "${password:32}"
+WA_USER = "admin"
+
+[[domains]]
+service = "whatsapp"
+port = 3080
+host = "${q.main_domain}"

@@ -1,0 +1,44 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/heyform). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "heyform"
+name = "HeyForm"
+tagline = "Allows anyone to create engaging conversational forms for surveys, questionnaires, quizzes, and polls"
+description = "No coding skills required."
+categories = ["forms"]
+license = "AGPL-3.0"
+source = "https://github.com/heyform/heyform"
+homepage = "https://heyform.net"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve HeyForm on"
+required = true
+
+[env]
+APP_HOMEPAGE_URL = "http://${q.main_domain}"
+FORM_ENCRYPTION_KEY = "${base64:64}"
+SESSION_KEY = "${base64:64}"
+SMTP_FROM = "HeyForm <noreply@${q.main_domain}>"
+SMTP_HOST = ""
+SMTP_IGNORE_CERT = "false"
+SMTP_PASSWORD = ""
+SMTP_PORT = "587"
+SMTP_SECURE = "false"
+SMTP_USER = ""
+
+[[domains]]
+service = "heyform"
+port = 8000
+host = "${q.main_domain}"

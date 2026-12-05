@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/9router). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "9router"
+name = "9Router"
+tagline = "Self-hosted AI model router that rotates requests across 40+ providers with automatic fallback"
+description = "Self-hosted AI model router that rotates requests across 40+ providers with automatic fallback, exposing an OpenAI-compatible endpoint for coding agents."
+categories = ["ai", "networking", "developer-tools"]
+license = "MIT"
+source = "https://github.com/decolua/9router"
+homepage = "https://9router.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve 9Router on"
+required = true
+
+[env]
+API_KEY_SECRET = "${password:64}"
+INITIAL_PASSWORD = "${password:32}"
+JWT_SECRET = "${password:64}"
+MACHINE_ID_SALT = "${password:32}"
+ROUTER_HOST = "${q.main_domain}"
+
+[[domains]]
+service = "9router"
+port = 20128
+host = "${q.main_domain}"

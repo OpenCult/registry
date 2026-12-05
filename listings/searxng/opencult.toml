@@ -1,0 +1,48 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/searxng). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "searxng"
+name = "SearXNG"
+tagline = "Privacy-respecting metasearch engine that combines results from many search engines"
+categories = ["search", "security", "feeds"]
+license = "AGPL-3.0"
+source = "https://github.com/searxng/searxng"
+homepage = "https://searxng.github.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve SearXNG on"
+required = true
+
+[env]
+SECRET_KEY = "${password:64}"
+
+[[domains]]
+service = "searxng"
+port = 8080
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/searxng/settings.yml"
+content = """
+use_default_settings: true
+
+server:
+  secret_key: "${env.SECRET_KEY}"
+  limiter: false
+  image_proxy: false
+
+valkey:
+  url: valkey://valkey:6379/0
+"""

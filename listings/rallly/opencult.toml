@@ -1,0 +1,68 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/rallly). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "rallly"
+name = "Rallly"
+tagline = "Open-source scheduling and collaboration tool for organizing events and meetings"
+categories = ["calendar", "forms", "productivity"]
+license = "AGPL-3.0"
+source = "https://github.com/lukevella/rallly"
+homepage = "https://rallly.co/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "initial_admin_email"
+type = "email"
+prompt = "Email for the Rallly admin account"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Rallly on"
+required = true
+
+[[questions]]
+id = "noreply_email"
+type = "email"
+prompt = "Email for the Rallly admin account"
+required = true
+
+[[questions]]
+id = "support_email"
+type = "email"
+prompt = "Email for the Rallly admin account"
+required = true
+
+[env]
+DATABASE_URL = "postgres://postgres:${env.POSTGRES_PASSWORD}@db:5432/rallly"
+INITIAL_ADMIN_EMAIL = "${q.initial_admin_email}"
+NEXT_PUBLIC_BASE_URL = "https://${q.main_domain}"
+NOREPLY_EMAIL = "${q.noreply_email}"
+POSTGRES_PASSWORD = "${password:32}"
+S3_ACCESS_KEY_ID = "rallly"
+S3_BUCKET_NAME = "rallly"
+S3_ENDPOINT = "http://minio:9000"
+S3_REGION = "us-east-1"
+S3_SECRET_ACCESS_KEY = "${password:32}"
+SECRET_PASSWORD = "${password:32}"
+SMTP_HOST = "smtp.example.com"
+SMTP_PORT = "587"
+SMTP_PWD = "${password:32}"
+SMTP_SECURE = "false"
+SMTP_USER = "change-me"
+SUPPORT_EMAIL = "${q.support_email}"
+
+[[domains]]
+service = "rallly"
+port = 3000
+host = "${q.main_domain}"

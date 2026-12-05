@@ -1,0 +1,41 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/dumbpad). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "dumbpad"
+name = "DumbPad"
+tagline = "Simple, self-hosted notepad service with PIN protection and no database required"
+categories = ["notes"]
+license = "GPL-3.0"
+source = "https://github.com/dumbwareio/dumbpad"
+homepage = "https://dumbware.io/DumbPad/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve DumbPad on"
+required = true
+
+[env]
+BASE_URL = "https://${q.main_domain}"
+COOKIE_MAX_AGE = "24"
+DUMBPAD_PIN = ""
+LOCKOUT_TIME = "15"
+MAX_ATTEMPTS = "5"
+NODE_ENV = "production"
+PAGE_HISTORY_COOKIE_AGE = "365"
+SITE_TITLE = "DumbPad"
+
+[[domains]]
+service = "dumbpad"
+port = 3000
+host = "${q.main_domain}"

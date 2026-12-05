@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/barrage). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "barrage"
+name = "Barrage"
+tagline = "Minimalistic Deluge WebUI app with full mobile support"
+description = "It features a responsive mobile-first design, allowing you to manage your torrents with ease from any device."
+categories = ["file-sharing"]
+license = "MIT"
+source = "https://github.com/maulik9898/barrage"
+homepage = "https://github.com/maulik9898/barrage"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Barrage on"
+required = true
+
+[env]
+BARRAGE_PASSWORD = "${password:16}"
+DELUGE_PASSWORD = "${password:16}"
+DELUGE_URL = "http://your-deluge-ip:8112"
+NEXTAUTH_SECRET = "${base64:32}"
+NEXTAUTH_URL = "http://${q.main_domain}"
+
+[[domains]]
+service = "barrage"
+port = 3000
+host = "${q.main_domain}"

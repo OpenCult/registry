@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/logseq). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "logseq"
+name = "Logseq"
+tagline = "Privacy-first, open-source knowledge base and outliner that works on top of local Markdown and Org-mode files"
+description = "Logseq is a privacy-first, open-source knowledge base and outliner that works on top of local Markdown and Org-mode files: daily journals, blocks with references and backlinks, tasks, queries and a graph view — an open alternative to Roam Research and Obsidian."
+categories = ["notes", "knowledge-base", "productivity"]
+license = "AGPL-3.0"
+source = "https://github.com/logseq/logseq"
+homepage = "https://logseq.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Logseq on"
+required = true
+
+[[domains]]
+service = "logseq"
+port = 80
+host = "${q.main_domain}"

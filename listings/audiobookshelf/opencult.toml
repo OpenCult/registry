@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/audiobookshelf). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "audiobookshelf"
+name = "Audiobookshelf"
+tagline = "Self-hosted server designed to manage and play your audiobooks and podcasts"
+description = "It works best when you have an organized directory structure."
+categories = ["media", "music"]
+license = "GPL-3.0"
+source = "https://github.com/advplyr/audiobookshelf"
+homepage = "https://www.audiobookshelf.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Audiobookshelf on"
+required = true
+
+[env]
+AUDIOBOOKS_PATH = "/path/to/your/audiobooks"
+
+[[domains]]
+service = "audiobookshelf"
+port = 80
+host = "${q.main_domain}"

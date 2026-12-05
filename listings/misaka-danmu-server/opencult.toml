@@ -1,0 +1,43 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/misaka-danmu-server). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "misaka-danmu-server"
+name = "Misaka Danmu Server"
+tagline = "A self-hosted danmaku (bullet comments) server for live streaming and video platforms"
+categories = ["media", "video"]
+license = "AGPL-3.0"
+source = "https://github.com/l429609201/misaka_danmu_server"
+homepage = "https://github.com/l429609201/misaka_danmu_server"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Misaka Danmu Server on"
+required = true
+
+[env]
+DANMUAPI_ADMIN__INITIAL_USER = "admin"
+DANMUAPI_DATABASE__HOST = "postgres"
+DANMUAPI_DATABASE__NAME = "danmuapi"
+DANMUAPI_DATABASE__PASSWORD = "${password:24}"
+DANMUAPI_DATABASE__PORT = "5432"
+DANMUAPI_DATABASE__TYPE = "postgresql"
+DANMUAPI_DATABASE__USER = "danmuapi"
+POSTGRES_DB = "${env.DANMUAPI_DATABASE__NAME}"
+POSTGRES_PASSWORD = "${env.DANMUAPI_DATABASE__PASSWORD}"
+POSTGRES_USER = "${env.DANMUAPI_DATABASE__USER}"
+
+[[domains]]
+service = "danmu-app"
+port = 7768
+host = "${q.main_domain}"

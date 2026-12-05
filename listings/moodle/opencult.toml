@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/moodle). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "moodle"
+name = "Moodle"
+tagline = "World's most popular open-source learning management system"
+description = "Moodle is the world's most popular open-source learning management system: build courses with activities and resources, quizzes, assignments, grades and certificates for schools, universities and workplace training."
+categories = ["learning"]
+license = "GPL-3.0"
+source = "https://github.com/moodle/moodle"
+homepage = "https://moodle.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Moodle on"
+required = true
+
+[env]
+DB_PASSWORD = "${password:32}"
+MOODLE_ADMIN_PASSWORD = "Md1!${password:24}"
+SITE_URL = "https://${q.main_domain}"
+
+[[domains]]
+service = "moodle"
+port = 8080
+host = "${q.main_domain}"

@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/botpress). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "botpress"
+name = "Botpress"
+tagline = "Platform for building conversational AI agents"
+description = "It provides a simple and effective solution for building conversational AI agents from anywhere."
+categories = ["ai"]
+license = "MIT"
+source = "https://github.com/botpress/botpress"
+homepage = "https://botpress.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Botpress on"
+required = true
+
+[env]
+DB_PASSWORD = "${password:16}"
+
+[[domains]]
+service = "botpress"
+port = 81
+host = "${q.main_domain}"

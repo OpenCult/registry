@@ -1,0 +1,31 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/netdata). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "netdata"
+name = "Netdata"
+tagline = "Real-time monitoring tool for system and application performance"
+categories = ["monitoring", "analytics"]
+license = "GPL-3.0"
+source = "https://github.com/netdata/netdata"
+homepage = "https://www.netdata.cloud/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Netdata on"
+required = true
+
+[[domains]]
+service = "netdata"
+port = 19999
+host = "${q.main_domain}"

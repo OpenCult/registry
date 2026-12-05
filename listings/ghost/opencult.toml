@@ -1,0 +1,34 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/ghost). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "ghost"
+name = "Ghost"
+tagline = "Open-source publishing platform for blogs, newsletters, and paid memberships"
+categories = ["cms"]
+license = "MIT"
+source = "https://github.com/TryGhost/Ghost"
+homepage = "https://ghost.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Ghost on"
+required = true
+
+[env]
+GHOST_HOST = "${q.main_domain}"
+
+[[domains]]
+service = "ghost"
+port = 2368
+host = "${q.main_domain}"

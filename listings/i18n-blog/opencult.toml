@@ -1,0 +1,40 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/i18n-blog). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "i18n-blog"
+name = "i18n Blog (Kuno)"
+tagline = "Kuno is an internationalized blogging platform with a backend built in Go and a frontend in Next.js"
+categories = ["blogging", "translation", "developer-tools"]
+license = "Apache-2.0"
+source = "https://github.com/xuemian168/kuno"
+homepage = "https://qut.edu.kg/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve i18n Blog (Kuno) on"
+required = true
+
+[env]
+DB_PATH = "/app/data/blog.db"
+GIN_MODE = "release"
+JWT_SECRET = "${password:32}"
+NEXT_PUBLIC_API_URL = "https://${q.main_domain}/api"
+NODE_ENV = "production"
+RECOVERY_MODE = "false"
+UPLOAD_DIR = "/app/data/uploads"
+
+[[domains]]
+service = "kuno"
+port = 80
+host = "${q.main_domain}"

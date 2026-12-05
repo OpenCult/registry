@@ -1,0 +1,132 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/openanalytics). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "openanalytics"
+name = "Open Analytics"
+tagline = "Open-source, AI-native web analytics platform"
+description = "Open Analytics is an open-source, AI-native web analytics platform: realtime dashboards, funnels, visitor journeys, custom events, revenue analytics, and an MCP server for AI agents. Deploys the complete official self-hosted stack."
+categories = ["analytics"]
+license = "AGPL-3.0"
+source = "https://github.com/OpenLabs-so/openanalytics"
+homepage = "https://getopen.so"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "api_domain"
+type = "domain"
+prompt = "Domain to serve Open Analytics on"
+required = true
+
+[[questions]]
+id = "app_domain"
+type = "domain"
+prompt = "Domain to serve Open Analytics on"
+required = true
+
+[[questions]]
+id = "collector_domain"
+type = "domain"
+prompt = "Domain to serve Open Analytics on"
+required = true
+
+[[questions]]
+id = "realtime_domain"
+type = "domain"
+prompt = "Domain to serve Open Analytics on"
+required = true
+
+[env]
+ANONYMOUS_IDENTITY_SECRET = "${base64:64}"
+API_DOMAIN = "${q.api_domain}"
+APP_DOMAIN = "${q.app_domain}"
+AUTH_SECRET = "${base64:64}"
+CLICKHOUSE_INGEST_PASSWORD = "${password:32}"
+CLICKHOUSE_MAINTENANCE_PASSWORD = "${password:32}"
+CLICKHOUSE_MIGRATION_PASSWORD = "${password:32}"
+CLICKHOUSE_READ_PASSWORD = "${password:32}"
+COLLECTOR_DOMAIN = "${q.collector_domain}"
+CREDENTIAL_SOURCE_SECRET = "${base64:64}"
+OA_EMAIL_FROM = "Open Analytics <analytics@analytics.example>"
+POSTGRES_PASSWORD = "${password:32}"
+REALTIME_DOMAIN = "${q.realtime_domain}"
+TRIAL_IDENTITY_SECRET = "${base64:64}"
+VALKEY_QUEUE_PASSWORD = "${password:32}"
+VALKEY_REALTIME_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "edge"
+port = 80
+host = "${q.app_domain}"
+
+[[domains]]
+service = "edge"
+port = 80
+host = "${q.api_domain}"
+
+[[domains]]
+service = "edge"
+port = 80
+host = "${q.collector_domain}"
+
+[[domains]]
+service = "edge"
+port = 80
+host = "${q.realtime_domain}"
+
+[[mounts]]
+path = "files/Caddyfile"
+content = """
+{
+\tauto_https off
+}
+
+(client_identity_hygiene) {
+\theader_up -Fly-Client-IP
+\theader_up -CF-Connecting-IP
+\theader_up -True-Client-IP
+\theader_up -X-Vercel-IP-Country
+\theader_up -X-Vercel-IP-City
+\theader_up -Fly-Client-Country
+\theader_up -CF-IPCountry
+\theader_up -CF-IPCity
+}
+
+:80 {
+\t@web host {$OA_APP_HOST}
+\thandle @web {
+\t\treverse_proxy web:3000
+\t}
+
+\t@api host {$OA_API_HOST}
+\thandle @api {
+\t\treverse_proxy api:8082 {
+\t\t\timport client_identity_hygiene
+\t\t}
+\t}
+
+\t@collector host {$OA_COLLECTOR_HOST}
+\thandle @collector {
+\t\treverse_proxy collector:8083 {
+\t\t\timport client_identity_hygiene
+\t\t}
+\t}
+
+\t@realtime host {$OA_REALTIME_HOST}
+\thandle @realtime {
+\t\treverse_proxy realtime:8084 {
+\t\t\timport client_identity_hygiene
+\t\t}
+\t}
+
+\trespond 404
+}
+"""

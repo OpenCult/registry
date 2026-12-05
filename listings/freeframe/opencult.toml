@@ -1,0 +1,80 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/freeframe). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "freeframe"
+name = "FreeFrame"
+tagline = "Open-source, self-hostable alternative to Frame.io"
+description = "FreeFrame is an open-source, self-hostable alternative to Frame.io: frame-accurate video, image and audio review with annotations, version comparison, share links and approvals."
+categories = ["media", "video", "productivity", "file-sharing"]
+license = "MIT"
+source = "https://github.com/Techiebutler/freeframe"
+homepage = "https://github.com/Techiebutler/freeframe"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve FreeFrame on"
+required = true
+
+[[questions]]
+id = "storage_domain"
+type = "domain"
+prompt = "Domain to serve FreeFrame on"
+required = true
+
+[env]
+API_WORKERS = "4"
+DATABASE_URL = "postgresql://freeframe:${env.POSTGRES_PASSWORD}@freeframe-postgres:5432/freeframe"
+FRONTEND_URL = "http://${q.main_domain}"
+JWT_SECRET = "${hex:64}"
+MAIL_FROM_ADDRESS = "noreply@${q.main_domain}"
+MAIL_FROM_NAME = "FreeFrame"
+MAIL_PROVIDER = "smtp"
+POSTGRES_DB = "freeframe"
+POSTGRES_PASSWORD = "${password:32}"
+POSTGRES_USER = "freeframe"
+REDIS_PASSWORD = "${password:32}"
+REDIS_URL = "redis://:${env.REDIS_PASSWORD}@freeframe-redis:6379/0"
+S3_ACCESS_KEY = "freeframe"
+S3_BUCKET = "freeframe"
+S3_ENDPOINT = "http://freeframe-silo:9000"
+S3_PUBLIC_ENDPOINT = "http://${q.storage_domain}"
+S3_REGION = "us-east-1"
+S3_SECRET_KEY = "${password:32}"
+S3_STORAGE = "minio"
+SMTP_HOST = ""
+SMTP_PASSWORD = ""
+SMTP_PORT = "587"
+SMTP_USER = ""
+SMTP_USE_TLS = "true"
+TRANSCODER_CPU_LIMIT = ""
+TRANSCODER_QUALITIES = "1080p,720p,360p"
+TRANSCODER_SOURCE_COPY = "false"
+TRANSCODING_CONCURRENCY = "2"
+UPLOAD_CONCURRENCY = "5"
+
+[[domains]]
+service = "freeframe"
+port = 3000
+host = "${q.main_domain}"
+
+[[domains]]
+service = "freeframe-api"
+port = 8000
+host = "${q.main_domain}"
+path = "/api"
+
+[[domains]]
+service = "freeframe-silo"
+port = 9000
+host = "${q.storage_domain}"

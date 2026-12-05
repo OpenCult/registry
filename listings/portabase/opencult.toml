@@ -1,0 +1,42 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/portabase). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "portabase"
+name = "Portabase"
+tagline = "A free, open-source and self-hosted tool from a non-profit organization that helps you automate backups and restore…"
+description = "A free, open-source and self-hosted tool from a non-profit organization that helps you automate backups and restore your databases on demand."
+categories = ["databases", "backup", "storage", "chat"]
+license = "Apache-2.0"
+source = "https://github.com/portabase/portabase"
+homepage = "https://portabase.io"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Portabase on"
+required = true
+
+[env]
+DATABASE_URL = "postgresql://portabase:${env.POSTGRES_PASSWORD}@db:5432/portabase?schema=public"
+LOG_LEVEL = "info"
+POSTGRES_DB = "portabase"
+POSTGRES_PASSWORD = "${password:32}"
+POSTGRES_USER = "portabase"
+PROJECT_SECRET = "${password:64}"
+PROJECT_URL = "https://${q.main_domain}"
+TZ = "Europe/Paris"
+
+[[domains]]
+service = "portabase"
+port = 80
+host = "${q.main_domain}"

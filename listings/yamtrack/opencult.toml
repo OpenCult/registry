@@ -1,0 +1,42 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/yamtrack). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "yamtrack"
+name = "Yamtrack"
+tagline = "Self-hosted anime and manga tracker with Redis backend support"
+categories = ["media", "databases"]
+license = "AGPL-3.0"
+source = "https://github.com/fuzzygrim/yamtrack"
+homepage = "https://github.com/fuzzygrim/yamtrack"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Yamtrack on"
+required = true
+
+[[questions]]
+id = "secret"
+type = "secret"
+prompt = "SECRET"
+required = true
+
+[env]
+REDIS_URL = "redis://redis:6379"
+SECRET = "${q.secret}"
+TZ = "Europe/Berlin"
+
+[[domains]]
+service = "yamtrack"
+port = 8000
+host = "${q.main_domain}"

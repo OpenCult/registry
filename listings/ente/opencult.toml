@@ -1,0 +1,73 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/ente). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "ente"
+name = "Ente Photos"
+tagline = "End-to-end encrypted, open-source alternative to Google Photos and iCloud"
+description = "Ente Photos is an end-to-end encrypted, open-source alternative to Google Photos and iCloud — back up, organize and share your photos and videos with encryption only you control."
+categories = ["photos", "security", "backup"]
+license = "AGPL-3.0"
+source = "https://github.com/ente-io/ente"
+homepage = "https://ente.io"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "albums_domain"
+type = "domain"
+prompt = "Domain to serve Ente Photos on"
+required = true
+
+[[questions]]
+id = "api_domain"
+type = "domain"
+prompt = "Domain to serve Ente Photos on"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Ente Photos on"
+required = true
+
+[[questions]]
+id = "s3_domain"
+type = "domain"
+prompt = "Domain to serve Ente Photos on"
+required = true
+
+[env]
+ALBUMS_URL = "http://${q.albums_domain}"
+API_URL = "http://${q.api_domain}"
+DB_PASSWORD = "${password:32}"
+MINIO_PASSWORD = "${password:32}"
+PHOTOS_URL = "http://${q.main_domain}"
+S3_ENDPOINT = "http://${q.s3_domain}"
+
+[[domains]]
+service = "ente"
+port = 3000
+host = "${q.main_domain}"
+
+[[domains]]
+service = "museum"
+port = 8080
+host = "${q.api_domain}"
+
+[[domains]]
+service = "albums"
+port = 3002
+host = "${q.albums_domain}"
+
+[[domains]]
+service = "s3"
+port = 9000
+host = "${q.s3_domain}"

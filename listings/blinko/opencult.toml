@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/blinko). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "blinko"
+name = "Blinko"
+tagline = "Modern web application for managing and organizing your digital content and workflows"
+categories = ["productivity", "automation", "developer-tools"]
+license = "GPL-3.0"
+source = "https://github.com/blinkospace/blinko"
+homepage = "https://blinko.space/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Blinko on"
+required = true
+
+[env]
+DATABASE_URL = "postgresql://postgres:${env.POSTGRES_PASSWORD}@blinko-postgres:5432/postgres"
+NEXTAUTH_SECRET = "${password:32}"
+NEXTAUTH_URL = "http://${q.main_domain}"
+NEXT_PUBLIC_BASE_URL = "http://${q.main_domain}"
+POSTGRES_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "blinko-website"
+port = 1111
+host = "${q.main_domain}"

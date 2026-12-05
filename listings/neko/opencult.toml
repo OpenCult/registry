@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/neko). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "neko"
+name = "Neko"
+tagline = "Self-hosted virtual browser that runs in Docker and allows you to share browser sessions with others"
+categories = ["file-sharing"]
+license = "Apache-2.0"
+source = "https://github.com/m1k1o/neko"
+homepage = "https://github.com/m1k1o/neko"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Neko on"
+required = true
+
+[env]
+NEKO_DESKTOP_SCREEN = "1920x1080@30"
+NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD = "${password:16}"
+NEKO_MEMBER_MULTIUSER_USER_PASSWORD = "${password:16}"
+NEKO_MEMBER_PROVIDER = "multiuser"
+NEKO_WEBRTC_EPR = "52000-52100"
+NEKO_WEBRTC_ICELITE = "1"
+
+[[domains]]
+service = "neko"
+port = 8080
+host = "${q.main_domain}"

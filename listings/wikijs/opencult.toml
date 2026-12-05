@@ -1,0 +1,42 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/wikijs). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "wikijs"
+name = "Wiki.js"
+tagline = "The most powerful and extensible open source Wiki software"
+categories = ["knowledge-base"]
+license = "AGPL-3.0"
+source = "https://github.com/requarks/wiki"
+homepage = "https://js.wiki/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Wiki.js on"
+required = true
+
+[env]
+DB_HOST = "db"
+DB_NAME = "wiki"
+DB_PASS = "wikijsrocks"
+DB_PORT = "5432"
+DB_TYPE = "postgres"
+DB_USER = "wikijs"
+POSTGRES_DB = "wiki"
+POSTGRES_PASSWORD = "wikijsrocks"
+POSTGRES_USER = "wikijs"
+
+[[domains]]
+service = "wiki"
+port = 3000
+host = "${q.main_domain}"

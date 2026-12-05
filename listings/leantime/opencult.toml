@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/leantime). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "leantime"
+name = "Leantime"
+tagline = "Open-source project management system for small teams and startups, built with PHP and MySQL"
+categories = ["project-management", "productivity", "developer-tools"]
+license = "AGPL-3.0"
+source = "https://github.com/Leantime/leantime"
+homepage = "https://leantime.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Leantime on"
+required = true
+
+[env]
+LEAN_APP_URL = "http://${q.main_domain}"
+LEAN_DB_DATABASE = "leantime"
+LEAN_DB_PASSWORD = "${password:16}"
+LEAN_DB_USER = "leantime"
+LEAN_SESSION_PASSWORD = "${password:32}"
+MYSQL_ROOT_PASSWORD = "${password:16}"
+
+[[domains]]
+service = "leantime"
+port = 8080
+host = "${q.main_domain}"

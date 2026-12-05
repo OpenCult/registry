@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/uptime-kotlin). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "uptime-kotlin"
+name = "Uptime Kotlin"
+tagline = "Open-source monitoring tool that tracks the uptime of your websites and services"
+categories = ["monitoring"]
+license = "MIT"
+source = "https://github.com/TheoMeunier/uptime-kotlin"
+homepage = "https://uptime-kotlin.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Uptime Kotlin on"
+required = true
+
+[env]
+ENCRYPTION_MASTER_KEY = "${base64:64}"
+MP_JWT_VERIFY_ISSUER = "https://${q.main_domain}/"
+POSTGRES_PASSWORD = "${password:32}"
+TZ = "Europe/Paris"
+
+[[domains]]
+service = "uptime-kotlin"
+port = 8080
+host = "${q.main_domain}"

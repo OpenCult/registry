@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/directory-lister). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "directory-lister"
+name = "Directory Lister"
+tagline = "Simple PHP application that lists the contents of any web-accessible directory and allows navigation there within"
+categories = ["file-sharing", "developer-tools"]
+license = "MIT"
+source = "https://github.com/DirectoryLister/DirectoryLister"
+homepage = "https://www.directorylister.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "app_domain"
+type = "domain"
+prompt = "Domain to serve Directory Lister on"
+required = true
+
+[env]
+APP_LANGUAGE = "en"
+DISPLAY_READMES = "true"
+READMES_FIRST = "false"
+TIMEZONE = "UTC"
+ZIP_DOWNLOADS = "true"
+
+[[domains]]
+service = "directory-lister"
+port = 80
+host = "${q.app_domain}"

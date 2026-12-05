@@ -1,0 +1,31 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/rss-bridge). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "rss-bridge"
+name = "RSS-Bridge"
+tagline = "PHP project capable of generating Atom feeds for websites that don't have one"
+categories = ["feeds"]
+license = "Unlicense"
+source = "https://github.com/RSS-Bridge/rss-bridge"
+homepage = "https://rss-bridge.github.io/rss-bridge/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Unlicense as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve RSS-Bridge on"
+required = true
+
+[[domains]]
+service = "rss-bridge"
+port = 80
+host = "${q.main_domain}"

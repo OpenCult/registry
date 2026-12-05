@@ -1,0 +1,121 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/plunk). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "plunk"
+name = "Plunk"
+tagline = "Open-source, affordable email platform that brings together marketing"
+description = "Plunk is the open-source, affordable email platform that brings together marketing, transactional and broadcast emails into one single, complete solution"
+categories = ["email", "marketing"]
+license = "AGPL-3.0"
+source = "https://github.com/useplunk/plunk"
+homepage = "https://www.useplunk.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "api_domain"
+type = "domain"
+prompt = "Domain to serve Plunk on"
+required = true
+
+[[questions]]
+id = "dashboard_domain"
+type = "domain"
+prompt = "Domain to serve Plunk on"
+required = true
+
+[[questions]]
+id = "landing_domain"
+type = "domain"
+prompt = "Domain to serve Plunk on"
+required = true
+
+[[questions]]
+id = "minio_domain"
+type = "domain"
+prompt = "Domain to serve Plunk on"
+required = true
+
+[[questions]]
+id = "wiki_domain"
+type = "domain"
+prompt = "Domain to serve Plunk on"
+required = true
+
+[env]
+API_DOMAIN = "${q.api_domain}"
+AWS_SES_ACCESS_KEY_ID = "<your-aws-ses-access-key-id>"
+AWS_SES_REGION = "us-east-1"
+AWS_SES_SECRET_ACCESS_KEY = "<your-aws-ses-secret-access-key>"
+DASHBOARD_DOMAIN = "${q.dashboard_domain}"
+DB_PASSWORD = "${password:32}"
+GITHUB_OAUTH_CLIENT = ""
+GITHUB_OAUTH_SECRET = ""
+GOOGLE_OAUTH_CLIENT = ""
+GOOGLE_OAUTH_SECRET = ""
+JWT_SECRET = "${password:64}"
+LANDING_DOMAIN = "${q.landing_domain}"
+MINIO_API_PORT = "9000"
+MINIO_CONSOLE_PORT = "9001"
+MINIO_ROOT_PASSWORD = "${password:32}"
+MINIO_ROOT_USER = "plunk"
+NGINX_PORT = "80"
+NTFY_URL = "http://ntfy/plunk-notifications"
+PLUNK_API_KEY = ""
+PLUNK_FROM_ADDRESS = ""
+PORT_SECURE = "465"
+PORT_SUBMISSION = "587"
+REDIS_URL = "redis://redis:6379"
+S3_ACCESS_KEY_ID = "${env.MINIO_ROOT_USER}"
+S3_ACCESS_KEY_SECRET = "${env.MINIO_ROOT_PASSWORD}"
+S3_BUCKET = "uploads"
+S3_ENDPOINT = "http://minio:9000"
+S3_FORCE_PATH_STYLE = "true"
+S3_PUBLIC_URL = "https://${q.minio_domain}/uploads"
+SES_CONFIGURATION_SET = "<your-ses-configuration-set>"
+SMTP_DOMAIN = ""
+STRIPE_METER_EVENT_NAME = "emails"
+STRIPE_PRICE_EMAIL_USAGE = ""
+STRIPE_PRICE_ONBOARDING = ""
+STRIPE_SK = ""
+STRIPE_WEBHOOK_SECRET = ""
+USE_HTTPS = "true"
+WIKI_DOMAIN = "${q.wiki_domain}"
+
+[[domains]]
+service = "plunk"
+port = 80
+host = "${q.api_domain}"
+path = "/"
+
+[[domains]]
+service = "plunk"
+port = 80
+host = "${q.dashboard_domain}"
+path = "/"
+
+[[domains]]
+service = "plunk"
+port = 80
+host = "${q.landing_domain}"
+path = "/"
+
+[[domains]]
+service = "plunk"
+port = 80
+host = "${q.wiki_domain}"
+path = "/"
+
+[[domains]]
+service = "minio"
+port = 9001
+host = "${q.minio_domain}"
+path = "/"

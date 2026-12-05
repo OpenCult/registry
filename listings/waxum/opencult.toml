@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/waxum). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "waxum"
+name = "Waxum"
+tagline = "WhatsApp REST API gateway written in Rust, shipped as a single native binary"
+description = "Multi-session, multi-database (SQLite/Postgres/MySQL), 130+ REST endpoints: text/image/video/audio/document/sticker/location/contact/poll messages, reactions, scheduled and bulk (blast) sending, voice/video calls, HMAC-signed webhooks, JWT/Bearer auth, full-text message search, Swagger docs, and Prometheus metrics."
+categories = ["developer-tools", "chat", "automation"]
+license = "MIT"
+source = "https://github.com/imtaqin/waxum"
+homepage = "https://waxum.imtaqin.id"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Waxum on"
+required = true
+
+[env]
+SUPERADMIN_TOKEN = "${password:32}"
+
+[[domains]]
+service = "waxum"
+port = 3451
+host = "${q.main_domain}"

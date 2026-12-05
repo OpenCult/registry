@@ -1,0 +1,53 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/pinchflat). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "pinchflat"
+name = "Pinchflat"
+tagline = "Self-hosted YouTube downloader that allows you to download videos and playlists with a simple web interface"
+categories = ["video", "file-sharing", "media"]
+license = "AGPL-3.0"
+source = "https://github.com/kieraneglin/pinchflat"
+homepage = "https://github.com/kieraneglin/pinchflat"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Pinchflat on"
+required = true
+
+[env]
+BASE_ROUTE_PATH = "/"
+BASIC_AUTH_PASSWORD = "${password:32}"
+BASIC_AUTH_USERNAME = ""
+ENABLE_IPV6 = "false"
+ENABLE_PROMETHEUS = "false"
+EXPOSE_FEED_ENDPOINTS = "false"
+JOURNAL_MODE = "wal"
+LOG_LEVEL = "debug"
+TZ = "America/New_York"
+TZ_DATA_DIR = "/etc/elixir_tzdata_data"
+UMASK = "022"
+YT_DLP_WORKER_CONCURRENCY = "2"
+
+[[domains]]
+service = "pinchflat"
+port = 8945
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/files/config"
+content = ""
+
+[[mounts]]
+path = "files/files/downloads"
+content = ""

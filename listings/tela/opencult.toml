@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/tela). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "tela"
+name = "tela"
+tagline = "Self-hostable, markdown-native team wiki with live collaboration"
+description = "Self-hostable, markdown-native team wiki with live collaboration, full-text and semantic search, WebDAV sync, public spaces, Slidev decks, PDF export, and a built-in MCP server so AI agents are first-class editors."
+categories = ["wiki", "knowledge-base", "notes", "productivity"]
+license = "AGPL-3.0"
+source = "https://github.com/zcag/tela"
+homepage = "https://telawiki.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve tela on"
+required = true
+
+[env]
+TELA_API_KEY_SECRET = "${password:64}"
+TELA_PG_PASSWORD = "${password:32}"
+TELA_PUBLIC_BASE_URL = "https://${q.main_domain}"
+TELA_SHARE_SECRET = "${password:64}"
+
+[[domains]]
+service = "proxy"
+port = 80
+host = "${q.main_domain}"

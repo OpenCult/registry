@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/marimo). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "marimo"
+name = "marimo"
+tagline = "Open-source reactive Python notebook"
+description = "marimo is an open-source reactive Python notebook: notebooks are stored as pure Python files that version cleanly with git, cells automatically re-run when their inputs change, and any notebook can also be executed as a script or deployed as an interactive web app."
+categories = ["developer-tools"]
+license = "Apache-2.0"
+source = "https://github.com/marimo-team/marimo"
+homepage = "https://marimo.io"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve marimo on"
+required = true
+
+[env]
+APP_URL = "http://${q.main_domain}"
+MARIMO_TOKEN = "${password:32}"
+
+[[domains]]
+service = "marimo"
+port = 2718
+host = "${q.main_domain}"

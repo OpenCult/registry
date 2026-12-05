@@ -1,0 +1,83 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/obscura). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "obscura"
+name = "Obscura Browser"
+tagline = "Headless browser for AI agents with authenticated remote MCP and Chrome DevTools Protocol endpoints"
+categories = ["ai", "automation", "mcp", "marketing"]
+license = "Apache-2.0"
+source = "https://github.com/h4ckf0r0day/obscura"
+homepage = "https://github.com/h4ckf0r0day/obscura"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Obscura Browser on"
+required = true
+
+[env]
+OBSCURA_API_TOKEN = "${password:48}"
+OBSCURA_HOST = "${q.main_domain}"
+
+[[domains]]
+service = "caddy"
+port = 80
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/Caddyfile"
+content = """
+:80 {
+    @mcp path /mcp /mcp/*
+    @cdpVersion path /json/version /json/version/
+
+    handle @mcp {
+        @authorized header Authorization "Bearer {$OBSCURA_API_TOKEN}"
+
+        handle @authorized {
+            reverse_proxy obscura-mcp:3000
+        }
+
+        respond "Unauthorized" 401
+    }
+
+    handle @cdpVersion {
+        @authorized header Authorization "Bearer {$OBSCURA_API_TOKEN}"
+
+        handle @authorized {
+            header Content-Type application/json
+            respond `{"Browser":"Obscura","Protocol-Version":"1.3","webSocketDebuggerUrl":"wss://{$OBSCURA_HOST}/devtools/browser?access_token={$OBSCURA_API_TOKEN}"}` 200
+        }
+
+        respond "Unauthorized" 401
+    }
+
+    handle {
+        @authorizedByHeader header Authorization "Bearer {$OBSCURA_API_TOKEN}"
+        @authorizedByQuery {
+            path /devtools/*
+            query access_token={$OBSCURA_API_TOKEN}
+        }
+
+        handle @authorizedByHeader {
+            reverse_proxy obscura-cdp:9222
+        }
+
+        handle @authorizedByQuery {
+            reverse_proxy obscura-cdp:9222
+        }
+
+        respond "Unauthorized" 401
+    }
+}
+"""

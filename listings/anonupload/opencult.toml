@@ -1,0 +1,49 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/anonupload). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "anonupload"
+name = "AnonUpload"
+tagline = "Secure, anonymous file sharing application that does not require a database"
+description = "It is built with privacy as a priority, ensuring that the direct filename used is not displayed."
+categories = ["file-sharing", "security"]
+license = "GPL-3.0"
+source = "https://github.com/supernova3339/anonupload"
+homepage = "https://anonupload.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "admin_email"
+type = "email"
+prompt = "Email for the AnonUpload admin account"
+required = true
+
+[[questions]]
+id = "contact_email"
+type = "email"
+prompt = "Email for the AnonUpload admin account"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve AnonUpload on"
+required = true
+
+[env]
+ADMIN_EMAIL = "${q.admin_email}"
+ADMIN_PASSWORD = "${password:16}"
+CONTACT_EMAIL = "${q.contact_email}"
+
+[[domains]]
+service = "anonupload"
+port = 80
+host = "${q.main_domain}"

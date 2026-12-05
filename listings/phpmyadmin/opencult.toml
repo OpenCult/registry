@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/phpmyadmin). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "phpmyadmin"
+name = "Phpmyadmin"
+tagline = "Open-source web interface for managing MySQL and MariaDB databases"
+categories = ["databases"]
+license = "GPL-2.0"
+source = "https://github.com/phpmyadmin/phpmyadmin"
+homepage = "https://www.phpmyadmin.net/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Phpmyadmin on"
+required = true
+
+[env]
+MAX_EXECUTION_TIME = "600"
+MYSQL_DATABASE = "phpmyadmin"
+MYSQL_PASSWORD = "${password:32}"
+MYSQL_ROOT_PASSWORD = "${password:32}"
+MYSQL_USER = "phpmyadmin"
+UPLOAD_LIMIT = "512M"
+
+[[domains]]
+service = "phpmyadmin"
+port = 80
+host = "${q.main_domain}"

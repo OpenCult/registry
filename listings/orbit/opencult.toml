@@ -1,0 +1,51 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/orbit). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "orbit"
+name = "Orbit by Noveum"
+tagline = "Open-source task management with issues"
+description = "Open-source task management with issues, projects, sprints, docs, files, realtime collaboration and an OAuth MCP endpoint."
+categories = ["productivity", "project-management", "mcp"]
+license = "Apache-2.0"
+source = "https://github.com/Noveum/orbit"
+homepage = "https://orbit.noveum.ai"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Orbit by Noveum on"
+required = true
+
+[[questions]]
+id = "storage_domain"
+type = "domain"
+prompt = "Domain to serve Orbit by Noveum on"
+required = true
+
+[env]
+BETTER_AUTH_SECRET = "${password:64}"
+CRON_SECRET = "${password:64}"
+MINIO_PASSWORD = "${password:48}"
+ORBIT_APP_URL = "https://${q.main_domain}"
+ORBIT_STORAGE_URL = "https://${q.storage_domain}"
+POSTGRES_PASSWORD = "${password:48}"
+
+[[domains]]
+service = "orbit"
+port = 3000
+host = "${q.main_domain}"
+
+[[domains]]
+service = "storage"
+port = 9000
+host = "${q.storage_domain}"

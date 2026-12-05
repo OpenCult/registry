@@ -1,0 +1,47 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/letterfeed). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "letterfeed"
+name = "Letterfeed"
+tagline = "Convert email newsletters into RSS feeds"
+categories = ["email", "productivity"]
+license = "MIT"
+source = "https://github.com/leonmuscoden/letterfeed"
+homepage = "https://github.com/leonmuscoden/letterfeed"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Letterfeed on"
+required = true
+
+[env]
+LETTERFEED_APP_BASE_URL = "https://${q.main_domain}"
+LETTERFEED_AUTH_PASSWORD = "${password:32}"
+LETTERFEED_AUTH_USERNAME = "admin"
+LETTERFEED_AUTO_ADD_NEW_SENDERS = "false"
+LETTERFEED_BACKEND_URL = "http://backend:8000"
+LETTERFEED_DATABASE_URL = "sqlite:////data/letterfeed.db"
+LETTERFEED_EMAIL_CHECK_INTERVAL = "15"
+LETTERFEED_IMAP_PASSWORD = ""
+LETTERFEED_IMAP_SERVER = ""
+LETTERFEED_IMAP_USERNAME = ""
+LETTERFEED_MARK_AS_READ = "true"
+LETTERFEED_MOVE_TO_FOLDER = ""
+LETTERFEED_SEARCH_FOLDER = "INBOX"
+LETTERFEED_SECRET_KEY = "${password:64}"
+
+[[domains]]
+service = "frontend"
+port = 3000
+host = "${q.main_domain}"

@@ -1,0 +1,75 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/keycloak). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "keycloak"
+name = "Keycloak"
+tagline = "Open-source identity and access management tool with single sign-on (SSO)"
+categories = ["identity"]
+license = "Apache-2.0"
+source = "https://github.com/keycloak/keycloak"
+homepage = "https://www.keycloak.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Keycloak on"
+required = true
+
+[[questions]]
+id = "kc_hostname"
+type = "secret"
+prompt = "KC_HOSTNAME"
+required = true
+
+[[questions]]
+id = "keycloak_admin"
+type = "secret"
+prompt = "KEYCLOAK_ADMIN"
+required = true
+
+[[questions]]
+id = "keycloak_admin_password"
+type = "secret"
+prompt = "KEYCLOAK_ADMIN_PASSWORD"
+required = true
+
+[[questions]]
+id = "postgres_db"
+type = "secret"
+prompt = "POSTGRES_DB"
+required = true
+
+[[questions]]
+id = "postgres_password"
+type = "secret"
+prompt = "POSTGRES_PASSWORD"
+required = true
+
+[[questions]]
+id = "postgres_user"
+type = "secret"
+prompt = "POSTGRES_USER"
+required = true
+
+[env]
+KC_HOSTNAME = "${q.kc_hostname}"
+KEYCLOAK_ADMIN = "${q.keycloak_admin}"
+KEYCLOAK_ADMIN_PASSWORD = "${q.keycloak_admin_password}"
+POSTGRES_DB = "${q.postgres_db}"
+POSTGRES_PASSWORD = "${q.postgres_password}"
+POSTGRES_USER = "${q.postgres_user}"
+
+[[domains]]
+service = "keycloak"
+port = 8080
+host = "${q.main_domain}"

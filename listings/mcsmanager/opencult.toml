@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/mcsmanager). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "mcsmanager"
+name = "MCSManager"
+tagline = "A modern dashboard for managing Minecraft servers"
+description = "Primarily focused on Minecraft, but also supports other games and features a UI that's easy for beginners to use and supports i18n."
+categories = ["games", "monitoring"]
+license = "Apache-2.0"
+source = "https://github.com/MCSManager/MCSManager"
+homepage = "https://github.com/MCSManager/MCSManager"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve MCSManager on"
+required = true
+
+[[domains]]
+service = "web"
+port = 23333
+host = "${q.main_domain}"

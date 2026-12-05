@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/radarr). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "radarr"
+name = "Radarr"
+tagline = "Movie collection manager for Usenet and BitTorrent users"
+description = "Radarr is a movie collection manager for Usenet and BitTorrent users — it monitors RSS feeds for new releases of your wanted movies and grabs, sorts and renames them for your media server."
+categories = ["media", "automation"]
+license = "GPL-3.0"
+source = "https://github.com/Radarr/Radarr"
+homepage = "https://radarr.video"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Radarr on"
+required = true
+
+[env]
+DOWNLOADS_PATH = "/path/to/downloads"
+MOVIES_PATH = "/path/to/movies"
+
+[[domains]]
+service = "radarr"
+port = 7878
+host = "${q.main_domain}"

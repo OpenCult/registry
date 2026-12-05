@@ -1,0 +1,59 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/linkding). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "linkding"
+name = "Linkding"
+tagline = "Self-hosted bookmark manager with a clean and simple interface"
+categories = ["bookmarks"]
+license = "MIT"
+source = "https://github.com/sissbruecker/linkding"
+homepage = "https://linkding.link/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "csrf_trusted_origins"
+type = "domain"
+prompt = "Domain to serve Linkding on"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Linkding on"
+required = true
+
+[env]
+LD_AUTH_PROXY_LOGOUT_URL = ""
+LD_AUTH_PROXY_USERNAME_HEADER = ""
+LD_CONTEXT_PATH = ""
+LD_CSRF_TRUSTED_ORIGINS = "${q.csrf_trusted_origins}"
+LD_DB_DATABASE = ""
+LD_DB_ENGINE = ""
+LD_DB_HOST = ""
+LD_DB_OPTIONS = "{}"
+LD_DB_PASSWORD = "${password:32}"
+LD_DB_PORT = ""
+LD_DB_USER = ""
+LD_DISABLE_BACKGROUND_TASKS = "False"
+LD_DISABLE_URL_VALIDATION = "False"
+LD_ENABLE_AUTH_PROXY = "False"
+LD_SUPERUSER_NAME = ""
+LD_SUPERUSER_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "linkding"
+port = 9090
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/files/linkding-data"
+content = ""

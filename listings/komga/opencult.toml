@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/komga). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "komga"
+name = "Komga"
+tagline = "Media server for comics and mangas"
+description = "Komga is a media server for comics and mangas — it serves CBZ, CBR, EPUB and PDF libraries with a web reader, OPDS support and smart collections."
+categories = ["media"]
+license = "MIT"
+source = "https://github.com/gotson/komga"
+homepage = "https://komga.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Komga on"
+required = true
+
+[env]
+BOOKS_PATH = "/path/to/books"
+
+[[domains]]
+service = "komga"
+port = 25600
+host = "${q.main_domain}"

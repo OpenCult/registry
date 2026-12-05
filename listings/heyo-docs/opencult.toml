@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/heyo-docs). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "heyo-docs"
+name = "Heyo Docs"
+tagline = "A themeable documentation toolkit for React Router"
+description = "A themeable documentation toolkit for React Router, Next.js, and Astro with MDX content, search, OpenAPI references, and SEO built in."
+categories = ["knowledge-base", "cms", "developer-tools"]
+license = "MIT"
+source = "https://github.com/heyo-sh/heyo-docs"
+homepage = "https://docs.heyo.sh"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Heyo Docs on"
+required = true
+
+[env]
+SITE_URL = "https://${q.main_domain}"
+
+[[domains]]
+service = "heyo-docs"
+port = 3000
+host = "${q.main_domain}"

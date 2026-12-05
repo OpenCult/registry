@@ -1,0 +1,47 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/trek). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "trek"
+name = "TREK"
+tagline = "A minimalist, self-hosted trip planner with Kanban-style task boards"
+description = "A minimalist, self-hosted trip planner with Kanban-style task boards, budgets, packing lists, interactive maps, real-time collaboration, and OIDC single sign-on."
+categories = ["maps", "productivity"]
+license = "AGPL-3.0"
+source = "https://github.com/mauriceboe/TREK"
+homepage = "https://github.com/mauriceboe/TREK"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "admin_email"
+type = "email"
+prompt = "Email for the TREK admin account"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve TREK on"
+required = true
+
+[env]
+ADMIN_EMAIL = "${q.admin_email}"
+ADMIN_PASSWORD = "${password:16}"
+ALLOWED_ORIGINS = "http://${q.main_domain}"
+APP_URL = "http://${q.main_domain}"
+ENCRYPTION_KEY = "${password:64}"
+LOG_LEVEL = "info"
+TZ = "UTC"
+
+[[domains]]
+service = "trek"
+port = 3000
+host = "${q.main_domain}"

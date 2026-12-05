@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/otterwiki). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "otterwiki"
+name = "Otter Wiki"
+tagline = "An Otter Wiki is a simple, lightweight, and fast wiki engine built with Python and Flask"
+description = "It provides a user-friendly interface for creating and managing wiki content with markdown support."
+categories = ["wiki", "knowledge-base", "notes"]
+license = "MIT"
+source = "https://github.com/redimp/otterwiki"
+homepage = "https://otterwiki.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Otter Wiki on"
+required = true
+
+[[domains]]
+service = "otterwiki"
+port = 80
+host = "${q.main_domain}"

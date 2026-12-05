@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/freshrss). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "freshrss"
+name = "FreshRSS"
+tagline = "Lightweight RSS and Atom feed aggregator"
+categories = ["feeds"]
+license = "AGPL-3.0"
+source = "https://github.com/FreshRSS/FreshRSS"
+homepage = "https://freshrss.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve FreshRSS on"
+required = true
+
+[env]
+COPY_LOG_TO_SYSLOG = "On"
+COPY_SYSLOG_TO_STDERR = "On"
+CRON_MIN = "13,43"
+FRESHRSS_ENV = "production"
+FRESHRSS_VERSION = "latest"
+TZ = "UTC"
+
+[[domains]]
+service = "freshrss"
+port = 80
+host = "${q.main_domain}"

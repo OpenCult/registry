@@ -1,0 +1,48 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/blogfactory). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "blogfactory"
+name = "BlogFactory"
+tagline = "Self-hosted control plane for AI-assisted content operations and human-approved CMS draft delivery"
+categories = ["ai", "automation", "cms"]
+license = "AGPL-3.0"
+source = "https://github.com/BlogFactoryHQ/blogfactory"
+homepage = "https://blogfactory.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "admin_email"
+type = "email"
+prompt = "Email for the BlogFactory admin account"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve BlogFactory on"
+required = true
+
+[env]
+ADMIN_EMAILS = "${q.admin_email}"
+API_KEY_ENCRYPTION_SECRET = "${base64:48}"
+BLOGFACTORY_ALLOW_SIGNUP = "true"
+BLOGFACTORY_URL = "https://${q.main_domain}"
+CRON_SECRET = "${base64:48}"
+JWT_SECRET = "${base64:48}"
+MINIO_ROOT_PASSWORD = "${password:48}"
+MINIO_ROOT_USER = "blogfactory"
+POSTGRES_PASSWORD = "${password:48}"
+
+[[domains]]
+service = "web"
+port = 80
+host = "${q.main_domain}"

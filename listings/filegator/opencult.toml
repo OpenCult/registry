@@ -1,0 +1,31 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/filegator). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "filegator"
+name = "FileGator"
+tagline = "Simple self-hosted web file manager with multi-user support"
+categories = ["file-sharing"]
+license = "MIT"
+source = "https://github.com/filegator/filegator"
+homepage = "https://filegator.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve FileGator on"
+required = true
+
+[[domains]]
+service = "filegator"
+port = 8080
+host = "${q.main_domain}"

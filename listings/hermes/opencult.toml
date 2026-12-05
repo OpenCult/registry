@@ -1,0 +1,52 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/hermes). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "hermes"
+name = "Hermes"
+tagline = "Open agent runtime from Nous Research"
+description = "Hermes is an open agent runtime from Nous Research, exposing an OpenAI-compatible gateway API and a supervised web dashboard for building and running AI agents."
+categories = ["ai"]
+license = "MIT"
+source = "https://github.com/NousResearch/hermes-agent"
+homepage = "https://hermes-agent.nousresearch.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "dashboard_domain"
+type = "domain"
+prompt = "Domain to serve Hermes on"
+required = true
+
+[[questions]]
+id = "gateway_domain"
+type = "domain"
+prompt = "Domain to serve Hermes on"
+required = true
+
+[env]
+API_SERVER_ENABLED = "true"
+API_SERVER_HOST = "0.0.0.0"
+API_SERVER_KEY = "${password:32}"
+HERMES_DASHBOARD = "1"
+HERMES_DASHBOARD_BASIC_AUTH_PASSWORD = "${base64:96}"
+HERMES_DASHBOARD_BASIC_AUTH_SECRET = "${base64:32}"
+HERMES_DASHBOARD_BASIC_AUTH_USERNAME = "admin"
+
+[[domains]]
+service = "hermes"
+port = 9119
+host = "${q.dashboard_domain}"
+
+[[domains]]
+service = "hermes"
+port = 8642
+host = "${q.gateway_domain}"

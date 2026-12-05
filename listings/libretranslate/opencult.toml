@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/libretranslate). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "libretranslate"
+name = "LibreTranslate"
+tagline = "Free and open-source machine translation API, powered by Argos Translate"
+description = "Self-hosted, no external dependencies, and supports multiple languages."
+categories = ["translation", "developer-tools", "ai", "learning"]
+license = "AGPL-3.0"
+source = "https://github.com/LibreTranslate/LibreTranslate"
+homepage = "https://libretranslate.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve LibreTranslate on"
+required = true
+
+[[domains]]
+service = "libretranslate"
+port = 5000
+host = "${q.main_domain}"

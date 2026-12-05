@@ -1,0 +1,130 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/taiga). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "taiga"
+name = "Taiga"
+tagline = "Free and open-source project management platform for agile developers, designers and project managers"
+categories = ["project-management", "productivity"]
+license = "MPL-2.0"
+source = "https://github.com/taigaio/taiga-docker"
+homepage = "https://taiga.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MPL-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Taiga on"
+required = true
+
+[env]
+ATTACHMENTS_MAX_AGE = "360"
+EMAIL_BACKEND = "console"
+EMAIL_DEFAULT_FROM = "changeme@example.com"
+EMAIL_HOST = "smtp.example.com"
+EMAIL_HOST_PASSWORD = "password"
+EMAIL_HOST_USER = "user"
+EMAIL_PORT = "587"
+EMAIL_USE_SSL = "False"
+EMAIL_USE_TLS = "False"
+ENABLE_TELEMETRY = "False"
+POSTGRES_PASSWORD = "${password:32}"
+POSTGRES_USER = "taiga"
+PUBLIC_REGISTER_ENABLED = "False"
+PUBLIC_REGISTER_ENABLED_FRONT = "false"
+RABBITMQ_ERLANG_COOKIE = "${password:32}"
+RABBITMQ_PASS = "${password:32}"
+RABBITMQ_USER = "taiga"
+RABBITMQ_VHOST = "taiga"
+SECRET_KEY = "${password:64}"
+SUBPATH = ""
+TAIGA_DOMAIN = "${q.main_domain}"
+TAIGA_SCHEME = "https"
+WEBSOCKETS_SCHEME = "wss"
+
+[[domains]]
+service = "taiga-gateway"
+port = 80
+host = "${q.main_domain}"
+path = "/"
+
+[[mounts]]
+path = "files/volumes/nginx/taiga.conf"
+content = """
+server {
+    listen 80 default_server;
+
+    client_max_body_size 100M;
+    charset utf-8;
+
+    location / {
+        proxy_pass http://taiga-front/;
+        proxy_pass_header Server;
+        proxy_set_header Host $http_host;
+        proxy_redirect off;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Scheme $scheme;
+    }
+
+    location /api/ {
+        proxy_pass http://taiga-back:8000/api/;
+        proxy_pass_header Server;
+        proxy_set_header Host $http_host;
+        proxy_redirect off;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Scheme $scheme;
+    }
+
+    location /admin/ {
+        proxy_pass http://taiga-back:8000/admin/;
+        proxy_pass_header Server;
+        proxy_set_header Host $http_host;
+        proxy_redirect off;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Scheme $scheme;
+    }
+
+    location /static/ {
+        alias /taiga/static/;
+    }
+
+    location /_protected/ {
+        internal;
+        alias /taiga/media/;
+        add_header Content-disposition "attachment";
+    }
+
+    location /media/exports/ {
+        alias /taiga/media/exports/;
+        add_header Content-disposition "attachment";
+    }
+
+    location /media/ {
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Scheme $scheme;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_pass http://taiga-protected:8003/;
+        proxy_redirect off;
+    }
+
+    location /events {
+        proxy_pass http://taiga-events:8888/events;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_connect_timeout 7d;
+        proxy_send_timeout 7d;
+        proxy_read_timeout 7d;
+    }
+}
+"""

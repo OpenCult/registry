@@ -1,0 +1,31 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/actualbudget). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "actualbudget"
+name = "Actual Budget"
+tagline = "A super fast and privacy-focused app for managing your finances"
+categories = ["finance"]
+license = "MIT"
+source = "https://github.com/actualbudget/actual"
+homepage = "https://actualbudget.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Actual Budget on"
+required = true
+
+[[domains]]
+service = "actualbudget"
+port = 5006
+host = "${q.main_domain}"

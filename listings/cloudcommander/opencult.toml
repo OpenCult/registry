@@ -1,0 +1,48 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/cloudcommander). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "cloudcommander"
+name = "Cloud Commander"
+tagline = "File manager for the web"
+description = "It includes a command-line console and a text editor. Cloud Commander helps you manage your server and work with files, directories and programs in a web browser."
+categories = ["file-sharing", "developer-tools"]
+license = "MIT"
+source = "https://github.com/coderaiser/cloudcmd"
+homepage = "https://cloudcmd.io"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve Cloud Commander on"
+required = true
+
+[[questions]]
+id = "password"
+type = "secret"
+prompt = "PASSWORD"
+required = true
+
+[[questions]]
+id = "username"
+type = "secret"
+prompt = "USERNAME"
+required = true
+
+[env]
+PASSWORD = "${q.password}"
+USERNAME = "${q.username}"
+
+[[domains]]
+service = "cloudcmd"
+port = 80
+host = "${q.domain}"

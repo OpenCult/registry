@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/easyappointments). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "easyappointments"
+name = "Easy!Appointments"
+tagline = "Highly customizable web application that allows customers to book appointments with you via a sophisticated web…"
+description = "Easy!Appointments is a highly customizable web application that allows customers to book appointments with you via a sophisticated web interface."
+categories = ["calendar"]
+license = "GPL-3.0"
+source = "https://github.com/alextselegidis/easyappointments"
+homepage = "https://easyappointments.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Easy!Appointments on"
+required = true
+
+[env]
+DB_PASSWORD = "${password:32}"
+DOMAIN = "${q.main_domain}"
+
+[[domains]]
+service = "easyappointments"
+port = 80
+host = "${q.main_domain}"

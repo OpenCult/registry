@@ -1,0 +1,66 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/homeassistant). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "homeassistant"
+name = "Home Assistant"
+tagline = "Home automation platform that makes sure you can control your smart devices locally"
+categories = ["home-automation", "developer-tools"]
+license = "Apache-2.0"
+source = "https://github.com/home-assistant/core"
+homepage = "https://www.home-assistant.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Home Assistant on"
+required = true
+
+[[domains]]
+service = "homeassistant"
+port = 8123
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/configuration.yaml"
+content = """
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 192.168.0.0/16 # Local LAN Subnet
+    - 172.0.0.0/8 # Docker Subnet
+    - 10.0.0.0/16 # Docker Swarm Subnet
+"""
+
+[[mounts]]
+path = "files/automations.yaml"
+content = ""
+
+[[mounts]]
+path = "files/scripts.yaml"
+content = ""
+
+[[mounts]]
+path = "files/scenes.yaml"
+content = ""

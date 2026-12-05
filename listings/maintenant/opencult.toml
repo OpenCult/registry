@@ -1,0 +1,63 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/maintenant). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "maintenant"
+name = "maintenant"
+tagline = "Self-hosted monitoring for Docker, Swarm and Kubernetes in a single Go binary that uses about 100 MB of RAM"
+description = "maintenant has no login of its own, so this template puts an nginx basic-auth proxy in front of it: the user is admin and the password is the AUTH_PASSWORD variable in the Environment tab. Heartbeat pings and the public status page stay reachable without auth."
+categories = ["monitoring", "developer-tools"]
+license = "Apache-2.0"
+source = "https://github.com/kolapsis/maintenant"
+homepage = "https://maintenant.dev"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve maintenant on"
+required = true
+
+[env]
+AUTH_PASSWORD = "${password:32}"
+AUTH_USER = "admin"
+MAINTENANT_BASE_URL = "https://${q.main_domain}"
+
+[[domains]]
+service = "maintenant"
+port = 8080
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/default.conf"
+content = """
+server {
+    listen 8080;
+    server_name _;
+
+    auth_basic "maintenant";
+    auth_basic_user_file /tmp/htpasswd;
+
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+
+    location ~ ^/((ping|status|assets|screenshots)(/|$)|workbox-|favicon|icon|(sw|registerSW)[.]js$|manifest[.]webmanifest$|apple-touch-icon[.]png$|logo[.]svg$) {
+        auth_basic off;
+        proxy_pass http://maintenant-app:8080;
+    }
+
+    location / {
+        proxy_pass http://maintenant-app:8080;
+    }
+}
+"""

@@ -1,0 +1,59 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/itsaplan). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "itsaplan"
+name = "It's a Plan"
+tagline = "Open-source project management and issue tracking platform where people and AI agents work together"
+categories = ["project-management", "ai"]
+license = "AGPL-3.0"
+source = "https://github.com/croffasia/itsaplan"
+homepage = "https://itsaplan.dev"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve It's a Plan on"
+required = true
+
+[[questions]]
+id = "s3_access_key"
+type = "text"
+prompt = "s3 access key"
+default = "admin"
+
+[env]
+API_DOMAIN = "api.${q.main_domain}"
+API_URL = "https://${env.API_DOMAIN}"
+APP_ENCRYPTION_KEY = "${base64:32}"
+APP_URL = "https://${q.main_domain}"
+BACKUP_RETENTION_DAYS = "30"
+BETTER_AUTH_SECRET = "${base64:32}"
+POSTGRES_DB = "itsaplan"
+POSTGRES_PASSWORD = "${password:32}"
+POSTGRES_USER = "itsaplan"
+S3_ACCESS_KEY_ID = "${q.s3_access_key}"
+S3_BUCKET = "planner-attachments"
+S3_FORCE_PATH_STYLE = "true"
+S3_REGION = "us-east-1"
+S3_SECRET_ACCESS_KEY = "${password:32}"
+VERSION = "1.10.0"
+
+[[domains]]
+service = "api"
+port = 3000
+host = "${env.API_DOMAIN}"
+
+[[domains]]
+service = "web"
+port = 3001
+host = "${q.main_domain}"

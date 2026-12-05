@@ -1,0 +1,40 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/shlink). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "shlink"
+name = "Shlink"
+tagline = "URL shortener that can be used to serve shortened URLs under your own domain"
+categories = ["file-sharing", "productivity"]
+license = "MIT"
+source = "https://github.com/shlinkio/shlink"
+homepage = "https://shlink.io"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Shlink on"
+required = true
+
+[env]
+DEFAULT_DOMAIN = "${q.main_domain}"
+INITIAL_API_KEY = "${password:30}"
+
+[[domains]]
+service = "shlink-web"
+port = 8080
+host = "web-${q.main_domain}"
+
+[[domains]]
+service = "shlink"
+port = 8080
+host = "${q.main_domain}"

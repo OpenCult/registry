@@ -1,0 +1,48 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/logto). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "logto"
+name = "Logto"
+tagline = "Open-source Identity and Access Management (IAM) platform designed to streamline Customer Identity and Access…"
+description = "Logto is an open-source Identity and Access Management (IAM) platform designed to streamline Customer Identity and Access Management (CIAM) and Workforce Identity Management."
+categories = ["identity"]
+license = "MPL-2.0"
+source = "https://github.com/logto-io/logto"
+homepage = "https://logto.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MPL-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "admin_domain"
+type = "domain"
+prompt = "Domain to serve Logto on"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Logto on"
+required = true
+
+[env]
+LOGTO_ADMIN_ENDPOINT = "http://${q.admin_domain}"
+LOGTO_ENDPOINT = "http://${q.main_domain}"
+LOGTO_POSTGRES_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "app"
+port = 3001
+host = "${q.main_domain}"
+
+[[domains]]
+service = "app"
+port = 3002
+host = "${q.admin_domain}"

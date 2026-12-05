@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/ghostfolio). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "ghostfolio"
+name = "Ghostfolio"
+tagline = "Open-source wealth management software that helps you track your assets"
+description = "Ghostfolio is an open-source wealth management software that helps you track your assets — stocks, ETFs, cryptocurrencies and bank accounts — with performance, allocation and dividend analytics."
+categories = ["finance"]
+license = "AGPL-3.0"
+source = "https://github.com/ghostfolio/ghostfolio"
+homepage = "https://ghostfol.io"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Ghostfolio on"
+required = true
+
+[env]
+ACCESS_TOKEN_SALT = "${base64:32}"
+DB_PASSWORD = "${password:24}"
+JWT_SECRET_KEY = "${base64:32}"
+
+[[domains]]
+service = "ghostfolio"
+port = 3333
+host = "${q.main_domain}"

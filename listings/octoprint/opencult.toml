@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/octoprint). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "octoprint"
+name = "OctoPrint"
+tagline = "Web interface for your 3D printer"
+description = "OctoPrint is the web interface for your 3D printer — control and monitor prints remotely, upload G-code, watch progress and webcam feeds, and extend it with plugins, all from the browser."
+categories = ["monitoring"]
+license = "AGPL-3.0"
+source = "https://github.com/OctoPrint/OctoPrint"
+homepage = "https://octoprint.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OctoPrint on"
+required = true
+
+[[domains]]
+service = "octoprint"
+port = 5000
+host = "${q.main_domain}"

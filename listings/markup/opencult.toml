@@ -1,0 +1,41 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/markup). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "markup"
+name = "Markup"
+tagline = "Fast, keyboard-first markdown workspace with live preview"
+description = "Markup is a fast, keyboard-first markdown workspace with live preview, graph view, whiteboards, mind maps, and PostgreSQL-powered cloud sync."
+categories = ["notes", "developer-tools"]
+license = "Apache-2.0"
+source = "https://github.com/pphilfre/markup"
+homepage = "https://home.markup.freddiephilpot.dev/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Markup on"
+required = true
+
+[env]
+DATABASE_URL = "postgresql://markup:${env.POSTGRES_PASSWORD}@db:5432/markup"
+NEXT_PUBLIC_SITE_URL = "https://${q.main_domain}"
+NEXT_PUBLIC_WORKOS_REDIRECT_URI = "https://${q.main_domain}/callback"
+POSTGRES_PASSWORD = "${password:32}"
+WORKOS_API_KEY = "sk_change_me"
+WORKOS_CLIENT_ID = "client_id_change_me"
+WORKOS_COOKIE_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "markup"
+port = 3000
+host = "${q.main_domain}"

@@ -1,0 +1,53 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/terarouter). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "terarouter"
+name = "Tera Router"
+tagline = "Self-hosted AI router: a single OpenAI/Anthropic-compatible gateway in front of all your providers"
+description = "Self-hosted AI router: a single OpenAI/Anthropic-compatible gateway in front of all your providers, with a dashboard for accounts, routing, model catalogs, and cost analytics."
+categories = ["ai", "networking", "developer-tools"]
+license = "GPL-3.0"
+source = "https://github.com/montara-project/tera-router"
+homepage = "https://terarouter.xyz"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "admin_email"
+type = "email"
+prompt = "Email for the Tera Router admin account"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Tera Router on"
+required = true
+
+[env]
+ADMIN_EMAIL = "${q.admin_email}"
+ADMIN_PASSWORD = "${password:32}"
+APP_SECRET = "${base64:48}"
+HEADROOM_PROXY_TOKEN = "${base64:32}"
+MACHINE_ID = "${port}"
+OIDC_CLIENT_ID = ""
+OIDC_CLIENT_SECRET = ""
+OIDC_ISSUER = ""
+OIDC_PROVIDER_NAME = ""
+OIDC_REDIRECT_URL = ""
+SENTRY_DSN = ""
+TERA_HOST = "${q.main_domain}"
+TRUSTED_PROXIES = "10.0.1.0/24,173.245.48.0/20,103.21.244.0/22,103.22.200.0/22,103.31.4.0/22,141.101.64.0/18,108.162.192.0/18,190.93.240.0/20,188.114.96.0/20,197.234.240.0/22,198.41.128.0/17,162.158.0.0/15,104.16.0.0/13,104.24.0.0/14,172.64.0.0/13,131.0.72.0/22,2400:cb00::/32,2606:4700::/32,2803:f800::/32,2405:b500::/32,2405:8100::/32,2a06:98c0::/29,2c0f:f248::/32"
+
+[[domains]]
+service = "terarouter"
+port = 8080
+host = "${q.main_domain}"

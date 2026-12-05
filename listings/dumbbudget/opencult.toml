@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/dumbbudget). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "dumbbudget"
+name = "DumbBudget"
+tagline = "Simple, self-hosted budget tracking service with PIN protection and no database required"
+categories = ["finance"]
+license = "GPL-3.0"
+source = "https://github.com/DumbWareio/DumbBudget"
+homepage = "https://dumbware.io/DumbBudget"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve DumbBudget on"
+required = true
+
+[env]
+ALLOWED_ORIGINS = "${q.main_domain}"
+BASE_URL = "${q.main_domain}"
+CURRENCY = "USD"
+DUMBBUDGET_PIN = "${password:16}"
+INSTANCE_NAME = ""
+SITE_TITLE = "DumbBudget"
+
+[[domains]]
+service = "dumbbudget"
+port = 3000
+host = "${q.main_domain}"

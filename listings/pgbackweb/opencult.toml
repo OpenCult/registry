@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/pgbackweb). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "pgbackweb"
+name = "PG Back Web"
+tagline = "Open-source PostgreSQL backup manager with a user-friendly web interface"
+description = "PG Back Web is an open-source PostgreSQL backup manager with a user-friendly web interface: scheduled backups powered by pg_dump, local and S3 destinations, execution logs, instant download and restore, database health checks and webhooks."
+categories = ["databases", "backup", "developer-tools"]
+license = "AGPL-3.0"
+source = "https://github.com/eduardolat/pgbackweb"
+homepage = "https://github.com/eduardolat/pgbackweb"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve PG Back Web on"
+required = true
+
+[env]
+PBW_ENCRYPTION_KEY = "${base64:32}"
+POSTGRES_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "pgbackweb"
+port = 8085
+host = "${q.main_domain}"

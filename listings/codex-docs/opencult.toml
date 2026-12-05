@@ -1,0 +1,63 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/codex-docs). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "codex-docs"
+name = "CodeX Docs"
+tagline = "CodeX is a comprehensive platform that brings together passionate engineers"
+description = "CodeX is a comprehensive platform that brings together passionate engineers, designers, and specialists to create high-quality open-source projects. It includes Editor.js, Hawk.so, CodeX Notes, and more."
+categories = ["knowledge-base", "developer-tools", "productivity"]
+license = "Apache-2.0"
+source = "https://github.com/codex-team/codex.docs"
+homepage = "https://codex.so"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve CodeX Docs on"
+required = true
+
+[[questions]]
+id = "auth_password"
+type = "secret"
+prompt = "AUTH_PASSWORD"
+required = true
+
+[[questions]]
+id = "auth_secret"
+type = "secret"
+prompt = "AUTH_SECRET"
+required = true
+
+[[questions]]
+id = "mongo_password"
+type = "secret"
+prompt = "MONGO_PASSWORD"
+required = true
+
+[env]
+AUTH_PASSWORD = "${q.auth_password}"
+AUTH_SECRET = "${q.auth_secret}"
+MONGO_PASSWORD = "${q.mongo_password}"
+MONGO_USERNAME = "mongo"
+
+[[domains]]
+service = "codex"
+port = 3000
+host = "${q.domain}"
+
+[[mounts]]
+path = "files/docs-config.yaml"
+content = """
+# Custom Config, view Here https://github.com/codex-team/codex.docs/blob/main/docs-config.yaml
+# Can Also Be configured with ENV, see here https://docs.codex.so/configuration#override-properties-with-environment-variables
+"""

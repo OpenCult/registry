@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/monica). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "monica"
+name = "Monica"
+tagline = "Open-source personal CRM to organize your interactions with the people you care about"
+description = "Monica is an open-source personal CRM to organize your interactions with the people you care about: contacts, reminders, notes, activities, gifts and journals, all in one private place."
+categories = ["business", "productivity"]
+license = "AGPL-3.0"
+source = "https://github.com/monicahq/monica"
+homepage = "https://www.monicahq.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Monica on"
+required = true
+
+[env]
+APP_KEY = "${password:32}"
+APP_URL = "https://${q.main_domain}"
+DB_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "app"
+port = 80
+host = "${q.main_domain}"

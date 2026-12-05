@@ -1,0 +1,42 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/openwa). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "openwa"
+name = "OpenWA"
+tagline = "Free, self-hosted WhatsApp API gateway with a REST API, webhooks, multi-session support, and a bundled web dashboard"
+categories = ["chat", "developer-tools", "networking", "automation"]
+license = "MIT"
+source = "https://github.com/rmyndharis/OpenWA"
+homepage = "https://www.open-wa.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OpenWA on"
+required = true
+
+[env]
+AUTO_START_SESSIONS = "true"
+CSP_UPGRADE_INSECURE_REQUESTS = "false"
+ENABLE_SWAGGER = "true"
+ENGINE_TYPE = "whatsapp-web.js"
+MCP_ENABLED = "true"
+MCP_READONLY = "true"
+NODE_ENV = "production"
+PORT = "2785"
+TZ = "UTC"
+
+[[domains]]
+service = "openwa"
+port = 2785
+host = "${q.main_domain}"

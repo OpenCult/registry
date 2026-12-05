@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/docuseal). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "docuseal"
+name = "Docuseal"
+tagline = "Self-hosted document management system"
+categories = ["documents"]
+license = "AGPL-3.0"
+source = "https://github.com/docusealco/docuseal"
+homepage = "https://www.docuseal.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Docuseal on"
+required = true
+
+[env]
+POSTGRES_DB = "docuseal"
+POSTGRES_PASSWORD = "postgres"
+POSTGRES_USER = "postgres"
+
+[[domains]]
+service = "app"
+port = 3000
+host = "${q.main_domain}"

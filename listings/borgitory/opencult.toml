@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/borgitory). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "borgitory"
+name = "Borgitory"
+tagline = "A web interface for managing BorgBackup archives"
+description = "Allows browsing, mounting (via FUSE), and handling backup repositories."
+categories = ["backup", "bookmarks"]
+license = "MIT"
+source = "https://github.com/mlapaglia/borgitory"
+homepage = "https://github.com/mlapaglia/borgitory"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Borgitory on"
+required = true
+
+[[domains]]
+service = "borgitory"
+port = 8000
+host = "${q.main_domain}"

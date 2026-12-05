@@ -1,0 +1,48 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/legejo). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "legejo"
+name = "Legejo"
+tagline = "Self-hosted library for your EPUB books"
+description = "Legejo is a self-hosted library for your EPUB books, with a web reader, Kobo sync, OPDS for reading apps, KOReader progress sync, shared shelves and audiobooks. Runs on SQLite with no other services needed."
+categories = ["media"]
+license = "AGPL-3.0"
+source = "https://github.com/jularboolean/legejo"
+homepage = "https://github.com/jularboolean/legejo"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Legejo on"
+required = true
+
+[env]
+LEGEJO_ADMIN_PASSWORD = "${password:24}"
+LEGEJO_ADMIN_USER = "admin"
+LEGEJO_AI_API_KEY = ""
+LEGEJO_FULLTEXT = ""
+LEGEJO_MAIL_FROM = ""
+LEGEJO_MCP = "false"
+LEGEJO_OIDC_CLIENT_ID = ""
+LEGEJO_OIDC_CLIENT_SECRET = ""
+LEGEJO_OIDC_ISSUER = ""
+LEGEJO_PUBLIC_URL = "http://${q.main_domain}"
+LEGEJO_SMTP_HOST = ""
+LEGEJO_SMTP_PASSWORD = ""
+LEGEJO_SMTP_PORT = "587"
+LEGEJO_SMTP_USER = ""
+
+[[domains]]
+service = "legejo"
+port = 3000
+host = "${q.main_domain}"

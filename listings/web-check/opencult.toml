@@ -1,0 +1,50 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/web-check). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "web-check"
+name = "Web-Check"
+tagline = "Powerful all-in-one website analyzer that provides detailed insights into any website's security"
+description = "Web-Check is a powerful all-in-one website analyzer that provides detailed insights into any website's security, performance, and functionality."
+categories = ["search", "security", "monitoring", "marketing"]
+license = "MIT"
+source = "https://github.com/lissy93/web-check"
+homepage = "https://github.com/lissy93/web-check"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Web-Check on"
+required = true
+
+[env]
+API_CORS_ORIGIN = "*"
+API_ENABLE_RATE_LIMIT = "true"
+API_TIMEOUT_LIMIT = "10000"
+BUILT_WITH_API_KEY = ""
+CLOUDMERSIVE_API_KEY = ""
+DISABLE_GUI = "false"
+ENABLE_ANALYTICS = "false"
+GOOGLE_CLOUD_API_KEY = ""
+PORT = "3000"
+REACT_APP_SHODAN_API_KEY = ""
+REACT_APP_WHO_API_KEY = ""
+SECURITY_TRAILS_API_KEY = ""
+TORRENT_IP_API_KEY = ""
+TRANCO_API_KEY = ""
+TRANCO_USERNAME = ""
+URL_SCAN_API_KEY = ""
+
+[[domains]]
+service = "web-check"
+port = 3000
+host = "${q.main_domain}"

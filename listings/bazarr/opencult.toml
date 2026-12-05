@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/bazarr). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "bazarr"
+name = "Bazarr"
+tagline = "Companion application to Sonarr and Radarr that manages and downloads subtitles based on your requirements"
+categories = ["media"]
+license = "GPL-3.0"
+source = "https://github.com/morpheus65535/bazarr"
+homepage = "https://www.bazarr.media/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Bazarr on"
+required = true
+
+[env]
+MOVIES_PATH = "/path/to/movies"
+TV_PATH = "/path/to/tv"
+
+[[domains]]
+service = "bazarr"
+port = 6767
+host = "${q.main_domain}"

@@ -1,0 +1,69 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/obsidian-livesync). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "obsidian-livesync"
+name = "Obsidian LiveSync"
+tagline = "Obsidian LiveSync with CouchDB for real-time note synchronization"
+categories = ["databases", "file-sharing", "notes"]
+license = "MIT"
+source = "https://github.com/vrtmrz/obsidian-livesync"
+homepage = "https://obsidian.md/sync"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "couchdb_user"
+type = "text"
+prompt = "COUCHDB USER"
+default = "admin"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Obsidian LiveSync on"
+required = true
+
+[[questions]]
+id = "couchdb_password"
+type = "secret"
+prompt = "COUCHDB_PASSWORD"
+required = true
+
+[env]
+COUCHDB_PASSWORD = "${q.couchdb_password}"
+COUCHDB_USER = "${q.couchdb_user}"
+
+[[domains]]
+service = "couchdb"
+port = 5984
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/local.ini"
+content = """
+[couchdb]
+single_node = true
+max_document_size = 50000000
+
+[httpd]
+WWW-Authenticate = Basic realm="couchdb"
+enable_cors = true
+
+[chttpd]
+bind_address = 0.0.0.0
+enable_cors = true
+require_valid_user = true
+max_http_request_size = 4294967296
+
+[cors]
+credentials = true
+origins = app://obsidian.md,capacitor://localhost,http://localhost,
+"""

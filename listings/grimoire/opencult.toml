@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/grimoire). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "grimoire"
+name = "Grimoire"
+tagline = "Self-hosted bookmarking app designed for speed and simplicity"
+categories = ["bookmarks", "knowledge-base"]
+license = "MIT"
+source = "https://github.com/goniszewski/grimoire"
+homepage = "https://github.com/goniszewski/grimoire"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Grimoire on"
+required = true
+
+[env]
+PORT = "5173"
+PUBLIC_HTTPS_ONLY = "true"
+PUBLIC_ORIGIN = "https://${q.main_domain}"
+PUBLIC_SIGNUP_DISABLED = "false"
+
+[[domains]]
+service = "grimoire"
+port = 5173
+host = "${q.main_domain}"

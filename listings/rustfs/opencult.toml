@@ -1,0 +1,47 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/rustfs). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "rustfs"
+name = "RustFS"
+tagline = "High-performance, S3-compatible distributed object storage system built in Rust"
+description = "2.3x faster than MinIO for small objects, with full S3 API compatibility."
+categories = ["storage", "developer-tools"]
+license = "Apache-2.0"
+source = "https://github.com/rustfs/rustfs"
+homepage = "https://rustfs.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "api_domain"
+type = "domain"
+prompt = "Domain to serve RustFS on"
+required = true
+
+[[questions]]
+id = "console_domain"
+type = "domain"
+prompt = "Domain to serve RustFS on"
+required = true
+
+[env]
+RUSTFS_ACCESS_KEY = "rustfsadmin"
+RUSTFS_SECRET_KEY = "${password:16}"
+
+[[domains]]
+service = "rustfs"
+port = 9001
+host = "${q.console_domain}"
+
+[[domains]]
+service = "rustfs"
+port = 9000
+host = "${q.api_domain}"

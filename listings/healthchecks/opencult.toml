@@ -1,0 +1,50 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/healthchecks). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "healthchecks"
+name = "Healthchecks"
+tagline = "Open-source cron job and background task monitoring service that alerts you when your scheduled jobs fail to check in"
+description = "Registration is closed by default: create the first admin by running ./manage.py createsuperuser in the healthchecks container terminal."
+categories = ["monitoring", "automation"]
+license = "BSD-3-Clause"
+source = "https://github.com/healthchecks/healthchecks"
+homepage = "https://healthchecks.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License BSD-3-Clause as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Healthchecks on"
+required = true
+
+[env]
+ALLOWED_HOSTS = "${q.main_domain}"
+DB_NAME = "healthchecks"
+DB_PASSWORD = "${password:32}"
+DB_USER = "healthchecks"
+DEBUG = "False"
+DEFAULT_FROM_EMAIL = "healthchecks@${q.main_domain}"
+EMAIL_HOST = ""
+EMAIL_HOST_PASSWORD = ""
+EMAIL_HOST_USER = ""
+EMAIL_PORT = "587"
+EMAIL_USE_TLS = "True"
+PING_ENDPOINT = "https://${q.main_domain}/ping/"
+REGISTRATION_OPEN = "False"
+SECRET_KEY = "${password:64}"
+SITE_NAME = "Healthchecks"
+SITE_ROOT = "https://${q.main_domain}"
+
+[[domains]]
+service = "healthchecks"
+port = 8000
+host = "${q.main_domain}"

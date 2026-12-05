@@ -1,0 +1,44 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/peertube). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "peertube"
+name = "PeerTube"
+tagline = "Decentralized, federated video platform (ActivityPub)"
+description = "PeerTube is a decentralized, federated video platform (ActivityPub) — host and share videos on your own instance, stream with peer-to-peer assistance, and follow channels across the fediverse."
+categories = ["video", "media"]
+license = "AGPL-3.0"
+source = "https://github.com/Chocobozzz/PeerTube"
+homepage = "https://joinpeertube.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "admin_email"
+type = "email"
+prompt = "Email for the PeerTube admin account"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve PeerTube on"
+required = true
+
+[env]
+ADMIN_EMAIL = "${q.admin_email}"
+DB_PASSWORD = "${password:32}"
+PEERTUBE_SECRET = "${hex:64}"
+WEBSERVER_HOSTNAME = "${q.main_domain}"
+
+[[domains]]
+service = "peertube"
+port = 9000
+host = "${q.main_domain}"

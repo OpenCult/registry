@@ -1,0 +1,51 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/hyperdx). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "hyperdx"
+name = "HyperDX"
+tagline = "HyperDX searches and visualizes logs, traces, metrics, and session replays"
+description = "Includes ClickHouse, MongoDB, and the ClickStack OpenTelemetry collector."
+categories = ["monitoring"]
+license = "MIT"
+source = "https://github.com/hyperdxio/hyperdx"
+homepage = "https://hyperdx.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve HyperDX on"
+required = true
+
+[env]
+CLICKHOUSE_PASSWORD = "${password:32}"
+HYPERDX_URL = "http://${q.main_domain}"
+SESSION_SECRET = "${password:64}"
+
+[[domains]]
+service = "hyperdx"
+port = 8080
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/clickhouse-config.xml"
+content = """
+<clickhouse>
+  <logger>
+    <level>warning</level>
+  </logger>
+  <custom_settings_prefixes>hyperdx</custom_settings_prefixes>
+  <max_server_memory_usage>2147483648</max_server_memory_usage>
+  <mark_cache_size>134217728</mark_cache_size>
+  <uncompressed_cache_size>67108864</uncompressed_cache_size>
+</clickhouse>
+"""

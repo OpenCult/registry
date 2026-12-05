@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/lowcoder). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "lowcoder"
+name = "Lowcoder"
+tagline = "Rapid business App Builder for Everyone"
+categories = ["automation", "developer-tools"]
+license = "AGPL-3.0"
+source = "https://github.com/lowcoder-org/lowcoder"
+homepage = "https://www.lowcoder.cloud/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Lowcoder on"
+required = true
+
+[env]
+CORS_ALLOWED_DOMAINS = "*"
+ENABLE_USER_SIGN_UP = "false"
+ENCRYPTION_PASSWORD = "${password:32}"
+ENCRYPTION_SALT = "${password:32}"
+LOWCODER_API_KEY_SECRET = "${password:32}"
+
+[[domains]]
+service = "lowcoder-api-service"
+port = 3000
+host = "${q.main_domain}"

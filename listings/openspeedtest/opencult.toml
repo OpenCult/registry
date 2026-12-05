@@ -1,0 +1,31 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/openspeedtest). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "openspeedtest"
+name = "OpenSpeedTest"
+tagline = "100% browser-based HTML5 network performance estimation tool for accurately measuring network speed"
+categories = ["networking", "developer-tools", "monitoring"]
+license = "MIT"
+source = "https://github.com/openspeedtest/Speed-Test"
+homepage = "https://openspeedtest.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OpenSpeedTest on"
+required = true
+
+[[domains]]
+service = "openspeedtest"
+port = 3000
+host = "${q.main_domain}"

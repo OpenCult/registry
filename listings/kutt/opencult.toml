@@ -1,0 +1,47 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/kutt). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "kutt"
+name = "Kutt"
+tagline = "Modern URL shortener with support for custom domains"
+description = "Create and edit links, view statistics, manage users, and more."
+categories = ["productivity", "bookmarks"]
+license = "MIT"
+source = "https://github.com/thedevs-network/kutt"
+homepage = "https://kutt.it"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Kutt on"
+required = true
+
+[env]
+CONTACT_EMAIL = "''"
+CUSTOM_DOMAIN_USE_HTTPS = "true"
+DEFAULT_DOMAIN = "${q.main_domain}"
+DISALLOW_ANONYMOUS_LINKS = "true"
+JWT_SECRET = "${password:32}"
+MAIL_ENABLED = "false"
+MAIL_FROM = "''"
+MAIL_HOST = "''"
+MAIL_PASSWORD = "''"
+MAIL_PORT = "'22'"
+MAIL_SECURE = "true"
+MAIL_USER = "''"
+TRUST_PROXY = "false"
+
+[[domains]]
+service = "kutt"
+port = 3000
+host = "${q.main_domain}"

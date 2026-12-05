@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/podfetch). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "podfetch"
+name = "PodFetch"
+tagline = "Sleek, self-hosted podcast manager that automatically downloads new episodes"
+description = "PodFetch is a sleek, self-hosted podcast manager that automatically downloads new episodes, offers a web UI for listening and managing podcasts, and provides a GPodder-compatible sync API for mobile apps like AntennaPod."
+categories = ["media"]
+license = "Apache-2.0"
+source = "https://github.com/SamTV12345/PodFetch"
+homepage = "https://samtv12345.github.io/PodFetch/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve PodFetch on"
+required = true
+
+[env]
+PASSWORD = "${password:24}"
+USERNAME = "admin"
+
+[[domains]]
+service = "podfetch"
+port = 8000
+host = "${q.main_domain}"

@@ -1,0 +1,46 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/snipe-it). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "snipe-it"
+name = "Snipe-IT"
+tagline = "Open-source IT asset management system for tracking hardware, software licenses, and more"
+categories = ["business"]
+license = "AGPL-3.0"
+source = "https://github.com/grokability/snipe-it"
+homepage = "https://snipeitapp.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Snipe-IT on"
+required = true
+
+[env]
+APP_FORCE_TLS = "true"
+APP_KEY = "base64:${env.APP_KEY_VALUE}"
+APP_KEY_VALUE = "${base64:32}"
+APP_LOCALE = "en-US"
+APP_TIMEZONE = "UTC"
+APP_TRUSTED_PROXIES = "172.0.0.0/8"
+APP_URL = "https://${q.main_domain}"
+DB_DATABASE = "snipeit"
+DB_PASSWORD = "${password:24}"
+DB_USERNAME = "snipeit"
+MAIL_FROM_ADDR = "snipe-it@${q.main_domain}"
+MYSQL_ROOT_PASSWORD = "${password:24}"
+SECURE_COOKIES = "true"
+
+[[domains]]
+service = "snipe-it"
+port = 80
+host = "${q.main_domain}"

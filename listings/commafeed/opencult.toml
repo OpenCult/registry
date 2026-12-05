@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/commafeed). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "commafeed"
+name = "CommaFeed"
+tagline = "Open-source feed reader and news aggregator, designed to be lightweight and extensible, with PostgreSQL as its database"
+categories = ["feeds"]
+license = "Apache-2.0"
+source = "https://github.com/Athou/commafeed"
+homepage = "https://www.commafeed.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve CommaFeed on"
+required = true
+
+[[domains]]
+service = "commafeed"
+port = 8082
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/files/commafeed-data"
+content = ""

@@ -1,0 +1,42 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/dbgate). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "dbgate"
+name = "DbGate"
+tagline = "Modern web-based database manager for MySQL, PostgreSQL, SQL Server, MongoDB, Redis, SQLite and more"
+description = "DbGate is a modern web-based database manager for MySQL, PostgreSQL, SQL Server, MongoDB, Redis, SQLite and more — browse data, run queries, import and export, all from one interface."
+categories = ["databases"]
+license = "GPL-3.0"
+source = "https://github.com/dbgate/dbgate"
+homepage = "https://www.dbgate.io"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "dbgate_login"
+type = "text"
+prompt = "dbgate login"
+default = "admin"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve DbGate on"
+required = true
+
+[env]
+LOGIN = "${q.dbgate_login}"
+PASSWORD = "${password:32}"
+
+[[domains]]
+service = "dbgate"
+port = 3000
+host = "${q.main_domain}"

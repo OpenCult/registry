@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/chiefonboarding). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "chiefonboarding"
+name = "Chief-Onboarding"
+tagline = "Comprehensive, self-hosted onboarding and employee management platform designed for businesses to streamline their…"
+description = "Chief-Onboarding is a comprehensive, self-hosted onboarding and employee management platform designed for businesses to streamline their onboarding processes."
+categories = ["business", "productivity", "identity", "documents"]
+license = "AGPL-3.0"
+source = "https://github.com/chiefonboarding/chiefonboarding"
+homepage = "https://chiefonboarding.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Chief-Onboarding on"
+required = true
+
+[env]
+DB_PASSWORD = "${password:16}"
+DOMAIN = "${q.main_domain}"
+SECRET_KEY = "${password:16}"
+
+[[domains]]
+service = "chiefonboarding"
+port = 8000
+host = "${q.main_domain}"

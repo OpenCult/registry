@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/paperclip). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "paperclip"
+name = "Paperclip"
+tagline = "Open-source control plane for managing teams of AI agents, goals, budgets, tickets, and recurring work"
+categories = ["ai", "automation"]
+license = "MIT"
+source = "https://github.com/paperclipai/paperclip"
+homepage = "https://paperclip.ing/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Paperclip on"
+required = true
+
+[env]
+BETTER_AUTH_SECRET = "${password:64}"
+DATABASE_URL = "postgres://paperclip:${env.POSTGRES_PASSWORD}@postgres:5432/paperclip"
+PAPERCLIP_DEPLOYMENT_EXPOSURE = "private"
+PAPERCLIP_DEPLOYMENT_MODE = "authenticated"
+PAPERCLIP_PUBLIC_URL = "https://${q.main_domain}"
+POSTGRES_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "paperclip"
+port = 3100
+host = "${q.main_domain}"

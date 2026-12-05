@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/homebox). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "homebox"
+name = "Homebox"
+tagline = "Self-hosted home inventory and organization app for tracking belongings, locations, and labels"
+categories = ["business", "home-automation"]
+license = "AGPL-3.0"
+source = "https://github.com/sysadminsmedia/homebox"
+homepage = "https://homebox.software/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve Homebox on"
+required = true
+
+[env]
+HBOX_AUTH_API_KEY_PEPPER = "${password:64}"
+TZ = "Etc/UTC"
+
+[[domains]]
+service = "homebox"
+port = 7745
+host = "${q.domain}"

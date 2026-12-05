@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/spacedrive). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "spacedrive"
+name = "Spacedrive"
+tagline = "Cross-platform file manager"
+description = "It connects your devices together to help you organize files from anywhere. powered by a virtual distributed filesystem (VDFS) written in Rust. Organize files across many devices in one place."
+categories = ["file-sharing", "storage"]
+license = "Apache-2.0"
+source = "https://github.com/spacedriveapp/spacedrive"
+homepage = "https://spacedrive.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Spacedrive on"
+required = true
+
+[env]
+SD_PASSWORD = "${password:32}"
+SD_USERNAME = "admin"
+
+[[domains]]
+service = "server"
+port = 8080
+host = "${q.main_domain}"

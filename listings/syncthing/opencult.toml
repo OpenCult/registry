@@ -1,0 +1,34 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/syncthing). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "syncthing"
+name = "Syncthing"
+tagline = "Syncthing keeps your devices and files continuously in sync"
+categories = ["file-sharing", "backup"]
+license = "MPL-2.0"
+source = "https://github.com/syncthing/syncthing"
+homepage = "https://syncthing.net/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MPL-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Syncthing on"
+required = true
+
+[env]
+TIMEZONE = "America/Sao_Paulo"
+
+[[domains]]
+service = "syncthing"
+port = 8384
+host = "${q.main_domain}"

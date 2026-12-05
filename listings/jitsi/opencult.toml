@@ -1,0 +1,60 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/jitsi). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "jitsi"
+name = "Jitsi Meet"
+tagline = "Open-source video conferencing platform for secure, self-hosted meetings"
+categories = ["communication"]
+license = "Apache-2.0"
+source = "https://github.com/jitsi/docker-jitsi-meet"
+homepage = "https://jitsi.org/jitsi-meet/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Jitsi Meet on"
+required = true
+
+[env]
+DISABLE_HTTPS = "1"
+ENABLE_AUTH = "0"
+ENABLE_COLIBRI_WEBSOCKET = "1"
+ENABLE_GUESTS = "1"
+ENABLE_HTTP_REDIRECT = "0"
+ENABLE_LETSENCRYPT = "0"
+ENABLE_XMPP_WEBSOCKET = "1"
+JICOFO_AUTH_PASSWORD = "${password:32}"
+JICOFO_AUTH_USER = "focus"
+JICOFO_COMPONENT_SECRET = "${password:32}"
+JITSI_IMAGE_VERSION = "unstable"
+JVB_ADVERTISE_IPS = ""
+JVB_AUTH_PASSWORD = "${password:32}"
+JVB_AUTH_USER = "jvb"
+JVB_BREWERY_MUC = "jvbbrewery"
+JVB_PORT = "10000"
+JWT_APP_ID = ""
+JWT_APP_SECRET = ""
+PUBLIC_URL = "https://${q.main_domain}"
+TZ = "UTC"
+XMPP_AUTH_DOMAIN = "auth.meet.jitsi"
+XMPP_BOSH_URL_BASE = "http://prosody:5280"
+XMPP_DOMAIN = "meet.jitsi"
+XMPP_GUEST_DOMAIN = "guest.meet.jitsi"
+XMPP_INTERNAL_MUC_DOMAIN = "internal-muc.meet.jitsi"
+XMPP_MUC_DOMAIN = "muc.meet.jitsi"
+XMPP_RECORDER_DOMAIN = "recorder.meet.jitsi"
+
+[[domains]]
+service = "web"
+port = 8000
+host = "${q.main_domain}"

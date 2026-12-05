@@ -1,0 +1,46 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/ponos). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "ponos"
+name = "Ponos"
+tagline = "A harness around Claude Code that runs your tasks"
+description = "A harness around Claude Code that runs your tasks — code or not — from Notion or its own board: a ticket comes back as a pull request on GitHub, a text, an action carried out or a post, and nothing ships until you say yes. Web console, Telegram and Slack."
+categories = ["ai", "automation", "developer-tools", "notes"]
+license = "MIT"
+source = "https://github.com/hermez-agency/ponos"
+homepage = "https://the-ponos.app/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Ponos on"
+required = true
+
+[env]
+ANTHROPIC_API_KEY = ""
+CLAUDE_CODE_OAUTH_TOKEN = ""
+GH_TOKEN = ""
+OPENROUTER_API_KEY = ""
+PONOS_LANGUAGE = "en"
+PONOS_NOTION_TOKEN = ""
+PONOS_SLACK_TOKEN = ""
+PONOS_TELEGRAM_TOKEN = ""
+PONOS_WEB_EMAIL = "admin@${q.main_domain}"
+PONOS_WEB_PASSWORD = "${password:32}"
+PONOS_WEB_TOKEN = "${password:48}"
+TZ = "UTC"
+
+[[domains]]
+service = "ponos"
+port = 8787
+host = "${q.main_domain}"

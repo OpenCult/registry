@@ -1,0 +1,61 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/calibre-web). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "calibre-web"
+name = "Calibre-Web"
+tagline = "Web interface for browsing, reading, and downloading ebooks from a Calibre library"
+categories = ["media"]
+license = "GPL-3.0"
+source = "https://github.com/janeczku/calibre-web"
+homepage = "https://github.com/janeczku/calibre-web"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Calibre-Web on"
+required = true
+
+[env]
+DOCKER_MODS = "linuxserver/mods:universal-calibre"
+OAUTHLIB_RELAX_TOKEN_SCOPE = "1"
+PGID = "1000"
+PUID = "1000"
+TZ = "Etc/UTC"
+
+[[domains]]
+service = "calibre-web"
+port = 8083
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/startup-scripts/metadata-db-generator.sh"
+content = """
+#!/bin/bash
+
+FILE=/books/metadata.db
+PUID=1000
+PGID=1000
+
+if test -f "$FILE"; then
+    echo "$FILE already exists, skipping generation."
+else
+    echo "$FILE does not exists, downloading..."
+    # download empty database from the calibre-web repo
+    curl -L -O --output-dir /books https://github.com/janeczku/calibre-web/raw/refs/heads/master/library/metadata.db
+    echo "$FILE downloaded, setting permissions..."
+    chmod a+w $FILE
+    # this is needed for uploads, you can remove it if you don't want to allow uploads
+    chown $PUID:$PGID /books
+    echo "Permissions fixed, use /books as library path"
+fi
+"""

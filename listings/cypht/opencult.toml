@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/cypht). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "cypht"
+name = "Cypht"
+tagline = "Lightweight open source webmail aggregator"
+description = "Read and send mail from multiple IMAP, SMTP, JMAP and EWS accounts in one place."
+categories = ["email"]
+license = "LGPL-2.1"
+source = "https://github.com/cypht-org/cypht"
+homepage = "https://cypht.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License LGPL-2.1 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Cypht on"
+required = true
+
+[env]
+ADMIN_PASSWORD = "${password:24}"
+ADMIN_USERNAME = "admin"
+DB_PASSWORD = "${password:32}"
+REDIS_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "cypht"
+port = 80
+host = "${q.main_domain}"

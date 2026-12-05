@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/lubelogger). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "lubelogger"
+name = "LubeLogger"
+tagline = "Self-hosted vehicle maintenance and fuel mileage tracker for managing service records"
+description = "LubeLogger is a self-hosted vehicle maintenance and fuel mileage tracker for managing service records, reminders, fuel logs, and vehicle expenses."
+categories = ["business"]
+license = "MIT"
+source = "https://github.com/hargata/lubelog"
+homepage = "https://lubelogger.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve LubeLogger on"
+required = true
+
+[env]
+LUBELOGGER_DOMAIN = "https://${q.main_domain}"
+LUBELOGGER_ENABLE_AUTH = "false"
+LUBELOGGER_LOCALE = "en_US.UTF-8"
+
+[[domains]]
+service = "lubelogger"
+port = 8080
+host = "${q.main_domain}"

@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/bytestash). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "bytestash"
+name = "ByteStash"
+tagline = "Self-hosted web application designed to store, organise, and manage your code snippets efficiently"
+description = "With support for creating, editing, and filtering snippets, ByteStash helps you keep track of your code in one secure place."
+categories = ["storage"]
+license = "GPL-3.0"
+source = "https://github.com/jordan-dalby/ByteStash"
+homepage = "https://github.com/jordan-dalby/ByteStash"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve ByteStash on"
+required = true
+
+[env]
+JWT_SECRET = "${password:32}"
+
+[[domains]]
+service = "bytestash"
+port = 5000
+host = "${q.domain}"

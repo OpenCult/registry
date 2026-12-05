@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/gitingest). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "gitingest"
+name = "Gitingest"
+tagline = "Application that supports Prometheus metrics, Sentry integration, and S3-backed storage"
+categories = ["analytics", "storage", "monitoring"]
+license = "MIT"
+source = "https://github.com/coderamp-labs/gitingest"
+homepage = "https://gitingest.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Gitingest on"
+required = true
+
+[env]
+ALLOWED_HOSTS = "${q.main_domain}"
+SOFTWARE_VERSION_TAG = "latest"
+
+[[domains]]
+service = "gitingest"
+port = 8000
+host = "${q.main_domain}"

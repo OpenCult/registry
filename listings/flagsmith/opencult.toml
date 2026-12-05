@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/flagsmith). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "flagsmith"
+name = "Flagsmith"
+tagline = "Open-source feature flagging and remote config service"
+categories = ["developer-tools"]
+license = "BSD-3-Clause"
+source = "https://github.com/Flagsmith/flagsmith"
+homepage = "https://www.flagsmith.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License BSD-3-Clause as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Flagsmith on"
+required = true
+
+[env]
+DATABASE_PASSWORD = "${password:16}"
+DJANGO_SECRET_KEY = "${password:8}"
+FLAGSMITH_DOMAIN = "${q.main_domain}"
+
+[[domains]]
+service = "flagsmith"
+port = 8000
+host = "${q.main_domain}"

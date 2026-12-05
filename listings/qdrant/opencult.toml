@@ -1,0 +1,34 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/qdrant). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "qdrant"
+name = "Qdrant"
+tagline = "An open-source vector database designed for high-performance similarity search and storage of embeddings"
+categories = ["databases", "search"]
+license = "Apache-2.0"
+source = "https://github.com/qdrant/qdrant"
+homepage = "https://qdrant.tech/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Qdrant on"
+required = true
+
+[env]
+QDRANT_API_KEY = "${password:32}"
+
+[[domains]]
+service = "qdrant"
+port = 6333
+host = "${q.main_domain}"

@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/mazanoke). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "mazanoke"
+name = "MAZANOKE"
+tagline = "Modern, self-hosted image hosting and sharing platform"
+description = "Upload, organize, and share your images with a clean and intuitive interface."
+categories = ["photos", "file-sharing", "media"]
+license = "GPL-3.0"
+source = "https://github.com/civilblur/mazanoke"
+homepage = "https://github.com/civilblur/mazanoke"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve MAZANOKE on"
+required = true
+
+[[domains]]
+service = "mazanoke"
+port = 80
+host = "${q.main_domain}"

@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/languagetool). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "languagetool"
+name = "LanguageTool"
+tagline = "Open-source grammar, spelling, and style checker"
+categories = ["blogging", "developer-tools"]
+license = "LGPL-2.1"
+source = "https://github.com/languagetool-org/languagetool"
+homepage = "https://languagetool.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License LGPL-2.1 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve LanguageTool on"
+required = true
+
+[[domains]]
+service = "languagetool"
+port = 8010
+host = "${q.domain}"
+path = "/v2/languages"

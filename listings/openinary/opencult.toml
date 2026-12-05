@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/openinary). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "openinary"
+name = "Openinary"
+tagline = "Self-hosted Cloudinary alternative"
+categories = ["media", "photos", "video", "developer-tools"]
+license = "AGPL-3.0"
+source = "https://github.com/openinary/openinary"
+homepage = "https://openinary.dev"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Openinary on"
+required = true
+
+[env]
+ALLOWED_ORIGIN = "http://${q.main_domain}"
+BETTER_AUTH_SECRET = "${password:64}"
+BETTER_AUTH_URL = "http://${q.main_domain}"
+IMAGE_TAG = "latest"
+NEXT_PUBLIC_API_BASE_URL = "/api"
+
+[[domains]]
+service = "openinary"
+port = 3000
+host = "${q.main_domain}"

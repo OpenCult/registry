@@ -1,0 +1,47 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/frappe-hr). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "frappe-hr"
+name = "Frappe HR"
+tagline = "Feature rich HR & Payroll software"
+description = "100% FOSS and customizable."
+categories = ["business", "finance"]
+license = "GPL-3.0"
+source = "https://github.com/frappe/hrms"
+homepage = "https://frappe.io/hr"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Frappe HR on"
+required = true
+
+[env]
+ADMIN_PASSWORD = "${password:32}"
+CONFIGURE = "1"
+CREATE_SITE = "1"
+DB_HOST = "db"
+DB_ROOT_PASSWORD = "${password:32}"
+ENABLE_DB = "1"
+FRAPPE_SITE_NAME_HEADER = ""
+IMAGE_NAME = "ghcr.io/frappe/hrms"
+INSTALL_APP_ARGS = "--install-app hrms"
+MIGRATE = "1"
+REGENERATE_APPS_TXT = "1"
+SITE_NAME = "${q.main_domain}"
+VERSION = "version-15"
+
+[[domains]]
+service = "frontend"
+port = 8080
+host = "${q.main_domain}"

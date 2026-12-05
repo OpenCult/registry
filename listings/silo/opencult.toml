@@ -1,0 +1,47 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/silo). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "silo"
+name = "Silo"
+tagline = "S3-Compatible Object Storage"
+description = "A MinIO fork maintained by PGSTY"
+categories = ["storage", "file-sharing"]
+license = "AGPL-3.0"
+source = "https://github.com/pgsty/silo"
+homepage = "https://silo.pgsty.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "console_domain"
+type = "domain"
+prompt = "Domain to serve Silo on"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Silo on"
+required = true
+
+[env]
+MINIO_ROOT_PASSWORD = "${password:32}"
+MINIO_ROOT_USER = "silo_usr"
+
+[[domains]]
+service = "silo"
+port = 9000
+host = "${q.main_domain}"
+
+[[domains]]
+service = "silo"
+port = 9001
+host = "${q.console_domain}"

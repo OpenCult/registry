@@ -1,0 +1,41 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/falco). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "falco"
+name = "Falco"
+tagline = "Monitor Linux host and container activity with Falco's modern eBPF engine"
+description = "Includes Falcosidekick UI, persistent event storage, and optional Telegram alerts."
+categories = ["security", "monitoring"]
+license = "Apache-2.0"
+source = "https://github.com/falcosecurity/falco"
+homepage = "https://falco.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Falco on"
+required = true
+
+[env]
+FALCO_REDIS_PASSWORD = "${hex:64}"
+FALCO_UI_PASSWORD = "${hex:64}"
+FALCO_UI_USER = "admin"
+MONITORED_HOST = "dokploy"
+TELEGRAM_BOT_TOKEN = ""
+TELEGRAM_CHAT_ID = ""
+TELEGRAM_MINIMUM_PRIORITY = "notice"
+
+[[domains]]
+service = "falco-ui"
+port = 2802
+host = "${q.main_domain}"

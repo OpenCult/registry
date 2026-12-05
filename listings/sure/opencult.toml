@@ -1,0 +1,40 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/sure). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "sure"
+name = "Sure"
+tagline = "Open-source personal finance application for tracking accounts, transactions, budgets, investments and net worth"
+description = "It is a community-maintained fork of Maybe Finance."
+categories = ["finance"]
+license = "AGPL-3.0"
+source = "https://github.com/we-promise/sure"
+homepage = "https://sure.am"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Sure on"
+required = true
+
+[env]
+APP_DOMAIN = "${q.main_domain}"
+ONBOARDING_STATE = "open"
+POSTGRES_DB = "sure"
+POSTGRES_PASSWORD = "${hex:32}"
+POSTGRES_USER = "sure"
+SECRET_KEY_BASE = "${hex:64}"
+
+[[domains]]
+service = "sure"
+port = 3000
+host = "${q.main_domain}"

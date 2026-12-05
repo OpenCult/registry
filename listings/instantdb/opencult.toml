@@ -1,0 +1,43 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/instantdb). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "instantdb"
+name = "InstantDB"
+tagline = "Real-time database server that provides instant data synchronization and real-time updates for applications"
+categories = ["databases"]
+license = "Apache-2.0"
+source = "https://github.com/instantdb/instant/tree/main/server"
+homepage = "https://github.com/instantdb/instant"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve InstantDB on"
+required = true
+
+[env]
+AWS_ACCESS_KEY_ID = "FILL-YOUR-CREDENTIALS"
+AWS_REGION = "us-east-1"
+AWS_SECRET_ACCESS_KEY = "FILL-YOUR-CREDENTIALS"
+DATABASE_URL = "postgresql://${env.POSTGRES_USER}:${env.POSTGRES_PASSWORD}@postgres:5432/${env.POSTGRES_DB}"
+HOST = "0.0.0.0"
+NREPL_BIND_ADDRESS = "0.0.0.0"
+PORT = "8888"
+POSTGRES_DB = "instant"
+POSTGRES_PASSWORD = "${password:32}"
+POSTGRES_USER = "instant"
+
+[[domains]]
+service = "server"
+port = 8888
+host = "${q.main_domain}"

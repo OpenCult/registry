@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/nakama). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "nakama"
+name = "Nakama"
+tagline = "AI agent platform for teams: a shared workspace where agents get their own tools"
+description = "AI agent platform for teams: a shared workspace where agents get their own tools, skills, memory and channels (Telegram, WhatsApp, Discord, Slack) with orgs, invites and roles built in."
+categories = ["ai", "automation"]
+license = "MIT"
+source = "https://github.com/ahmadrosid/nakama"
+homepage = "https://getnakama.cloud"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Nakama on"
+required = true
+
+[env]
+NAKAMA_HOST = "${q.main_domain}"
+NAKAMA_SECRETS_KEY = "${base64:32}"
+
+[[domains]]
+service = "nakama"
+port = 4310
+host = "${q.main_domain}"

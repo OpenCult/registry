@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/paperless-ngx). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "paperless-ngx"
+name = "Paperless-ngx"
+tagline = "Document management system that turns scanned paperwork into a searchable archive"
+categories = ["documents", "productivity"]
+license = "GPL-3.0"
+source = "https://github.com/paperless-ngx/paperless-ngx"
+homepage = "https://paperless-ngx.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Paperless-ngx on"
+required = true
+
+[env]
+PAPERLESS_OCR_LANGUAGE = "eng"
+PAPERLESS_SECRET_KEY = "${password:64}"
+PAPERLESS_TIME_ZONE = "UTC"
+PAPERLESS_URL = "http://${q.main_domain}"
+POSTGRES_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "paperless-ngx"
+port = 8000
+host = "${q.main_domain}"

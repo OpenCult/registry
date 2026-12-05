@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/gel). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "gel"
+name = "Gel"
+tagline = "Next-generation graph-relational database (formerly EdgeDB) with a built-in migration system"
+description = "Gel is a next-generation graph-relational database (formerly EdgeDB) with a built-in migration system, expressive query language, and first-class TypeScript/Python support."
+categories = ["databases", "developer-tools"]
+license = "Apache-2.0"
+source = "https://github.com/geldata/gel"
+homepage = "https://www.geldata.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Gel on"
+required = true
+
+[env]
+GEL_SERVER_PASSWORD = "${password:24}"
+GEL_SERVER_SECURITY = "strict"
+
+[[domains]]
+service = "gel"
+port = 5656
+host = "${q.main_domain}"
+path = "/ui"

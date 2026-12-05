@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/networking-toolbox). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "networking-toolbox"
+name = "Networking Toolbox"
+tagline = "A collection of handy networking utilities by Lissy93, packaged as a self-hostable web app"
+categories = ["networking", "productivity"]
+license = "MIT"
+source = "https://github.com/lissy93/networking-toolbox"
+homepage = "https://networkingtoolbox.net"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Networking Toolbox on"
+required = true
+
+[env]
+HOST = "0.0.0.0"
+NODE_ENV = "production"
+PORT = "3000"
+
+[[domains]]
+service = "app"
+port = 3000
+host = "${q.main_domain}"

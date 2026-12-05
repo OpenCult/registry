@@ -1,0 +1,62 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/pocketrun). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "pocketrun"
+name = "PocketRun"
+tagline = "Self-hosted backend for personal projects"
+description = "One instance gives every project a JSON key-value store with access tokens and roles, HTML micro-pages on short slugs and short links with QR codes and visit analytics, all managed from a web panel."
+categories = ["developer-tools", "databases", "productivity"]
+license = "ISC"
+source = "https://github.com/odutradev/pocketrun"
+homepage = ""
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License ISC as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "api_domain"
+type = "domain"
+prompt = "Domain to serve PocketRun on"
+required = true
+
+[[questions]]
+id = "links_domain"
+type = "domain"
+prompt = "Domain to serve PocketRun on"
+required = true
+
+[[questions]]
+id = "panel_domain"
+type = "domain"
+prompt = "Domain to serve PocketRun on"
+required = true
+
+[env]
+ADMIN_CORS_ALLOWED_ORIGINS = "http://${q.panel_domain}"
+ALLOW_HTTP = "true"
+API_URL = "http://${q.api_domain}"
+JWT_SECRET = "${password:48}"
+LINKS_URL = "http://${q.links_domain}"
+PAGE_ACCESS_SECRET = "${password:48}"
+
+[[domains]]
+service = "pocketrun"
+port = 80
+host = "${q.panel_domain}"
+
+[[domains]]
+service = "pocketrun-api"
+port = 80
+host = "${q.api_domain}"
+
+[[domains]]
+service = "pocketrun-api"
+port = 80
+host = "${q.links_domain}"

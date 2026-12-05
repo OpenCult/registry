@@ -1,0 +1,23 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/keydb). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "keydb"
+name = "KeyDB"
+tagline = "High-performance fork of Redis with multithreading, active replication, and flash storage support"
+categories = ["databases"]
+license = "BSD-3-Clause"
+source = "https://github.com/Snapchat/KeyDB"
+homepage = "https://docs.keydb.dev/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License BSD-3-Clause as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[env]
+KEYDB_PASSWORD = "${password:16}"

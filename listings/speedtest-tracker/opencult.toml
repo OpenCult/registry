@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/speedtest-tracker). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "speedtest-tracker"
+name = "Speedtest Tracker"
+tagline = "Speedtest Tracker runs scheduled internet speed tests and stores the results in a self-hosted dashboard"
+categories = ["monitoring", "networking"]
+license = "MIT"
+source = "https://github.com/alexjustesen/speedtest-tracker"
+homepage = "https://docs.speedtest-tracker.dev/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Speedtest Tracker on"
+required = true
+
+[env]
+APP_KEY = "base64:${env.APP_KEY_VALUE}"
+APP_KEY_VALUE = "${base64:32}"
+PGID = "1000"
+PUID = "1000"
+
+[[domains]]
+service = "speedtest-tracker"
+port = 80
+host = "${q.main_domain}"

@@ -1,0 +1,46 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/autobase). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "autobase"
+name = "Autobase"
+tagline = "Autobase for PostgreSQL® is an open-source alternative to cloud-managed databases (self-hosted DBaaS)"
+categories = ["databases", "automation"]
+license = "MIT"
+source = "https://github.com/vitabaks/autobase"
+homepage = "https://autobase.tech/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "api_domain"
+type = "domain"
+prompt = "Domain to serve Autobase on"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Autobase on"
+required = true
+
+[env]
+PG_CONSOLE_API_URL = "http://${q.api_domain}/api/v1"
+PG_CONSOLE_AUTHORIZATION_TOKEN = "${base64:32}"
+
+[[domains]]
+service = "autobase-console"
+port = 80
+host = "${q.main_domain}"
+
+[[domains]]
+service = "autobase-console"
+port = 8080
+host = "${q.api_domain}"

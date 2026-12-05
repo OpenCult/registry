@@ -1,0 +1,41 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/foliowiki). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "foliowiki"
+name = "Folio Wiki"
+tagline = "Folio (foliowiki) is a git-native collaborative wiki with a built-in AI assistant and an MCP server for AI agents"
+description = "Folio (foliowiki) is a git-native collaborative wiki with a built-in AI assistant and an MCP server for AI agents: pages are plain files in a Git repository, edited together in real time, with access rights and history."
+categories = ["ai", "wiki", "knowledge-base"]
+license = "MIT"
+source = "https://github.com/evergreen-it-dev/folio"
+homepage = "https://foliowiki.online"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Folio Wiki on"
+required = true
+
+[env]
+CURSOR_API_KEY = ""
+FOLIO_SECRET = "${hex:32}"
+GOOGLE_ALLOWED_DOMAINS = ""
+GOOGLE_CLIENT_ID = ""
+GOOGLE_CLIENT_SECRET = ""
+POSTGRES_PASSWORD = "${hex:24}"
+PUBLIC_URL = "https://${q.main_domain}"
+
+[[domains]]
+service = "foliowiki"
+port = 4870
+host = "${q.main_domain}"

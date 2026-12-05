@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/louez). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "louez"
+name = "Louez"
+tagline = "Open-source equipment rental platform"
+description = "Open-source equipment rental platform: a branded booking storefront with live availability, plus a back office for reservations, customers, PDF contracts and revenue statistics. Ships with its database and a private image store, and installs its own schema on first boot."
+categories = ["business", "calendar", "e-commerce"]
+license = "AGPL-3.0"
+source = "https://github.com/Synapsr/Louez"
+homepage = "https://louez.io"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Louez on"
+required = true
+
+[env]
+DB_PASSWORD = "${password:32}"
+DB_ROOT_PASSWORD = "${password:32}"
+LOUEZ_HOST = "${q.main_domain}"
+MINIO_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "louez"
+port = 3000
+host = "${q.main_domain}"

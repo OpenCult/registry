@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/grocy). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "grocy"
+name = "Grocy"
+tagline = "Web-based self-hosted groceries and household management solution"
+description = "Grocy is a web-based self-hosted groceries and household management solution — stock tracking with barcode scanning, meal planning, recipes, chores and battery tracking for your home."
+categories = ["home-automation", "food", "business"]
+license = "MIT"
+source = "https://github.com/grocy/grocy"
+homepage = "https://grocy.info"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Grocy on"
+required = true
+
+[[domains]]
+service = "grocy"
+port = 80
+host = "${q.main_domain}"

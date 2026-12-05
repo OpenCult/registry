@@ -1,0 +1,33 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/qui). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "qui"
+name = "qui"
+tagline = "A fast, modern web interface for qBittorrent"
+description = "Manage multiple qBittorrent instances from a single, lightweight application built by autobrr."
+categories = ["file-sharing", "media"]
+license = "GPL-2.0"
+source = "https://github.com/autobrr/qui"
+homepage = "https://getqui.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve qui on"
+required = true
+
+[[domains]]
+service = "qui"
+port = 7476
+host = "${q.main_domain}"
+path = "/"

@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/bookstack). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "bookstack"
+name = "BookStack"
+tagline = "Wiki platform for organizing documentation"
+categories = ["knowledge-base"]
+license = "MIT"
+source = "https://github.com/BookStackApp/BookStack"
+homepage = "https://www.bookstackapp.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve BookStack on"
+required = true
+
+[env]
+APP_KEY = "${password:32}"
+DB_PASSWORD = "${password:16}"
+DOMAIN = "${q.main_domain}"
+
+[[domains]]
+service = "bookstack"
+port = 80
+host = "${q.main_domain}"

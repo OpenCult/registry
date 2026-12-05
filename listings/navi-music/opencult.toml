@@ -1,0 +1,29 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/navi-music). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "navi-music"
+name = "NaviMusic"
+tagline = "A Discord music bot that plays YouTube and Spotify tracks and playlists in voice channels"
+categories = ["chat", "music", "automation"]
+license = "GPL-3.0"
+source = "https://github.com/andre-carbajal/NaviMusic"
+homepage = "https://github.com/andre-carbajal/NaviMusic"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[env]
+DISCORD_TOKEN = ""
+SPOTIFY_CLIENT_ID = ""
+SPOTIFY_CLIENT_SECRET = ""
+YOUTUBE_CIPHER_PASSWORD = "${password:32}"
+YOUTUBE_OAUTH2 = ""
+YOUTUBE_POTOKEN = ""
+YOUTUBE_VISITOR = ""

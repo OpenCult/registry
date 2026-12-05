@@ -1,0 +1,62 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/montara-mail). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "montara-mail"
+name = "Montara Mail"
+tagline = "AI mail client for teams: connect Gmail"
+description = "AI mail client for teams: connect Gmail, Outlook, Yahoo, iCloud, Lark, Zoho or any IMAP mailbox and get inbox triage, summaries and suggested replies, with send/reply/forward built in."
+categories = ["email", "ai"]
+license = "GPL-3.0"
+source = "https://github.com/montara-project/montara-mail-agent"
+homepage = "https://montaramail.web.id"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Montara Mail on"
+required = true
+
+[[questions]]
+id = "super_user_email"
+type = "email"
+prompt = "Email for the Montara Mail admin account"
+required = true
+
+[env]
+ANTHROPIC_API_KEY = ""
+APP_SECRET = "${base64:32}"
+BASE_URL = "${q.main_domain}"
+FROM_ADDRESS = ""
+GOOGLE_CLIENT_ID = ""
+GOOGLE_CLIENT_SECRET = ""
+OAUTH_GOOGLE_CLIENT_ID = ""
+OAUTH_GOOGLE_CLIENT_SECRET = ""
+OAUTH_MICROSOFT_CLIENT_ID = ""
+OAUTH_MICROSOFT_CLIENT_SECRET = ""
+OAUTH_YAHOO_CLIENT_ID = ""
+OAUTH_YAHOO_CLIENT_SECRET = ""
+OAUTH_ZOHO_CLIENT_ID = ""
+OAUTH_ZOHO_CLIENT_SECRET = ""
+POSTGRES_DB = "montara_mail_agent"
+POSTGRES_PASSWORD = "${password:32}"
+POSTGRES_USER = "montara"
+RESEND_API_KEY = ""
+SENTRY_DSN = ""
+SUPER_USER = "${q.super_user_email}:${env.SUPER_USER_PASSWORD}"
+SUPER_USER_PASSWORD = "${password:24}"
+TRUSTED_PROXIES = "10.0.1.0/24,173.245.48.0/20,103.21.244.0/22,103.22.200.0/22,103.31.4.0/22,141.101.64.0/18,108.162.192.0/18,190.93.240.0/20,188.114.96.0/20,197.234.240.0/22,198.41.128.0/17,162.158.0.0/15,104.16.0.0/13,104.24.0.0/14,172.64.0.0/13,131.0.72.0/22,2400:cb00::/32,2606:4700::/32,2803:f800::/32,2405:b500::/32,2405:8100::/32,2a06:98c0::/29,2c0f:f248::/32"
+
+[[domains]]
+service = "montara-mail"
+port = 8080
+host = "${q.main_domain}"

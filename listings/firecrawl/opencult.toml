@@ -1,0 +1,72 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/firecrawl). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "firecrawl"
+name = "Firecrawl"
+tagline = "Production-ready, authenticated Firecrawl with persistent queues"
+description = "Production-ready, authenticated Firecrawl with persistent queues, browser rendering, a generated API key, and interactive OpenAPI documentation."
+categories = ["developer-tools", "search", "ai", "automation"]
+license = "AGPL-3.0"
+source = "https://github.com/firecrawl/firecrawl"
+homepage = "https://firecrawl.dev"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Firecrawl on"
+required = true
+
+[env]
+ALLOW_LOCAL_WEBHOOKS = "false"
+APP_POSTGRES_PASSWORD = "${hex:32}"
+BLOCK_MEDIA = "true"
+BROWSER_POOL_SIZE = "5"
+BULL_AUTH_KEY = "${hex:32}"
+CRAWL_CONCURRENT_REQUESTS = "10"
+DISABLE_ENGPICKER = "true"
+FIRECRAWL_API_KEY = "fc-${env.FIRECRAWL_API_KEY_A}4${env.FIRECRAWL_API_KEY_B}8${env.FIRECRAWL_API_KEY_C}"
+FIRECRAWL_API_KEY_A = "${hex:12}"
+FIRECRAWL_API_KEY_B = "${hex:3}"
+FIRECRAWL_API_KEY_C = "${hex:15}"
+FIRECRAWL_ORG_ID = "${uuid}"
+FIRECRAWL_TEAM_ID = "${uuid}"
+LLAMAPARSE_API_KEY = ""
+LOGGING_LEVEL = "INFO"
+MAX_CONCURRENT_JOBS = "5"
+MODEL_EMBEDDING_NAME = ""
+MODEL_NAME = ""
+NUM_WORKERS_PER_QUEUE = "8"
+NUQ_POSTGRES_PASSWORD = "${hex:32}"
+OLLAMA_BASE_URL = ""
+OPENAI_API_KEY = ""
+OPENAI_BASE_URL = ""
+OPENROUTER_API_KEY = ""
+PROXY_PASSWORD = ""
+PROXY_SERVER = ""
+PROXY_USERNAME = ""
+RABBITMQ_PASSWORD = "${hex:32}"
+RABBITMQ_USER = "firecrawl"
+REDIS_PASSWORD = "${hex:32}"
+SEARCHAPI_API_KEY = ""
+SEARXNG_CATEGORIES = ""
+SEARXNG_ENDPOINT = ""
+SEARXNG_ENGINES = ""
+SELF_HOSTED_WEBHOOK_HMAC_SECRET = "${hex:32}"
+SELF_HOSTED_WEBHOOK_URL = ""
+SLACK_WEBHOOK_URL = ""
+
+[[domains]]
+service = "gateway"
+port = 8080
+host = "${q.main_domain}"
+path = "/"

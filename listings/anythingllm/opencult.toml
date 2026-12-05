@@ -1,0 +1,31 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/anythingllm). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "anythingllm"
+name = "AnythingLLM"
+tagline = "Private AI chat app for working with your own documents"
+categories = ["ai"]
+license = "MIT"
+source = "https://github.com/Mintplex-Labs/anything-llm"
+homepage = "https://anythingllm.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve AnythingLLM on"
+required = true
+
+[[domains]]
+service = "anythingllm"
+port = 3001
+host = "${q.main_domain}"

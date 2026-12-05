@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/cloudreve). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "cloudreve"
+name = "Cloudreve"
+tagline = "Self-hosted file management and sharing system with multi-cloud storage support"
+description = "Compatible with local, OneDrive, S3, and various cloud providers."
+categories = ["storage", "file-sharing"]
+license = "GPL-3.0"
+source = "https://github.com/cloudreve/Cloudreve"
+homepage = "https://cloudreve.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Cloudreve on"
+required = true
+
+[env]
+POSTGRES_DB = "cloudreve"
+POSTGRES_PASSWORD = "${password:32}"
+POSTGRES_USER = "cloudreve"
+
+[[domains]]
+service = "cloudreve"
+port = 5212
+host = "${q.main_domain}"

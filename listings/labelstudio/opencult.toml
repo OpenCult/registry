@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/labelstudio). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "labelstudio"
+name = "Label Studio"
+tagline = "Open-source data labeling and annotation platform for text"
+description = "Label Studio is an open-source data labeling and annotation platform for text, images, audio, video and time-series data, with ML-assisted pre-labeling — the standard tool for building training datasets."
+categories = ["ai", "automation"]
+license = "Apache-2.0"
+source = "https://github.com/HumanSignal/label-studio"
+homepage = "https://labelstud.io"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Label Studio on"
+required = true
+
+[env]
+APP_URL = "http://${q.main_domain}"
+
+[[domains]]
+service = "labelstudio"
+port = 8080
+host = "${q.main_domain}"

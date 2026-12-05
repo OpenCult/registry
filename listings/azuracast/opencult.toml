@@ -1,0 +1,51 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/azuracast). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "azuracast"
+name = "AzuraCast"
+tagline = "Self-hosted, all-in-one web radio management suite"
+description = "Easily manage your online radio stations with a powerful web interface."
+categories = ["music", "media", "video"]
+license = "AGPL-3.0"
+source = "https://github.com/AzuraCast/AzuraCast"
+homepage = "https://www.azuracast.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve AzuraCast on"
+required = true
+
+[env]
+ADDITIONAL_MEDIA_SYNC_WORKER_COUNT = "0"
+AUTO_ASSIGN_PORT_HTTP = "80"
+AUTO_ASSIGN_PORT_HTTPS = "443"
+AZURACAST_DC_REVISION = "1"
+COMPOSER_PLUGIN_MODE = "false"
+DISABLE_LETSENCRYPT = "true"
+LANG = "en_US.UTF-8"
+LETSENCRYPT_HOST = "${q.main_domain}"
+MYSQL_DATABASE = "azuracast"
+MYSQL_HOST = "mariadb"
+MYSQL_PASSWORD = "${password:16}"
+MYSQL_PORT = "3306"
+MYSQL_ROOT_PASSWORD = "${password:32}"
+MYSQL_USER = "azuracast"
+NGINX_RADIO_PORTS = "8000,8010,8020,8030,8040,8050"
+PREFER_RELEASE_BUILDS = "true"
+VIRTUAL_HOST = "${q.main_domain}"
+
+[[domains]]
+service = "azuracast"
+port = 80
+host = "${q.main_domain}"

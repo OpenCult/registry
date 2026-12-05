@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/dokuwiki). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "dokuwiki"
+name = "DokuWiki"
+tagline = "Simple, lightweight wiki that needs no database"
+description = "DokuWiki is a simple, lightweight wiki that needs no database: pages are stored as plain text files, with version history, access control and hundreds of plugins — ideal for documentation, knowledge bases and team notes."
+categories = ["wiki", "knowledge-base"]
+license = "GPL-2.0"
+source = "https://github.com/dokuwiki/dokuwiki"
+homepage = "https://www.dokuwiki.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve DokuWiki on"
+required = true
+
+[[domains]]
+service = "dokuwiki"
+port = 80
+host = "${q.main_domain}"

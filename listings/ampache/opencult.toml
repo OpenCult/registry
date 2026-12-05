@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/ampache). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "ampache"
+name = "Ampache"
+tagline = "Web-based audio/video streaming application and file manager allowing you to access your music & videos from anywhere"
+description = "Ampache is a web-based audio/video streaming application and file manager allowing you to access your music & videos from anywhere, using almost any internet enabled device."
+categories = ["media", "music"]
+license = "AGPL-3.0"
+source = "https://github.com/ampache/ampache"
+homepage = "http://ampache.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Ampache on"
+required = true
+
+[env]
+MEDIA_PATH = "/path/to/your/media"
+
+[[domains]]
+service = "ampache"
+port = 80
+host = "${q.main_domain}"

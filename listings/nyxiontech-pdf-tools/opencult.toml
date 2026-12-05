@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/nyxiontech-pdf-tools). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "nyxiontech-pdf-tools"
+name = "Nyxiontech PDF Tools"
+tagline = "25 PDF and image tools that run entirely in the browser"
+description = "No backend, so documents are never uploaded to the server."
+categories = ["documents", "security", "productivity"]
+license = "AGPL-3.0"
+source = "https://github.com/jurecki007/nyxiontech-tools"
+homepage = "https://tools.nyxiontech.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Nyxiontech PDF Tools on"
+required = true
+
+[[domains]]
+service = "nyxiontech-pdf-tools"
+port = 80
+host = "${q.main_domain}"

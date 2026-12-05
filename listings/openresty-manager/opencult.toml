@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/openresty-manager). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "openresty-manager"
+name = "OpenResty Manager"
+tagline = "The easiest using, powerful and beautiful OpenResty Manager (Nginx Enhanced Version) "
+description = "The easiest using, powerful and beautiful OpenResty Manager (Nginx Enhanced Version) , open source alternative to OpenResty Edge, which can enable you to easily reverse proxy your websites with security running at home or internet, including Access Control, HTTP Flood Protection, Free SSL, without having to know too much about OpenResty or Let's Encrypt."
+categories = ["networking", "security"]
+license = "AGPL-3.0"
+source = "https://github.com/Safe3/openresty-manager"
+homepage = "https://om.uusec.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OpenResty Manager on"
+required = true
+
+[[domains]]
+service = "openresty-manager"
+port = 34567
+host = "${q.main_domain}"

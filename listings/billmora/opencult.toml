@@ -1,0 +1,81 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/billmora). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "billmora"
+name = "Billmora"
+tagline = "Billmora (Billing Management, Operation"
+description = "Billmora (Billing Management, Operation, and Recurring Automation) is a free, open-source platform for hosting providers to manage clients, invoicing, and server provisioning."
+categories = ["developer-tools", "finance", "automation"]
+license = "MIT"
+source = "https://github.com/Billmora/billmora"
+homepage = "https://billmora.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve Billmora on"
+required = true
+
+[[questions]]
+id = "app_key"
+type = "secret"
+prompt = "APP_KEY"
+required = true
+
+[[questions]]
+id = "app_url"
+type = "secret"
+prompt = "APP_URL"
+required = true
+
+[[questions]]
+id = "db_password"
+type = "secret"
+prompt = "DB_PASSWORD"
+required = true
+
+[[questions]]
+id = "db_root_password"
+type = "secret"
+prompt = "DB_ROOT_PASSWORD"
+required = true
+
+[[questions]]
+id = "redis_password"
+type = "secret"
+prompt = "REDIS_PASSWORD"
+required = true
+
+[env]
+APP_ENV = "production"
+APP_KEY = "${q.app_key}"
+APP_NAME = "Billmora"
+APP_URL = "${q.app_url}"
+CACHE_STORE = "redis"
+DB_CONNECTION = "mariadb"
+DB_DATABASE = "billmora"
+DB_HOST = "billmora-db"
+DB_PASSWORD = "${q.db_password}"
+DB_PORT = "3306"
+DB_ROOT_PASSWORD = "${q.db_root_password}"
+DB_USERNAME = "billmora"
+QUEUE_CONNECTION = "redis"
+REDIS_HOST = "billmora-redis"
+REDIS_PASSWORD = "${q.redis_password}"
+REDIS_PORT = "6379"
+SESSION_DRIVER = "redis"
+
+[[domains]]
+service = "billmora-app"
+port = 8080
+host = "${q.domain}"

@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/junctio). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "junctio"
+name = "Junctio"
+tagline = "Self-hosted MCP gateway that puts stdio"
+description = "Self-hosted MCP gateway that puts stdio, Docker and remote MCP servers behind one endpoint per client, with API key or OAuth downstream auth and upstream tokens refreshed before they expire."
+categories = ["ai", "mcp", "networking", "identity"]
+license = "MIT"
+source = "https://github.com/k2so-dev/junctio"
+homepage = "https://junctio.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Junctio on"
+required = true
+
+[env]
+JUNCTIO_BASE_URL = "https://${q.main_domain}"
+JUNCTIO_SECRET = "${hex:64}"
+JUNCTIO_TRUST_PROXY = "true"
+
+[[domains]]
+service = "junctio"
+port = 3000
+host = "${q.main_domain}"

@@ -1,0 +1,40 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/domain-locker). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "domain-locker"
+name = "Domain Locker"
+tagline = "Open-source tool for tracking domain expirations and sending renewal reminders"
+categories = ["monitoring", "productivity", "databases"]
+license = "MIT"
+source = "https://github.com/Lissy93/domain-locker"
+homepage = "https://domain-locker.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Domain Locker on"
+required = true
+
+[env]
+DL_ENV_TYPE = "selfHosted"
+DL_PG_HOST = "postgres"
+DL_PG_NAME = "domain_locker"
+DL_PG_PASSWORD = "${password:32}"
+DL_PG_PORT = "5432"
+DL_PG_USER = "postgres"
+NODE_ENV = "production"
+
+[[domains]]
+service = "app"
+port = 3000
+host = "${q.main_domain}"

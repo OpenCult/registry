@@ -1,0 +1,52 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/certmate). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "certmate"
+name = "CertMate"
+tagline = "SSL certificate management system with a web UI and REST API"
+description = "It automates issuing and renewing Let's Encrypt certificates via DNS-01 challenges across 20+ DNS providers, with unified backups and multi-account support."
+categories = ["networking", "security"]
+license = "MIT"
+source = "https://github.com/fabriziosalmi/certmate"
+homepage = "https://www.certmate.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve CertMate on"
+required = true
+
+[[questions]]
+id = "api_bearer_token"
+type = "secret"
+prompt = "API_BEARER_TOKEN"
+required = true
+
+[[questions]]
+id = "secret_key"
+type = "secret"
+prompt = "SECRET_KEY"
+required = true
+
+[env]
+API_BEARER_TOKEN = "${q.api_bearer_token}"
+BEHIND_PROXY = "true"
+CLOUDFLARE_TOKEN = ""
+LETSENCRYPT_EMAIL = ""
+LOG_LEVEL = "INFO"
+SECRET_KEY = "${q.secret_key}"
+
+[[domains]]
+service = "certmate"
+port = 8000
+host = "${q.main_domain}"

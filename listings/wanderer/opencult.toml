@@ -1,0 +1,54 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/wanderer). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "wanderer"
+name = "Wanderer"
+tagline = "Self-hosted mapping and geolocation platform powered by Meilisearch, PocketBase, and a web frontend"
+categories = ["maps", "search"]
+license = "AGPL-3.0"
+source = "https://github.com/flomp/wanderer"
+homepage = "https://wanderer.to"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Wanderer on"
+required = true
+
+[[questions]]
+id = "upload_user"
+type = "text"
+prompt = "Username for the Wanderer admin account"
+default = "admin"
+
+[env]
+MEILI_MASTER_KEY = "${password:32}"
+ORIGIN = "http://${q.main_domain}"
+POCKETBASE_ENCRYPTION_KEY = "${password:32}"
+UPLOAD_PASSWORD = "${password:16}"
+UPLOAD_USER = "${q.upload_user}"
+
+[[domains]]
+service = "web"
+port = 3000
+host = "${q.main_domain}"
+
+[[domains]]
+service = "db"
+port = 8090
+host = "db.${q.main_domain}"
+
+[[domains]]
+service = "search"
+port = 7700
+host = "search.${q.main_domain}"

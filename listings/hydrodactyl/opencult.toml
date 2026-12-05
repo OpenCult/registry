@@ -1,0 +1,63 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/hydrodactyl). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "hydrodactyl"
+name = "Hydrodactyl"
+tagline = "Modern, performance-focused game server management panel forked from Pterodactyl with smaller bundles and a reimagined…"
+description = "Hydrodactyl is a modern, performance-focused game server management panel forked from Pterodactyl with smaller bundles and a reimagined interface."
+categories = ["games", "monitoring"]
+license = "Apache-2.0"
+source = "https://github.com/blueprintframework/hydrodactyl"
+homepage = "https://hydrodactyl.dev"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve Hydrodactyl on"
+required = true
+
+[[questions]]
+id = "admin_email"
+type = "secret"
+prompt = "ADMIN_EMAIL"
+required = true
+
+[[questions]]
+id = "app_secret"
+type = "secret"
+prompt = "APP_SECRET"
+required = true
+
+[[questions]]
+id = "db_password"
+type = "secret"
+prompt = "DB_PASSWORD"
+required = true
+
+[[questions]]
+id = "db_root_password"
+type = "secret"
+prompt = "DB_ROOT_PASSWORD"
+required = true
+
+[env]
+ADMIN_EMAIL = "${q.admin_email}"
+APP_SECRET = "${q.app_secret}"
+DB_PASSWORD = "${q.db_password}"
+DB_ROOT_PASSWORD = "${q.db_root_password}"
+DOMAIN = "${q.domain}"
+
+[[domains]]
+service = "panel"
+port = 80
+host = "${q.domain}"

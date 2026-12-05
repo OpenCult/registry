@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/espocrm). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "espocrm"
+name = "EspoCRM"
+tagline = "Free, open-source CRM for managing all your company relationships"
+description = "EspoCRM is a free, open-source CRM for managing all your company relationships: contacts, companies, leads, opportunities, projects, email and calendars in one customizable web application for sales and support teams."
+categories = ["business"]
+license = "AGPL-3.0"
+source = "https://github.com/espocrm/espocrm"
+homepage = "https://www.espocrm.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve EspoCRM on"
+required = true
+
+[env]
+ADMIN_PASSWORD = "${password:32}"
+DB_PASSWORD = "${password:32}"
+DB_ROOT_PASSWORD = "${password:32}"
+SITE_URL = "https://${q.main_domain}"
+
+[[domains]]
+service = "espocrm"
+port = 80
+host = "${q.main_domain}"

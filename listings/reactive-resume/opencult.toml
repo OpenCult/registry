@@ -1,0 +1,47 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/reactive-resume). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "reactive-resume"
+name = "Reactive Resume"
+tagline = "A free and open-source resume builder that simplifies the process of creating, updating, and sharing your resume"
+categories = ["productivity", "documents"]
+license = "MIT"
+source = "https://github.com/AmruthPillai/Reactive-Resume"
+homepage = "https://rxresu.me/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Reactive Resume on"
+required = true
+
+[env]
+ACCESS_TOKEN_SECRET = "${password:64}"
+APP_DOMAIN = "${q.main_domain}"
+CHROME_TOKEN = "${password:32}"
+MAIL_FROM = "noreply@${q.main_domain}"
+MINIO_ROOT_PASSWORD = "${password:32}"
+MINIO_ROOT_USER = "minioadmin"
+POSTGRES_PASSWORD = "${password:32}"
+REFRESH_TOKEN_SECRET = "${password:64}"
+
+[[domains]]
+service = "app"
+port = 3000
+host = "${q.main_domain}"
+
+[[domains]]
+service = "minio"
+port = 9000
+host = "${q.main_domain}"
+path = "/default"

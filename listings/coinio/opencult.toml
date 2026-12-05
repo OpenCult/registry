@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/coinio). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "coinio"
+name = "Coinio"
+tagline = "Self-hosted subscription and bill tracker"
+description = "Self-hosted subscription and bill tracker: reminders before every charge, totals in your own currency, eight languages and a built-in MCP server for AI assistants."
+categories = ["finance"]
+license = "MIT"
+source = "https://github.com/YakupEmreYerli/Coinio"
+homepage = "https://getcoinio.me"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Coinio on"
+required = true
+
+[env]
+COINIO_PUBLIC_URL = ""
+
+[[domains]]
+service = "coinio"
+port = 8080
+host = "${q.main_domain}"

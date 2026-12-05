@@ -1,0 +1,45 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/argilla). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "argilla"
+name = "Argilla"
+tagline = "Robust platform designed to help engineers and data scientists streamline the management of machine learning data…"
+description = "Argilla is a robust platform designed to help engineers and data scientists streamline the management of machine learning data workflows. It simplifies tasks like data labeling, annotation, and quality control."
+categories = ["ai", "automation"]
+license = "Apache-2.0"
+source = "https://github.com/argilla-io/argilla"
+homepage = "https://www.argilla.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "login_username"
+type = "text"
+prompt = "Username for the Argilla admin account"
+default = "admin"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Argilla on"
+required = true
+
+[env]
+BACKGROUND_NUM_WORKERS = "2"
+DB_PASSWORD = "${password:16}"
+LOGIN_PASSWORD = "${password:8}"
+LOGIN_USERNAME = "${q.login_username}"
+REDIS_PASSWORD = "${password:16}"
+
+[[domains]]
+service = "argilla-web"
+port = 6900
+host = "${q.main_domain}"

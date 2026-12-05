@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/prefect). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "prefect"
+name = "Prefect"
+tagline = "Open-source workflow orchestration platform for building"
+description = "Prefect is an open-source workflow orchestration platform for building, scheduling, monitoring, and managing data pipelines and Python workflows."
+categories = ["automation"]
+license = "Apache-2.0"
+source = "https://github.com/PrefectHQ/prefect"
+homepage = "https://www.prefect.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Prefect on"
+required = true
+
+[env]
+POSTGRES_PASSWORD = "${password:32}"
+PREFECT_AUTH_PASSWORD = "${password:32}"
+PREFECT_AUTH_USER = "admin"
+PREFECT_DOMAIN = "${q.main_domain}"
+USE_AUTH = "False"
+
+[[domains]]
+service = "prefect"
+port = 4200
+host = "${q.main_domain}"

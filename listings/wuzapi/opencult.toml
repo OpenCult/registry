@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/wuzapi). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "wuzapi"
+name = "WuzAPI"
+tagline = "A RESTful API service for WhatsApp with multiple device support and concurrent sessions"
+categories = ["developer-tools", "chat", "automation"]
+license = "MIT"
+source = "https://github.com/asternic/wuzapi"
+homepage = "https://www.wuzapi.app/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve WuzAPI on"
+required = true
+
+[env]
+DB_NAME = "wuzapi"
+DB_PASSWORD = "${password:32}"
+DB_USER = "wuzapi"
+WUZAPI_ADMIN_TOKEN = "${password:32}"
+WUZAPI_GLOBAL_ENCRYPTION_KEY = "${password:32}"
+
+[[domains]]
+service = "wuzapi-server"
+port = 8080
+host = "${q.main_domain}"

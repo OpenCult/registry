@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/trailbase). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "trailbase"
+name = "TrailBase"
+tagline = "Blazingly fast, open-source application server with type-safe APIs"
+description = "TrailBase is a blazingly fast, open-source application server with type-safe APIs, built-in WebAssembly runtime, realtime, auth, and admin UI built on Rust, SQLite & Wasmtime."
+categories = ["developer-tools", "databases"]
+license = "OSL-3.0"
+source = "https://github.com/trailbaseio/trailbase"
+homepage = "https://trailbase.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License OSL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve TrailBase on"
+required = true
+
+[[domains]]
+service = "trailbase"
+port = 4000
+host = "${q.main_domain}"

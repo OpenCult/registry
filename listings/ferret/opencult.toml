@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/ferret). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "ferret"
+name = "Ferret"
+tagline = "Self-hosted home inventory: find anything you own"
+description = "Photos, barcodes, QR labels, warranties, maintenance and an insurance report, with a REST API, an MCP server and optional AI on your own models."
+categories = ["business", "home-automation", "mcp"]
+license = "MIT"
+source = "https://github.com/ferret-project/ferret"
+homepage = "https://github.com/ferret-project/ferret"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Ferret on"
+required = true
+
+[env]
+PUBLIC_URL = "http://${q.main_domain}"
+TRUSTED_PROXIES = "172.16.0.0/12"
+
+[[domains]]
+service = "ferret"
+port = 8787
+host = "${q.main_domain}"

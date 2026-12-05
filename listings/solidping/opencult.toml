@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/solidping). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "solidping"
+name = "SolidPing"
+tagline = "Distributed, self-hostable uptime monitoring"
+description = "Distributed, self-hostable uptime monitoring: 40+ check types, multi-region workers, private agents, status pages, incidents and on-call escalation, in a single Go binary."
+categories = ["monitoring"]
+license = "AGPL-3.0"
+source = "https://github.com/fclairamb/solidping"
+homepage = "https://www.solidping.io"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve SolidPing on"
+required = true
+
+[[domains]]
+service = "solidping"
+port = 4000
+host = "${q.main_domain}"

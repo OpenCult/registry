@@ -1,0 +1,31 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/portainer). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "portainer"
+name = "Portainer"
+tagline = "Container management tool for deploying, troubleshooting, and securing applications across cloud, data centers, and IoT"
+categories = ["monitoring"]
+license = "Zlib"
+source = "https://github.com/portainer/portainer"
+homepage = "https://www.portainer.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Zlib as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Portainer on"
+required = true
+
+[[domains]]
+service = "portainer"
+port = 9000
+host = "${q.main_domain}"

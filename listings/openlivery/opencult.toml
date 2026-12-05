@@ -1,0 +1,53 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/openlivery). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "openlivery"
+name = "OpenLivery"
+tagline = "MIT-licensed WhatsApp AI agents for agencies"
+description = "MIT-licensed WhatsApp AI agents for agencies, with separate client workspaces and branded portals in one self-hosted installation"
+categories = ["ai", "chat", "communication"]
+license = "MIT"
+source = "https://github.com/sarrazola/openlivery"
+homepage = "https://www.openlivery.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OpenLivery on"
+required = true
+
+[env]
+COOKIE_SECURE = "false"
+ENCRYPTION_KEY = "${hex:64}"
+FRONTEND_URL = "http://${q.main_domain}"
+POSTGRES_PASSWORD = "${hex:48}"
+SECRET_KEY = "${hex:64}"
+WHATSAPP_BRIDGE_TOKEN = "${hex:64}"
+
+[[domains]]
+service = "openlivery"
+port = 80
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/./Caddyfile"
+content = """
+:80 {
+  handle /api/* {
+    reverse_proxy api:8000
+  }
+  handle {
+    reverse_proxy web:3000
+  }
+}
+"""

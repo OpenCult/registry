@@ -1,0 +1,71 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/prometheus). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "prometheus"
+name = "Prometheus"
+tagline = "Open-source monitoring and alerting toolkit that collects metrics from your systems"
+categories = ["monitoring"]
+license = "Apache-2.0"
+source = "https://github.com/prometheus/prometheus"
+homepage = "https://prometheus.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Prometheus on"
+required = true
+
+[[domains]]
+service = "prometheus"
+port = 9090
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/prometheus.yml"
+content = """
+# Prometheus Configuration
+# https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'dokploy-prometheus'
+
+# Alertmanager configuration (optional)
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets:
+#           - 'alertmanager:9093'
+
+# Load rules once and periodically evaluate them
+# rule_files:
+#   - "alerts.yml"
+
+# Scrape configurations
+scrape_configs:
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Example: Add your own targets here
+  # - job_name: 'node_exporter'
+  #   static_configs:
+  #     - targets: ['node-exporter:9100']
+  
+  # - job_name: 'docker'
+  #   static_configs:
+  #     - targets: ['docker-host:9323']
+"""

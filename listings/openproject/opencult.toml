@@ -1,0 +1,60 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/openproject). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "openproject"
+name = "OpenProject"
+tagline = "OpenProject 17 slim: web, worker, cron, Postgres 17, memcached"
+description = "Optional IMAP/SMTP and S3."
+categories = ["project-management", "productivity"]
+license = "GPL-3.0"
+source = "https://github.com/opf/openproject"
+homepage = "https://www.openproject.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OpenProject on"
+required = true
+
+[env]
+ATTACHMENTS_STORAGE = "file"
+IMAP_ALLOW_OVERRIDE = "type,project,priority,status,responsible,assigned_to,estimated_hours,remaining_hours"
+IMAP_CHECK_INTERVAL = "600"
+IMAP_ENABLED = "false"
+IMAP_HOST = ""
+IMAP_PASSWORD = ""
+IMAP_PORT = "993"
+IMAP_USERNAME = ""
+OPENPROJECT_CACHE__EXPIRES__IN__SECONDS = "3600"
+OPENPROJECT_HOST__NAME = "${q.main_domain}"
+OPENPROJECT_HTTPS = "true"
+POSTGRES_PASSWORD = "${password:32}"
+S3_ACCESS_KEY = ""
+S3_BUCKET = ""
+S3_ENDPOINT = ""
+S3_REGION = ""
+S3_SECRET_KEY = ""
+SECRET_KEY_BASE = "${base64:64}"
+SMTP_AUTHENTICATION = "login"
+SMTP_DOMAIN = ""
+SMTP_HOST = ""
+SMTP_PASSWORD = ""
+SMTP_PORT = "587"
+SMTP_STARTTLS = "true"
+SMTP_USERNAME = ""
+SMTP_VERIFY_MODE = "peer"
+
+[[domains]]
+service = "web"
+port = 8080
+host = "${q.main_domain}"

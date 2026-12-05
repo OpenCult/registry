@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/librespeed). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "librespeed"
+name = "LibreSpeed"
+tagline = "Lightweight, self-hosted HTML5 speed test for measuring download, upload, ping, and jitter in modern browsers"
+categories = ["monitoring", "networking"]
+license = "LGPL-3.0"
+source = "https://github.com/librespeed/speedtest"
+homepage = "https://librespeed.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License LGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve LibreSpeed on"
+required = true
+
+[env]
+CUSTOM_RESULTS = "false"
+PASSWORD = "${password:32}"
+TZ = "UTC"
+
+[[domains]]
+service = "librespeed"
+port = 80
+host = "${q.main_domain}"

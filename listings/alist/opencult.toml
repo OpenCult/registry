@@ -1,0 +1,31 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/alist). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "alist"
+name = "AList"
+tagline = "A file list/WebDAV program that supports multiple storages, powered by Gin and Solidjs"
+categories = ["file-sharing", "storage"]
+license = "AGPL-3.0"
+source = "https://github.com/AlistGo/alist"
+homepage = "https://alistgo.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve AList on"
+required = true
+
+[[domains]]
+service = "alist"
+port = 5244
+host = "${q.main_domain}"

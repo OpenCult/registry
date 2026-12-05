@@ -1,0 +1,45 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/sim). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "sim"
+name = "Sim"
+tagline = "Open-source visual workflow builder for building and deploying AI agent workflows"
+categories = ["ai", "automation"]
+license = "Apache-2.0"
+source = "https://github.com/simstudioai/sim"
+homepage = "https://sim.ai"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Sim on"
+required = true
+
+[env]
+API_ENCRYPTION_KEY = "${hex:64}"
+BETTER_AUTH_SECRET = "${password:32}"
+ENCRYPTION_KEY = "${hex:64}"
+INTERNAL_API_SECRET = "${password:32}"
+POSTGRES_PASSWORD = "${password:32}"
+SIM_APP_URL = "http://${q.main_domain}"
+
+[[domains]]
+service = "simstudio"
+port = 3000
+host = "${q.main_domain}"
+
+[[domains]]
+service = "realtime"
+port = 3002
+host = "${q.main_domain}"
+path = "/socket.io"

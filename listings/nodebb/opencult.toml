@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/nodebb). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "nodebb"
+name = "NodeBB"
+tagline = "Modern forum platform built on Node.js"
+description = "NodeBB is a modern forum platform built on Node.js: real-time posting and notifications, categories, tags, chats, plugins and themes — designed as a successor to classic forum software."
+categories = ["social"]
+license = "GPL-3.0"
+source = "https://github.com/NodeBB/NodeBB"
+homepage = "https://nodebb.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve NodeBB on"
+required = true
+
+[env]
+MONGO_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "nodebb"
+port = 4567
+host = "${q.main_domain}"

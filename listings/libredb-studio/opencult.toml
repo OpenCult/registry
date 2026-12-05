@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/libredb-studio). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "libredb-studio"
+name = "LibreDB Studio"
+tagline = "The open-source SQL IDE you host yourself"
+description = "Query PostgreSQL, MySQL, Oracle, SQL Server, MongoDB, Redis, ClickHouse, Cassandra and more from your browser, forty-two drivers reaching sixty-nine named engines."
+categories = ["databases"]
+license = "MIT"
+source = "https://github.com/libredb/libredb-studio"
+homepage = "https://libredb.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve LibreDB Studio on"
+required = true
+
+[env]
+ADMIN_PASSWORD = "${password:32}"
+JWT_SECRET = "${password:64}"
+USER_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "libredb-studio"
+port = 3000
+host = "${q.domain}"

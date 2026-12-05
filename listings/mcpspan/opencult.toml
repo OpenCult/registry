@@ -1,0 +1,49 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/mcpspan). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "mcpspan"
+name = "mcpspan"
+tagline = "Open-source analytics for MCP servers"
+description = "mcpspan is open-source analytics for MCP servers: which tools agents call, how often they fail and why, which clients call them, and how fast they answer. Add one line with an SDK in any of eight languages, or none at all behind its proxy, and see it in the dashboard. Parameter values never leave your server."
+categories = ["analytics", "monitoring", "mcp"]
+license = "MIT"
+source = "https://github.com/mcpspan/mcpspan"
+homepage = "https://mcpspan.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "api_domain"
+type = "domain"
+prompt = "Domain to serve mcpspan on"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve mcpspan on"
+required = true
+
+[env]
+API_KEY_SECRET = "${base64:48}"
+MCPSPAN_DASHBOARD_URL = "http://${q.main_domain}"
+MCPSPAN_INGEST_URL = "http://${q.api_domain}"
+POSTGRES_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "dashboard"
+port = 6270
+host = "${q.main_domain}"
+
+[[domains]]
+service = "api"
+port = 6271
+host = "${q.api_domain}"

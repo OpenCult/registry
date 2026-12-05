@@ -1,0 +1,80 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/brightbean-studio). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "brightbean-studio"
+name = "Brightbean Studio"
+tagline = "Open-source, self-hostable social media management platform"
+description = "Open-source, self-hostable social media management platform: schedule, publish and manage content across 10+ platforms (Facebook, Instagram, LinkedIn, TikTok, YouTube, Pinterest, Threads, Bluesky, Mastodon, Google Business, DEV.to) from a single dashboard. Free alternative to Buffer, Sendible and SocialPilot."
+categories = ["social", "developer-tools", "marketing"]
+license = "AGPL-3.0"
+source = "https://github.com/brightbeanxyz/brightbean-studio"
+homepage = "https://brightbean.xyz/studio/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Brightbean Studio on"
+required = true
+
+[env]
+ALLOWED_HOSTS = "${q.main_domain}"
+APP_URL = "https://${q.main_domain}"
+DATABASE_URL = "postgres://postgres:${env.POSTGRES_PASSWORD}@postgres:5432/brightbean"
+DJANGO_SETTINGS_MODULE = "config.settings.production"
+ENCRYPTION_KEY_SALT = "${password:32}"
+MEDIA_ROOT = "/app/media"
+POSTGRES_PASSWORD = "${password:32}"
+SECRET_KEY = "${password:50}"
+SERVE_MEDIA = "true"
+STORAGE_BACKEND = "local"
+
+[[domains]]
+service = "app"
+port = 8000
+host = "${q.main_domain}"
+path = "/"
+
+[[mounts]]
+path = "files/README.md"
+content = """
+# Brightbean Studio (Dokploy template)
+
+Open-source social media management: schedule, publish and manage content
+across 10+ platforms from one dashboard (Buffer/Sendible alternative).
+
+## After deploying
+
+1. **Admin** — create your superuser once the stack is up:
+   `docker exec -it <app-container> python manage.py createsuperuser`
+   (or open https://<your-domain>/admin/ and use a first-login flow if enabled).
+2. **Platform credentials** (Facebook, Instagram, LinkedIn, TikTok, YouTube,
+   Pinterest, Threads, Bluesky, Google Business, Mastodon, DEV.to): add them in
+   Django admin under *Platform credentials*, or set the `PLATFORM_*` env vars
+   on this compose service in Dokploy and redeploy.
+3. **Media storage** — default is local disk on the `media_data` volume
+   (served by Django via SERVE_MEDIA=true at /media/). To move to S3, set
+   `STORAGE_BACKEND=s3` plus `S3_*` vars and set `SERVE_MEDIA=false`.
+4. **Email** — set `EMAIL_HOST` / `EMAIL_HOST_USER` / `EMAIL_HOST_PASSWORD` /
+   `DEFAULT_FROM_EMAIL` if you want password resets and notifications.
+5. **Google login** — set `GOOGLE_AUTH_CLIENT_ID` / `GOOGLE_AUTH_CLIENT_SECRET`
+   for Google sign-in.
+
+## Notes
+
+- The image is built from source on every deploy (takes a few minutes the
+  first time). The three services share the same Dockerfile, so only the
+  first build pays the full cost.
+- `migrate` is a one-shot service: it runs Django migrations, then exits.
+  `app` and `worker` wait for it via `service_completed_successfully`.
+- Traefik (Dokploy) handles TLS; the upstream Caddy edge is not used.
+"""

@@ -1,0 +1,31 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/appsmith). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "appsmith"
+name = "Appsmith"
+tagline = "Free and open source platform for building internal tools and applications"
+categories = ["cms"]
+license = "Apache-2.0"
+source = "https://github.com/appsmithorg/appsmith"
+homepage = "https://appsmith.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Appsmith on"
+required = true
+
+[[domains]]
+service = "appsmith"
+port = 80
+host = "${q.main_domain}"

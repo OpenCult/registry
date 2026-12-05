@@ -1,0 +1,47 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/zulip). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "zulip"
+name = "Zulip"
+tagline = "Open-source threaded team chat designed to keep team communication organized and productive"
+categories = ["chat", "productivity"]
+license = "Apache-2.0"
+source = "https://github.com/zulip/docker-zulip"
+homepage = "https://zulip.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "admin_email"
+type = "email"
+prompt = "Email for the Zulip admin account"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Zulip on"
+required = true
+
+[env]
+ZULIP_ADMINISTRATOR = "${q.admin_email}"
+ZULIP_EXTERNAL_HOST = "${q.main_domain}"
+ZULIP_LOADBALANCER_IPS = "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+ZULIP_MEMCACHED_PASSWORD = "${password:32}"
+ZULIP_POSTGRES_PASSWORD = "${password:32}"
+ZULIP_RABBITMQ_PASSWORD = "${password:32}"
+ZULIP_REDIS_PASSWORD = "${password:32}"
+ZULIP_SECRET_KEY = "${password:64}"
+
+[[domains]]
+service = "zulip"
+port = 80
+host = "${q.main_domain}"

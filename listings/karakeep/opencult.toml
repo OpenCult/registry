@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/karakeep). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "karakeep"
+name = "KaraKeep"
+tagline = "A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search"
+description = "Previously known as Hoarder."
+categories = ["bookmarks", "ai", "search", "notes"]
+license = "AGPL-3.0"
+source = "https://github.com/karakeep-app/karakeep"
+homepage = "https://karakeep.app/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve KaraKeep on"
+required = true
+
+[env]
+KARAKEEP_VERSION = "release"
+MEILI_MASTER_KEY = "${password:36}"
+NEXTAUTH_URL = "http://${q.main_domain}"
+
+[[domains]]
+service = "web"
+port = 3000
+host = "${q.main_domain}"

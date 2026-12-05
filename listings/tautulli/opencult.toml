@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/tautulli). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "tautulli"
+name = "Tautulli"
+tagline = "Monitoring and tracking tool for Plex Media Server"
+description = "Tautulli is a monitoring and tracking tool for Plex Media Server — watch statistics, history, graphs and custom notifications for everything your Plex server streams."
+categories = ["media", "monitoring"]
+license = "GPL-3.0"
+source = "https://github.com/Tautulli/Tautulli"
+homepage = "https://tautulli.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Tautulli on"
+required = true
+
+[[domains]]
+service = "tautulli"
+port = 8181
+host = "${q.main_domain}"

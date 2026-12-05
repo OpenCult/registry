@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/flarum). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "flarum"
+name = "Flarum"
+tagline = "Delightfully simple, modern forum software"
+description = "It is fast, free, and easy to use with a clean and extensible architecture."
+categories = ["social", "developer-tools"]
+license = "MIT"
+source = "https://github.com/flarum/flarum"
+homepage = "https://flarum.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Flarum on"
+required = true
+
+[env]
+DB_NAME = "flarum"
+DB_PASSWORD = "${password:16}"
+DB_USER = "flarum"
+FLARUM_DOMAIN = "${q.main_domain}"
+MYSQL_ROOT_PASSWORD = "${password:16}"
+
+[[domains]]
+service = "flarum"
+port = 8000
+host = "${q.main_domain}"

@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/open-design). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "open-design"
+name = "Open Design"
+tagline = "Local-first, open-source design tool with native desktop apps"
+description = "Open Design is a local-first, open-source design tool with native desktop apps, a large library of design systems, and an extensible plugin ecosystem that runs across many coding agents."
+categories = ["drawing"]
+license = "Apache-2.0"
+source = "https://github.com/nexu-io/open-design"
+homepage = "https://open-design.ai"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Open Design on"
+required = true
+
+[env]
+OD_ALLOWED_ORIGINS = "https://${q.main_domain},http://${q.main_domain}"
+OD_API_TOKEN = "${password:32}"
+
+[[domains]]
+service = "open-design"
+port = 7456
+host = "${q.main_domain}"

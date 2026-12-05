@@ -1,0 +1,41 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/feedbacks). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "feedbacks"
+name = "Feedbacks"
+tagline = "Self-hosted website feedback, browser evidence and MCP handoff for coding assistants"
+description = "Ships with private SeaweedFS S3 storage; external S3 is optional."
+categories = ["productivity", "developer-tools"]
+license = "Apache-2.0"
+source = "https://github.com/Softinator-TechLabs/feedbacks-oss"
+homepage = "https://feedbacks.softinator.ai"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Feedbacks on"
+required = true
+
+[env]
+APP_ORIGIN = "https://${q.main_domain}"
+ORGANIZATION_ID = "${uuid}"
+POSTGRES_PASSWORD = "${hex:64}"
+S3_ACCESS_KEY_ID = "${hex:20}"
+S3_SECRET_ACCESS_KEY = "${hex:40}"
+TRUST_PROXY_HOPS = "1"
+
+[[domains]]
+service = "feedbacks"
+port = 3000
+host = "${q.main_domain}"
+path = "/"

@@ -1,0 +1,40 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/dolibarr). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "dolibarr"
+name = "Dolibarr"
+tagline = "Dolibarr ERP & CRM is a modern software package that helps manage your organization's activities (contacts"
+description = "Dolibarr ERP & CRM is a modern software package that helps manage your organization's activities (contacts, quotes, invoices, orders, stocks, agenda, human resources, ecm, manufacturing)."
+categories = ["business", "finance"]
+license = "GPL-3.0"
+source = "https://github.com/Dolibarr/dolibarr"
+homepage = "https://www.dolibarr.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Dolibarr on"
+required = true
+
+[env]
+ADMIN_PASSWORD = "${password:32}"
+DB_NAME = "dolibarr"
+DB_PASSWORD = "${password:32}"
+DB_ROOT_PASSWORD = "${password:32}"
+DB_USER = "dolibarr"
+DOLIBARR_HOST = "${q.main_domain}"
+
+[[domains]]
+service = "dolibarr"
+port = 80
+host = "${q.main_domain}"

@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/dagu). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "dagu"
+name = "Dagu"
+tagline = "Self-contained workflow engine with a Web UI"
+description = "Schedule and orchestrate jobs as DAGs defined in declarative YAML, with no DBMS required."
+categories = ["automation", "developer-tools"]
+license = "GPL-3.0"
+source = "https://github.com/dagucloud/dagu"
+homepage = "https://dagu.sh"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Dagu on"
+required = true
+
+[env]
+ADMIN_PASSWORD = "${password:32}"
+ADMIN_USERNAME = "admin"
+
+[[domains]]
+service = "dagu"
+port = 8080
+host = "${q.main_domain}"

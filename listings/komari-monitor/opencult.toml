@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/komari-monitor). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "komari-monitor"
+name = "Komari Monitor"
+tagline = "A lightweight, self-hosted server monitoring tool for tracking server performance"
+categories = ["monitoring"]
+license = "MIT"
+source = "https://github.com/komari-monitor/komari"
+homepage = "https://github.com/komari-monitor/komari"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Komari Monitor on"
+required = true
+
+[env]
+ADMIN_PASSWORD = "${password:16}"
+ADMIN_USERNAME = "admin"
+
+[[domains]]
+service = "komari"
+port = 25774
+host = "${q.main_domain}"

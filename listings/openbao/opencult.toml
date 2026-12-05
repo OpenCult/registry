@@ -1,0 +1,54 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/openbao). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "openbao"
+name = "OpenBao"
+tagline = "Open-source, community-driven fork of HashiCorp Vault under the Linux Foundation for managing secrets"
+description = "OpenBao is an open-source, community-driven fork of HashiCorp Vault under the Linux Foundation for managing secrets, encryption keys and certificates. This template runs a single node with persistent Raft storage and the web UI. After deploy, open the UI to initialize OpenBao, store the unseal keys and root token safely, then unseal it (unseal again after every restart)."
+categories = ["security", "passwords", "developer-tools"]
+license = "MPL-2.0"
+source = "https://github.com/openbao/openbao"
+homepage = "https://openbao.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MPL-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OpenBao on"
+required = true
+
+[[domains]]
+service = "openbao"
+port = 8200
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/./config/openbao.hcl"
+content = """
+ui            = true
+disable_mlock = true
+
+api_addr     = "https://${q.main_domain}"
+cluster_addr = "https://openbao:8201"
+
+storage "raft" {
+  path    = "/openbao/file"
+  node_id = "openbao-1"
+}
+
+listener "tcp" {
+  address         = "0.0.0.0:8200"
+  cluster_address = "0.0.0.0:8201"
+  # TLS is terminated by Traefik (Dokploy)
+  tls_disable     = true
+}
+"""

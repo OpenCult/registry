@@ -1,0 +1,57 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/zitadel). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "zitadel"
+name = "Zitadel"
+tagline = "Open-source identity and access management platform with multi-tenancy, OpenID Connect, SAML, and OAuth 2.0 support"
+categories = ["identity", "security"]
+license = "AGPL-3.0"
+source = "https://github.com/zitadel/zitadel"
+homepage = "https://zitadel.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "admin_email"
+type = "email"
+prompt = "Email for the Zitadel admin account"
+required = true
+
+[[questions]]
+id = "admin_username"
+type = "text"
+prompt = "Username for the Zitadel admin account"
+default = "admin"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Zitadel on"
+required = true
+
+[env]
+POSTGRES_PASSWORD = "${password:32}"
+ZITADEL_EXTERNALDOMAIN = "${q.main_domain}"
+ZITADEL_EXTERNALPORT = "80"
+ZITADEL_EXTERNALSECURE = "false"
+ZITADEL_FIRSTINSTANCE_ORG_HUMAN_EMAIL_ADDRESS = "${q.admin_email}"
+ZITADEL_FIRSTINSTANCE_ORG_HUMAN_FIRSTNAME = "Admin"
+ZITADEL_FIRSTINSTANCE_ORG_HUMAN_LASTNAME = "User"
+ZITADEL_FIRSTINSTANCE_ORG_HUMAN_PASSWORD = "AdminPassword123!"
+ZITADEL_FIRSTINSTANCE_ORG_HUMAN_USERNAME = "${q.admin_username}"
+ZITADEL_MASTERKEY = "${password:32}"
+ZITADEL_TLSMODE = "disabled"
+
+[[domains]]
+service = "zitadel"
+port = 8080
+host = "${q.main_domain}"
+path = "/"

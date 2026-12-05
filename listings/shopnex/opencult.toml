@@ -1,0 +1,50 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/shopnex). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "shopnex"
+name = "ShopNex"
+tagline = "Open-source ecommerce platform with an admin"
+description = "Open-source ecommerce platform with an admin, hosted checkout, storefront and Stripe payments, all configured from the browser."
+categories = ["e-commerce"]
+license = "MIT"
+source = "https://github.com/shopnex-ai/shopnex"
+homepage = "https://shopnex.ai"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve ShopNex on"
+required = true
+
+[[questions]]
+id = "stripe_domain"
+type = "domain"
+prompt = "Domain to serve ShopNex on"
+required = true
+
+[env]
+APP_URL = "https://${q.main_domain}"
+BETTER_AUTH_SECRET = "${base64:32}"
+SHOPNEX_SECRET = "${base64:32}"
+SHOPNEX_VERSION = "v0.13.1"
+STRIPE_APP_URL = "https://${q.stripe_domain}"
+
+[[domains]]
+service = "shopnex"
+port = 3000
+host = "${q.main_domain}"
+
+[[domains]]
+service = "stripe"
+port = 4600
+host = "${q.stripe_domain}"

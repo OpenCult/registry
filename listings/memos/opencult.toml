@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/memos). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "memos"
+name = "Memos"
+tagline = "Self-hosted, open-source note-taking application that allows you to create, organize, and share notes with ease"
+description = "It provides a simple and effective solution for managing your notes from anywhere."
+categories = ["productivity", "notes", "bookmarks"]
+license = "MIT"
+source = "https://github.com/usememos/memos"
+homepage = "https://www.usememos.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Memos on"
+required = true
+
+[env]
+MEMOS_MODE = "prod"
+MEMOS_PORT = "5230"
+
+[[domains]]
+service = "memos"
+port = 5230
+host = "${q.main_domain}"

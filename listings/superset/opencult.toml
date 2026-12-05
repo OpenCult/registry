@@ -1,0 +1,74 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/superset). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "superset"
+name = "Superset (Unofficial)"
+tagline = "Data visualization and data exploration platform"
+categories = ["analytics", "monitoring", "databases"]
+license = "Apache-2.0"
+source = "https://github.com/apache/superset"
+homepage = "https://superset.apache.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy, whose image is a third-party wrapper. License Apache-2.0 is the upstream project's (checked: github.com/apache/superset (GitHub API: Apache-2.0)). Cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Superset (Unofficial) on"
+required = true
+
+[env]
+MAPBOX_API_KEY = ""
+POSTGRES_DB = "superset"
+POSTGRES_PASSWORD = "${password:30}"
+POSTGRES_USER = "superset"
+REDIS_PASSWORD = "${password:30}"
+SECRET_KEY = "${password:30}"
+
+[[domains]]
+service = "superset"
+port = 8088
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/./superset/superset_config.py"
+content = '''
+"""
+For more configuration options, see:
+- https://superset.apache.org/docs/configuration/configuring-superset
+"""
+
+import os
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+MAPBOX_API_KEY = os.getenv("MAPBOX_API_KEY", "")
+
+CACHE_CONFIG = {
+  "CACHE_TYPE": "RedisCache",
+  "CACHE_DEFAULT_TIMEOUT": 300,
+  "CACHE_KEY_PREFIX": "superset_",
+  "CACHE_REDIS_HOST": "redis",
+  "CACHE_REDIS_PORT": 6379,
+  "CACHE_REDIS_DB": 1,
+  "CACHE_REDIS_URL": f"redis://:{os.getenv('REDIS_PASSWORD')}@{os.getenv('REDIS_HOST')}:6379/1",
+}
+
+FILTER_STATE_CACHE_CONFIG = {**CACHE_CONFIG, "CACHE_KEY_PREFIX": "superset_filter_"}
+EXPLORE_FORM_DATA_CACHE_CONFIG = {**CACHE_CONFIG, "CACHE_KEY_PREFIX": "superset_explore_form_"}
+
+SQLALCHEMY_TRACK_MODIFICATIONS = True
+SQLALCHEMY_DATABASE_URI = f"postgresql+psycopg2://{os.getenv('POSTGRES_USER')}:{os.getenv('POSTGRES_PASSWORD')}@{os.getenv('POSTGRES_HOST')}:5432/{os.getenv('POSTGRES_DB')}"
+
+# Uncomment if you want to load example data (using "superset load_examples") at the
+# same location as your metadata postgresql instance. Otherwise, the default sqlite
+# will be used, which will not persist in volume when restarting superset by default.
+#SQLALCHEMY_EXAMPLES_URI = SQLALCHEMY_DATABASE_URI 
+'''

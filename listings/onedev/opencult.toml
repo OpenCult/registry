@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/onedev). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "onedev"
+name = "OneDev"
+tagline = "Git server with CI/CD, kanban, and packages"
+description = "Seamless integration. Unparalleled experience."
+categories = ["developer-tools"]
+license = "MIT"
+source = "https://github.com/theonedev/onedev/"
+homepage = "https://onedev.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OneDev on"
+required = true
+
+[[domains]]
+service = "onedev"
+port = 6610
+host = "${q.main_domain}"

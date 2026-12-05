@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/hedgedoc). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "hedgedoc"
+name = "HedgeDoc"
+tagline = "Collaborative Markdown editor for teams that need real-time notes, documentation, and knowledge sharing"
+categories = ["notes", "knowledge-base", "productivity", "wiki"]
+license = "AGPL-3.0"
+source = "https://github.com/hedgedoc/hedgedoc"
+homepage = "https://hedgedoc.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve HedgeDoc on"
+required = true
+
+[env]
+CMD_DB_URL = "postgres://hedgedoc:${env.POSTGRES_PASSWORD}@database:5432/hedgedoc"
+CMD_DOMAIN = "${q.main_domain}"
+CMD_PROTOCOL_USESSL = "true"
+CMD_URL_ADDPORT = "false"
+POSTGRES_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "hedgedoc"
+port = 3000
+host = "${q.main_domain}"

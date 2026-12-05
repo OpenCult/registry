@@ -1,0 +1,41 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/shoutrrr). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "shoutrrr"
+name = "Shoutrrr"
+tagline = "Open source social media scheduler for drafting"
+description = "Shoutrrr is an open source social media scheduler for drafting, scheduling, and publishing posts across multiple accounts and workspaces."
+categories = ["social", "marketing", "calendar"]
+license = "Apache-2.0"
+source = "https://github.com/coollabsio/shoutrrr"
+homepage = "https://shoutrrr.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Shoutrrr on"
+required = true
+
+[env]
+APP_KEY = "base64:${env.APP_KEY_VALUE}"
+APP_KEY_VALUE = "${base64:32}"
+APP_URL = "http://${q.main_domain}"
+INSTANCE_REGISTRATIONS_ENABLED = "false"
+MAIL_MAILER = "log"
+OCTANE_HTTPS = "false"
+SESSION_SECURE_COOKIE = "false"
+
+[[domains]]
+service = "shoutrrr"
+port = 8080
+host = "${q.main_domain}"

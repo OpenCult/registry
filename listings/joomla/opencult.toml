@@ -1,0 +1,80 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/joomla). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "joomla"
+name = "Joomla"
+tagline = "Flexible open-source content management system for building websites, portals, and online applications"
+categories = ["cms", "developer-tools", "databases"]
+license = "GPL-2.0"
+source = "https://github.com/joomla/joomla-cms"
+homepage = "https://www.joomla.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "admin_email"
+type = "email"
+prompt = "Email for the Joomla admin account"
+required = true
+
+[[questions]]
+id = "admin_username"
+type = "text"
+prompt = "Username for the Joomla admin account"
+default = "admin"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Joomla on"
+required = true
+
+[env]
+JOOMLA_ADMIN_EMAIL = "${q.admin_email}"
+JOOMLA_ADMIN_PASSWORD = "${password:24}"
+JOOMLA_ADMIN_USER = "Joomla Administrator"
+JOOMLA_ADMIN_USERNAME = "${q.admin_username}"
+JOOMLA_DB_NAME = "joomla"
+JOOMLA_DB_PASSWORD = "${password:32}"
+JOOMLA_DB_USER = "joomla"
+JOOMLA_SITE_NAME = "Joomla"
+
+[[domains]]
+service = "joomla"
+port = 80
+host = "${q.main_domain}"
+path = "/"
+
+[[mounts]]
+path = "files/README.md"
+content = """
+# Joomla
+
+This template deploys Joomla CMS with MariaDB using the official Joomla Apache image.
+
+## Access
+
+- URL: `http://${q.main_domain}`
+- Administrator username: the configured `admin_username` value
+- Administrator password: the generated `admin_password` value
+- Administrator email: the configured `admin_email` value
+
+The template uses Joomla's auto-deployment environment variables so the site and administrator account are initialized on first start.
+
+## Storage
+
+The template creates persistent volumes for:
+
+- Joomla application files at `/var/www/html`
+- MariaDB data at `/var/lib/mysql`
+
+Back up both volumes together before upgrades or migrations.
+"""

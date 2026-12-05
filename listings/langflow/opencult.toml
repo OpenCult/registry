@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/langflow). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "langflow"
+name = "Langflow"
+tagline = "Low-code app builder for RAG and multi-agent AI applications"
+description = "It's Python-based and agnostic to any model, API, or database."
+categories = ["ai"]
+license = "MIT"
+source = "https://github.com/langflow-ai/langflow/tree/main"
+homepage = "https://www.langflow.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Langflow on"
+required = true
+
+[env]
+DB_PASSWORD = "${password:32}"
+DB_USERNAME = "langflow"
+
+[[domains]]
+service = "langflow"
+port = 7860
+host = "${q.main_domain}"

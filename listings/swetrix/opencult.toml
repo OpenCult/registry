@@ -1,0 +1,45 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/swetrix). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "swetrix"
+name = "Swetrix"
+tagline = "Open-source, privacy-friendly and cookieless web analytics platform"
+description = "Swetrix is an open-source, privacy-friendly and cookieless web analytics platform — a self-hosted alternative to Google Analytics with funnels, custom events, error tracking and performance monitoring."
+categories = ["analytics", "security", "monitoring"]
+license = "AGPL-3.0"
+source = "https://github.com/Swetrix/swetrix"
+homepage = "https://swetrix.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Swetrix on"
+required = true
+
+[env]
+BASE_URL = "http://${q.main_domain}"
+CLICKHOUSE_PASSWORD = "${password:32}"
+DISABLE_REGISTRATION = "false"
+FROM_EMAIL = ""
+REDIS_PASSWORD = "${password:32}"
+SECRET_KEY_BASE = "${base64:48}"
+SMTP_HOST = ""
+SMTP_MOCK = "false"
+SMTP_PASSWORD = ""
+SMTP_PORT = "587"
+SMTP_USER = ""
+
+[[domains]]
+service = "nginx-proxy"
+port = 80
+host = "${q.main_domain}"

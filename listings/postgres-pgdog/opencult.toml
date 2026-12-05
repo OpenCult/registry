@@ -1,0 +1,57 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/postgres-pgdog). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "postgres-pgdog"
+name = "PostgreSQL with PgDog"
+tagline = "PostgreSQL database with PgDog connection pooler, load balancer, and horizontal scaling proxy"
+description = "A modern alternative to PgBouncer with multi-threading support."
+categories = ["databases", "networking"]
+license = "AGPL-3.0"
+source = "https://github.com/pgdogdev/pgdog"
+homepage = "https://pgdog.dev"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "postgres_user"
+type = "text"
+prompt = "Username for the PostgreSQL with PgDog admin account"
+default = "admin"
+
+[env]
+PGDOG_IMAGE = "ghcr.io/pgdogdev/pgdog:v0.1.26"
+POSTGRES_DB = "postgres"
+POSTGRES_IMAGE = "postgres:18-alpine"
+POSTGRES_PASSWORD = "${password:32}"
+POSTGRES_USER = "${q.postgres_user}"
+RUST_LOG = "info"
+
+[[mounts]]
+path = "files/pgdog.toml"
+content = """
+[general]
+host = "0.0.0.0"
+port = 6432
+
+[[databases]]
+name = "${env.POSTGRES_DB}"
+host = "postgres"
+port = 5432
+"""
+
+[[mounts]]
+path = "files/users.toml"
+content = """
+[[users]]
+name = "${q.postgres_user}"
+database = "${env.POSTGRES_DB}"
+password = "${env.POSTGRES_PASSWORD}"
+"""

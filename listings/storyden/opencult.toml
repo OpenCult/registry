@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/storyden). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "storyden"
+name = "Storyden"
+tagline = "With a fresh new take on traditional bulletin board forum software"
+description = "With a fresh new take on traditional bulletin board forum software, Storyden is a modern, secure and extensible platform for building communities."
+categories = ["social"]
+license = "MPL-2.0"
+source = "https://github.com/Southclaws/storyden"
+homepage = "https://www.storyden.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MPL-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Storyden on"
+required = true
+
+[env]
+STORYDEN_FQDN = "http://${q.main_domain}"
+
+[[domains]]
+service = "storyden"
+port = 8000
+host = "${q.main_domain}"

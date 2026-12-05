@@ -1,0 +1,46 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/weblate). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "weblate"
+name = "Weblate"
+tagline = "Libre web-based continuous localization platform with tight version control integration"
+description = "Weblate is a libre web-based continuous localization platform with tight version control integration, quality checks, and support for over 50 file formats including PO, XLIFF, JSON, and Android resources."
+categories = ["translation"]
+license = "GPL-3.0"
+source = "https://github.com/WeblateOrg/weblate"
+homepage = "https://weblate.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Weblate on"
+required = true
+
+[env]
+POSTGRES_DB = "weblate"
+POSTGRES_PASSWORD = "${password:32}"
+POSTGRES_USER = "weblate"
+WEBLATE_ADMIN_EMAIL = "admin@${q.main_domain}"
+WEBLATE_ADMIN_NAME = "Weblate Admin"
+WEBLATE_ADMIN_PASSWORD = "${password:32}"
+WEBLATE_DEFAULT_FROM_EMAIL = "weblate@${q.main_domain}"
+WEBLATE_ENABLE_HTTPS = "0"
+WEBLATE_REGISTRATION_OPEN = "1"
+WEBLATE_SERVER_EMAIL = "weblate@${q.main_domain}"
+WEBLATE_SITE_DOMAIN = "${q.main_domain}"
+WEBLATE_SITE_TITLE = "Weblate"
+
+[[domains]]
+service = "weblate"
+port = 8080
+host = "${q.main_domain}"

@@ -1,0 +1,30 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/azerothcore). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "azerothcore"
+name = "AzerothCore"
+tagline = "A modular open source World of Warcraft: Wrath of the Lich King 3.3.5a game server emulator"
+categories = ["games", "developer-tools"]
+license = "GPL-2.0"
+source = "https://github.com/azerothcore/azerothcore-wotlk"
+homepage = "https://www.azerothcore.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "realm_address"
+type = "domain"
+prompt = "Domain to serve AzerothCore on"
+required = true
+
+[env]
+MYSQL_ROOT_PASSWORD = "${password:32}"
+REALM_ADDRESS = "${q.realm_address}"

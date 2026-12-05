@@ -1,0 +1,53 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/opendots). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "opendots"
+name = "OpenDots"
+tagline = "Open-source template from CopilotKit for always-on AI coworkers"
+description = "OpenDots is an open-source template from CopilotKit for always-on AI coworkers: specialist Dots with their own computer, a document workspace with Spaces and pages, chat, calls and Slack, built with CopilotKit and AG-UI."
+categories = ["ai", "chat", "productivity"]
+license = "MIT"
+source = "https://github.com/CopilotKit/OpenDots"
+homepage = "https://www.copilotkit.ai/opendots"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OpenDots on"
+required = true
+
+[env]
+APP_ORIGIN = "https://${q.main_domain}"
+BROWSER_SECRET = "${password:48}"
+INTELLIGENCE_API_KEY = ""
+INTELLIGENCE_API_URL = ""
+INTELLIGENCE_WS_URL = ""
+OPENAI_API_KEY = ""
+OPENAI_BASE_URL = "https://api.openai.com/v1"
+OPENAI_MODEL = ""
+OWNER_ID = "opendots-owner"
+OWNER_TOKEN = "${password:48}"
+PARALLEL_API_KEY = ""
+SLACK_CHANNEL_NAME = ""
+SLACK_DOT_ID = ""
+SLACK_TEAM_ID = ""
+SLACK_USER_IDS = ""
+VOICE_API_KEY = ""
+VOICE_MODEL = ""
+VOICE_NAME = "marin"
+WEB_SEARCH_PROVIDER = "parallel"
+
+[[domains]]
+service = "opendots"
+port = 4310
+host = "${q.main_domain}"

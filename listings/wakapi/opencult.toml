@@ -1,0 +1,34 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/wakapi). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "wakapi"
+name = "Wakapi"
+tagline = "Self-hosted WakaTime-compatible backend for tracking coding activity and developer statistics"
+categories = ["developer-tools", "analytics"]
+license = "MIT"
+source = "https://github.com/muety/wakapi"
+homepage = "https://wakapi.dev/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve Wakapi on"
+required = true
+
+[env]
+WAKAPI_PASSWORD_SALT = "${password:64}"
+
+[[domains]]
+service = "wakapi"
+port = 3000
+host = "${q.domain}"

@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/streamflow). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "streamflow"
+name = "StreamFlow"
+tagline = "Multi-platform live streaming web application that enables simultaneous RTMP streaming to YouTube"
+description = "StreamFlow is a multi-platform live streaming web application that enables simultaneous RTMP streaming to YouTube, Facebook, and other platforms with video gallery, scheduled streaming, and real-time monitoring."
+categories = ["media", "video"]
+license = "MIT"
+source = "https://github.com/bangtutorial/streamflow"
+homepage = "https://github.com/bangtutorial/streamflow"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve StreamFlow on"
+required = true
+
+[env]
+SESSION_SECRET = "${password:64}"
+TIMEZONE = "Asia/Jakarta"
+
+[[domains]]
+service = "streamflow"
+port = 7575
+host = "${q.main_domain}"

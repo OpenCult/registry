@@ -1,0 +1,80 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/tooljet). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "tooljet"
+name = "Tooljet"
+tagline = "Open-source low-code platform that allows you to build internal tools quickly and efficiently"
+description = "It provides a user-friendly interface for creating applications without extensive coding knowledge."
+categories = ["file-sharing"]
+license = "AGPL-3.0"
+source = "https://github.com/ToolJet/ToolJet"
+homepage = "https://tooljet.ai/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Tooljet on"
+required = true
+
+[env]
+APM_VENDOR = ""
+CHECK_FOR_UPDATES = "true"
+COMMENT_FEATURE_ENABLE = ""
+DEFAULT_FROM_EMAIL = "hello@tooljet.io"
+DEPLOYMENT_PLATFORM = "docker"
+DISABLE_SIGNUPS = ""
+DISABLE_TOOLJET_TELEMETRY = "true"
+ENABLE_MARKETPLACE_FEATURE = "true"
+ENABLE_MULTIPLAYER_EDITING = "true"
+ENABLE_ONBOARDING_QUESTIONS_FOR_ALL_SIGN_UPS = ""
+GOOGLE_CLIENT_ID = ""
+GOOGLE_CLIENT_SECRET = ""
+LOCKBOX_MASTER_KEY = "${password:32}"
+ORM_LOGGING = "all"
+PGRST_DB_URI = "postgres://postgres:${env.PG_PASS}@postgres/tooljet_db"
+PGRST_HOST = "localhost:3002"
+PGRST_JWT_SECRET = "${password:32}"
+PGRST_SERVER_PORT = "3002"
+PG_DB = "tooljet_production"
+PG_HOST = "postgres"
+PG_PASS = "${password:32}"
+PG_USER = "postgres"
+REDIS_HOST = "localhost"
+REDIS_PASSWORD = ""
+REDIS_PORT = "6379"
+REDIS_USER = "default"
+SECRET_KEY_BASE = "${password:64}"
+SENTRY_DEBUG = ""
+SENTRY_DNS = ""
+SMTP_DOMAIN = ""
+SMTP_PASSWORD = ""
+SMTP_PORT = ""
+SMTP_USERNAME = ""
+SSO_ACCEPTED_DOMAINS = ""
+SSO_DISABLE_SIGNUPS = ""
+SSO_GIT_OAUTH2_CLIENT_ID = ""
+SSO_GIT_OAUTH2_CLIENT_SECRET = ""
+SSO_GIT_OAUTH2_HOST = ""
+SSO_GOOGLE_OAUTH2_CLIENT_ID = ""
+TOOLJET_DB = "tooljet_db"
+TOOLJET_DB_HOST = "postgres"
+TOOLJET_DB_PASS = "${env.PG_PASS}"
+TOOLJET_DB_USER = "postgres"
+TOOLJET_HOST = "http://${q.main_domain}:80"
+TOOLJET_HTTP_PROXY = "http://${q.main_domain}:80"
+USER_SESSION_EXPIRY = "2880"
+
+[[domains]]
+service = "tooljet"
+port = 80
+host = "${q.main_domain}"

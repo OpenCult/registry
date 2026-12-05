@@ -1,0 +1,67 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/cybedefend). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "cybedefend"
+name = "CybeDefend"
+tagline = "Open source application security platform"
+description = "Open source application security platform: SAST, SCA, secrets, IaC and CI findings in one dashboard, with an MCP server for coding agents. A self-hosted Snyk alternative."
+categories = ["security", "developer-tools"]
+license = "AGPL-3.0"
+source = "https://github.com/CybeDefend/cybedefend"
+homepage = "https://www.cybedefend.com/open-source"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve CybeDefend on"
+required = true
+
+[[questions]]
+id = "mcp_domain"
+type = "domain"
+prompt = "Domain to serve CybeDefend on"
+required = true
+
+[[questions]]
+id = "storage_domain"
+type = "domain"
+prompt = "Domain to serve CybeDefend on"
+required = true
+
+[env]
+AUTH_SIGNUP_MODE = "invite_only"
+CYBEDEFEND_MCP_PUBLIC_URL = "https://${q.mcp_domain}"
+CYBEDEFEND_PRIVATE_NETWORKS = "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+CYBEDEFEND_PUBLIC_URL = "https://${q.main_domain}"
+CYBEDEFEND_SETUP_TOKEN = "${password:48}"
+CYBEDEFEND_STORAGE_PUBLIC_URL = "https://${q.storage_domain}"
+MASTER_KEY = "${base64:32}"
+
+[[domains]]
+service = "cybedefend"
+port = 8080
+host = "${q.main_domain}"
+
+[[domains]]
+service = "storage"
+port = 9000
+host = "${q.storage_domain}"
+
+[[domains]]
+service = "mcp"
+port = 3010
+host = "${q.mcp_domain}"
+
+[[mounts]]
+path = "files/secret-key"
+content = "${env.MASTER_KEY}"

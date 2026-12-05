@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/aptabase). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "aptabase"
+name = "Aptabase"
+tagline = "Self-hosted web analytics platform that lets you track website traffic and user behavior"
+categories = ["analytics"]
+license = "AGPL-3.0"
+source = "https://github.com/aptabase/aptabase"
+homepage = "https://aptabase.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Aptabase on"
+required = true
+
+[env]
+APTABASE_HOST = "${q.main_domain}"
+AUTH_SECRET = "${base64:32}"
+
+[[domains]]
+service = "aptabase"
+port = 8080
+host = "${q.main_domain}"

@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/budget-board). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "budget-board"
+name = "Budget Board"
+tagline = "Self-hosted budgeting app with a web UI and a server backed by PostgreSQL"
+categories = ["finance", "databases", "developer-tools"]
+license = "AGPL-3.0"
+source = "https://github.com/teelur/budget-board"
+homepage = "https://budgetboard.net/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Budget Board on"
+required = true
+
+[env]
+POSTGRES_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "budget-board-client"
+port = 6253
+host = "${q.main_domain}"
+path = "/"

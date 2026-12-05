@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/databasus). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "databasus"
+name = "Databasus"
+tagline = "Free, open source and self-hosted tool to backup PostgreSQL, MySQL, MariaDB and MongoDB"
+description = "Multiple storages (S3, Google Drive, FTP, etc.), notifications and Point-in-Time Recovery. Successor of Postgresus"
+categories = ["databases", "backup", "storage"]
+license = "Apache-2.0"
+source = "https://github.com/databasus/databasus"
+homepage = "https://databasus.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Databasus on"
+required = true
+
+[[domains]]
+service = "databasus"
+port = 4005
+host = "${q.main_domain}"

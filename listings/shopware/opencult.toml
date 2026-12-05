@@ -1,0 +1,81 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/shopware). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "shopware"
+name = "Shopware"
+tagline = "One-click Shopware 6 blueprint with bundled MySQL, Redis, bootstrap, init, worker, and scheduler services"
+categories = ["e-commerce", "developer-tools", "databases"]
+license = "MIT"
+source = "https://github.com/shopware/shopware"
+homepage = "https://www.shopware.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Shopware on"
+required = true
+
+[env]
+APP_ENV = "prod"
+APP_SECRET = "${hex:64}"
+APP_URL = "http://${q.main_domain}"
+BLUE_GREEN_DEPLOYMENT = "0"
+COMPOSER_PLUGIN_LOADER = "1"
+DATABASE_HOST = "database"
+DATABASE_NAME = "shopware"
+DATABASE_PASSWORD = "${hex:32}"
+DATABASE_PORT = "3306"
+DATABASE_URL = "mysql://${env.DATABASE_USER}:${env.DATABASE_PASSWORD}@database:3306/${env.DATABASE_NAME}?charset=utf8mb4"
+DATABASE_USER = "shopware"
+DEMO_DATA_VERSION = "2.1.0"
+ENABLE_DEMO_DATA = "1"
+FPM_PM = "dynamic"
+FPM_PM_MAX_CHILDREN = "20"
+FPM_PM_MAX_SPARE_SERVERS = "6"
+FPM_PM_MIN_SPARE_SERVERS = "2"
+FPM_PM_START_SERVERS = "4"
+INSTALL_ADMIN_PASSWORD = "${password:20}"
+INSTALL_ADMIN_USERNAME = "admin"
+INSTALL_CURRENCY = "EUR"
+INSTALL_LOCALE = "en-GB"
+INSTANCE_ID = "${hex:32}"
+LOCK_DSN = "redis://:${env.REDIS_PASSWORD}@redis:6379/1"
+MAILER_DSN = "null://localhost"
+MESSENGER_TRANSPORT_DSN = "doctrine://default?queue_name=async"
+MESSENGER_TRANSPORT_FAILURE_DSN = "doctrine://default?queue_name=failed"
+MESSENGER_TRANSPORT_LOW_PRIORITY_DSN = "doctrine://default?queue_name=low_priority"
+MYSQL_ROOT_PASSWORD = "${hex:32}"
+PHP_MAX_EXECUTION_TIME = "300"
+PHP_MAX_UPLOAD_SIZE = "128M"
+PHP_MEMORY_LIMIT = "512M"
+PHP_SESSION_COOKIE_LIFETIME = "0"
+PHP_SESSION_GC_MAXLIFETIME = "1440"
+PHP_SESSION_HANDLER = "redis"
+PHP_SESSION_SAVE_PATH = "tcp://redis:6379?auth=${env.REDIS_PASSWORD}"
+REDIS_HOST = "redis"
+REDIS_PASSWORD = "${hex:32}"
+REDIS_PORT = "6379"
+SHOPWARE_BASE_IMAGE = "shopware/docker-base:8.4.19-nginx"
+SHOPWARE_CLI_IMAGE = "shopware/shopware-cli:0.14.3-php-8.4"
+SHOPWARE_DOCKER_VERSION = "0.3.0"
+SHOPWARE_HTTP_CACHE_ENABLED = "1"
+SHOPWARE_HTTP_DEFAULT_TTL = "7200"
+SHOPWARE_VERSION = "6.7.12.1"
+SYMFONY_TRUSTED_HEADERS = "x-forwarded-for,x-forwarded-host,x-forwarded-proto,x-forwarded-port,x-forwarded-prefix"
+SYMFONY_TRUSTED_PROXIES = "private_ranges"
+TRUSTED_PROXIES = "private_ranges"
+
+[[domains]]
+service = "shopware"
+port = 8000
+host = "${q.main_domain}"

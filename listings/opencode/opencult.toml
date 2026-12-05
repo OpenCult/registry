@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/opencode). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "opencode"
+name = "OpenCode"
+tagline = "Open source AI coding agent"
+description = "This template runs its password-protected web UI; optionally set a repository URL to clone on start-up, then chat with, edit and run your code from the browser."
+categories = ["ai", "developer-tools"]
+license = "MIT"
+source = "https://github.com/anomalyco/opencode"
+homepage = "https://opencode.ai"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OpenCode on"
+required = true
+
+[env]
+GIT_REPO_URL = ""
+GIT_TOKEN = ""
+OPENCODE_SERVER_PASSWORD = "${password:32}"
+OPENCODE_SERVER_USERNAME = "opencode"
+TOOLCHAIN_PACKAGES = "git nodejs npm python3"
+
+[[domains]]
+service = "opencode"
+port = 4096
+host = "${q.main_domain}"

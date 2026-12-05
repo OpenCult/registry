@@ -1,0 +1,45 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/chatto). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "chatto"
+name = "Chatto"
+tagline = "A fully-featured real-time chat application for teams and communities"
+description = "This template deploys the single Chatto binary with embedded NATS. Note: email/password registration requires SMTP to be configured after deployment; voice/video calls are not included in the single-binary setup."
+categories = ["chat", "communication"]
+license = "AGPL-3.0"
+source = "https://github.com/chattocorp/chatto"
+homepage = "https://chatto.run"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Chatto (single binary) on"
+required = true
+
+[[questions]]
+id = "owner_email"
+type = "email"
+prompt = "Email for the Chatto (single binary) admin account"
+required = true
+
+[env]
+CHATTO_ASSETS_SECRET = "${hex:64}"
+CHATTO_COOKIE_SECRET = "${hex:64}"
+CHATTO_CORE_SECRET = "${hex:64}"
+CHATTO_HOST = "${q.main_domain}"
+CHATTO_OWNER_EMAIL = "${q.owner_email}"
+
+[[domains]]
+service = "chatto"
+port = 4000
+host = "${q.main_domain}"

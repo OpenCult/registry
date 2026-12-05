@@ -1,0 +1,71 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/matomo). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "matomo"
+name = "Matomo"
+tagline = "Open-source web analytics platform that gives you full ownership of your data"
+categories = ["analytics", "monitoring", "security"]
+license = "GPL-3.0"
+source = "https://github.com/matomo-org/matomo"
+homepage = "https://matomo.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve Matomo on"
+required = true
+
+[[questions]]
+id = "matomo_database_db"
+type = "secret"
+prompt = "MATOMO_DATABASE_DB"
+required = true
+
+[[questions]]
+id = "matomo_database_host"
+type = "secret"
+prompt = "MATOMO_DATABASE_HOST"
+required = true
+
+[[questions]]
+id = "matomo_database_password"
+type = "secret"
+prompt = "MATOMO_DATABASE_PASSWORD"
+required = true
+
+[[questions]]
+id = "matomo_database_user"
+type = "secret"
+prompt = "MATOMO_DATABASE_USER"
+required = true
+
+[[questions]]
+id = "mysql_root_password"
+type = "secret"
+prompt = "MYSQL_ROOT_PASSWORD"
+required = true
+
+[env]
+MATOMO_DATABASE_DB = "${q.matomo_database_db}"
+MATOMO_DATABASE_HOST = "${q.matomo_database_host}"
+MATOMO_DATABASE_PASSWORD = "${q.matomo_database_password}"
+MATOMO_DATABASE_USER = "${q.matomo_database_user}"
+MYSQL_DATABASE = "${env.MATOMO_DATABASE_DB}"
+MYSQL_PASSWORD = "${env.MATOMO_DATABASE_PASSWORD}"
+MYSQL_ROOT_PASSWORD = "${q.mysql_root_password}"
+MYSQL_USER = "${env.MATOMO_DATABASE_USER}"
+
+[[domains]]
+service = "matomo"
+port = 80
+host = "${q.domain}"

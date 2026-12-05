@@ -1,0 +1,48 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/versitygw). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "versitygw"
+name = "VersityGW"
+tagline = "High-performance S3-compatible gateway that exposes POSIX filesystems"
+description = "VersityGW is a high-performance S3-compatible gateway that exposes POSIX filesystems, ScoutFS, Azure Blob, or other S3 servers over the S3 API, with a built-in WebUI for bucket and user management."
+categories = ["storage", "networking"]
+license = "Apache-2.0"
+source = "https://github.com/versity/versitygw"
+homepage = "https://www.versity.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve VersityGW on"
+required = true
+
+[[questions]]
+id = "root_access_key"
+type = "secret"
+prompt = "ROOT_ACCESS_KEY"
+required = true
+
+[[questions]]
+id = "root_secret_key"
+type = "secret"
+prompt = "ROOT_SECRET_KEY"
+required = true
+
+[env]
+ROOT_ACCESS_KEY = "${q.root_access_key}"
+ROOT_SECRET_KEY = "${q.root_secret_key}"
+
+[[domains]]
+service = "versitygw"
+port = 8080
+host = "${q.main_domain}"

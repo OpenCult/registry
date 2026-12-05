@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/steedos). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "steedos"
+name = "Steedos"
+tagline = "Open-source low-code platform and alternative to Salesforce"
+description = "Steedos is an open-source low-code platform and alternative to Salesforce, designed to help you build enterprise applications like CRM with clicks, not code."
+categories = ["business", "automation"]
+license = "AGPL-3.0"
+source = "https://github.com/steedos/steedos-platform"
+homepage = "https://www.steedos.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Steedos on"
+required = true
+
+[env]
+STEEDOS_HOST = "${q.main_domain}"
+
+[[domains]]
+service = "steedos"
+port = 80
+host = "${q.main_domain}"

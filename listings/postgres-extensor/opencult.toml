@@ -1,0 +1,33 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/postgres-extensor). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "postgres-extensor"
+name = "PostgreSQL with 80+ Extensions"
+tagline = "The official PostgreSQL 18 image with 80+ tested extensions preinstalled"
+description = "The official PostgreSQL 18 image with 80+ tested extensions preinstalled: pgvector, PostGIS, TimescaleDB, pgmq, pg_cron, pg_duckdb, Apache AGE, pg_graphql and more. Multi-arch (amd64, arm64)."
+categories = ["databases", "ai"]
+license = "MIT"
+source = "https://github.com/ruxwez/postgres"
+homepage = "https://hub.docker.com/r/ruxwez/postgres"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "postgres_user"
+type = "text"
+prompt = "Username for the PostgreSQL with 80+ Extensions admin account"
+default = "admin"
+
+[env]
+POSTGRES_DB = "postgres"
+POSTGRES_PASSWORD = "${password:32}"
+POSTGRES_USER = "${q.postgres_user}"
+SHARED_PRELOAD_LIBRARIES = "pg_stat_statements,pg_cron"

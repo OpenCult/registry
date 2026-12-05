@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/uptimy-agent). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "uptimy-agent"
+name = "Uptimy Agent"
+tagline = "Lightweight, open-source uptime monitor with a status page"
+description = "Uptimy Agent is a lightweight, open-source uptime monitor with a status page: HTTP, TCP, ping, DNS, TLS and database checks, heartbeats for cron jobs, and alerts to Slack, Discord, Telegram, email and more. A single Go binary that idles at a few MiB of memory."
+categories = ["monitoring"]
+license = "Apache-2.0"
+source = "https://github.com/uptimy/agent"
+homepage = "https://www.upti.my/agent"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Uptimy Agent on"
+required = true
+
+[env]
+ADMIN_PASSWORD = "${password:24}"
+ADMIN_USERNAME = "admin"
+
+[[domains]]
+service = "uptimy-agent"
+port = 8080
+host = "${q.main_domain}"

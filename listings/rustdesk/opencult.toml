@@ -1,0 +1,33 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/rustdesk). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "rustdesk"
+name = "RustDesk"
+tagline = "Remote desktop tool and an open-source alternative to TeamViewer"
+categories = ["productivity"]
+license = "AGPL-3.0"
+source = "https://github.com/rustdesk/rustdesk-server"
+homepage = "https://rustdesk.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "server_domain"
+type = "domain"
+prompt = "Domain to serve RustDesk on"
+required = true
+
+[env]
+ENCRYPTION_KEY = "${password:32}"
+RELAY_HOST = "${q.server_domain}"
+RUSTDESK_API_SERVER = "http://${q.server_domain}:21118"
+RUSTDESK_ID_SERVER = "${q.server_domain}:21116"
+RUSTDESK_RELAY_SERVER = "${q.server_domain}:21117"

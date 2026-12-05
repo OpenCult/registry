@@ -1,0 +1,20 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/anytype). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "anytype"
+name = "Anytype"
+tagline = "Private, offline-first app for notes and personal knowledge"
+categories = ["notes", "file-sharing"]
+license = "MIT"
+source = "https://github.com/grishy/any-sync-bundle"
+homepage = "https://anytype.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"

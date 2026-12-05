@@ -1,0 +1,43 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/rustrak). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "rustrak"
+name = "Rustrak"
+tagline = "Self-hosted error tracking compatible with Sentry SDKs"
+description = "Server only, written in Rust: 32 MB of memory at idle, with SQLite storage. No external database required."
+categories = ["monitoring", "developer-tools"]
+license = "AGPL-3.0"
+source = "https://github.com/rustrak/rustrak"
+homepage = "https://rustrak.github.io/rustrak/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "admin_email"
+type = "email"
+prompt = "Email for the Rustrak admin account"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Rustrak on"
+required = true
+
+[env]
+ADMIN_PASSWORD = "${password:16}"
+CREATE_SUPERUSER = "${q.admin_email}:${env.ADMIN_PASSWORD}"
+SESSION_SECRET_KEY = "${password:64}"
+
+[[domains]]
+service = "rustrak"
+port = 8080
+host = "${q.main_domain}"

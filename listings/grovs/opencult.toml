@@ -1,0 +1,86 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/grovs). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "grovs"
+name = "Grovs"
+tagline = "Self-hosted deep linking, attribution and analytics for mobile and web apps"
+categories = ["analytics", "developer-tools"]
+license = "MIT"
+source = "https://github.com/grovs-io/self-host"
+homepage = "https://www.grovs.io"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Grovs on"
+required = true
+
+[env]
+ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY = "${hex:64}"
+ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT = "${hex:64}"
+ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY = "${hex:64}"
+ADMIN_API_KEY = "${hex:64}"
+BOOTSTRAP_ADMIN_EMAIL = "admin@${q.main_domain}"
+BOOTSTRAP_ADMIN_PASSWORD = "${password:24}"
+CLICKHOUSE_PASSWORD = "${password:32}"
+DIAGNOSTICS_API_KEY = "${hex:64}"
+DOMAIN_LIVE = "${q.main_domain}"
+DOMAIN_TEST = "test.${q.main_domain}"
+GROVS_CERT_RESOLVER = ""
+OAUTH_CLIENT_SECRET = "${hex:64}"
+OAUTH_CLIENT_UID = "${hex:48}"
+POSTGRES_PASSWORD = "${password:32}"
+SECRET_KEY_BASE = "${hex:64}"
+SENT_QUOTAS_WEBHOOK_KEY = "${hex:64}"
+SERVER_HOST = "${q.main_domain}"
+SERVER_HOST_PROTOCOL = "http://"
+
+[[domains]]
+service = "dashboard"
+port = 3000
+host = "dashboard.${q.main_domain}"
+
+[[domains]]
+service = "web"
+port = 3000
+host = "api.${q.main_domain}"
+
+[[domains]]
+service = "web"
+port = 3000
+host = "sdk.${q.main_domain}"
+
+[[domains]]
+service = "web"
+port = 3000
+host = "mcp.${q.main_domain}"
+
+[[domains]]
+service = "web"
+port = 3000
+host = "go.${q.main_domain}"
+
+[[domains]]
+service = "web"
+port = 3000
+host = "preview.${q.main_domain}"
+
+[[domains]]
+service = "web"
+port = 3000
+host = "links.${q.main_domain}"
+
+[[domains]]
+service = "web"
+port = 3000
+host = "links.test.${q.main_domain}"

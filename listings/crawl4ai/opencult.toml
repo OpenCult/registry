@@ -1,0 +1,42 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/crawl4ai). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "crawl4ai"
+name = "Crawl4AI"
+tagline = "Modern AI-powered web crawler with support for screenshots, PDFs, JavaScript execution, and LLM-based extraction"
+description = "Includes an interactive playground and MCP (Model Context Protocol) integration."
+categories = ["search", "ai", "developer-tools"]
+license = "Apache-2.0"
+source = "https://github.com/unclecode/crawl4ai"
+homepage = "https://crawl4ai.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Crawl4AI on"
+required = true
+
+[env]
+ANTHROPIC_API_KEY = ""
+DEEPSEEK_API_KEY = ""
+GEMINI_API_TOKEN = ""
+GROQ_API_KEY = ""
+LLM_PROVIDER = "openai/gpt-4o-mini"
+MISTRAL_API_KEY = ""
+OPENAI_API_KEY = "${password:48}"
+TOGETHER_API_KEY = ""
+
+[[domains]]
+service = "crawl4ai"
+port = 11235
+host = "${q.main_domain}"

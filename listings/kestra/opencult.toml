@@ -1,0 +1,31 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/kestra). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "kestra"
+name = "Kestra"
+tagline = "Unified Orchestration Platform to Simplify Business-Critical Workflows and Govern them as Code and from the UI"
+categories = ["automation"]
+license = "Apache-2.0"
+source = "https://github.com/kestra-io/kestra"
+homepage = "https://kestra.io"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Kestra on"
+required = true
+
+[[domains]]
+service = "kestra"
+port = 8080
+host = "${q.main_domain}"

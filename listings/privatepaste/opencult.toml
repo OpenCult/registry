@@ -1,0 +1,40 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/privatepaste). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "privatepaste"
+name = "PrivatePaste"
+tagline = "Self-hosted clipboard sync: copy on one device"
+description = "Self-hosted clipboard sync: copy on one device, paste on your others, with an encrypted, searchable history and apps for Windows, macOS, Linux and Android."
+categories = ["productivity", "file-sharing"]
+license = "MIT"
+source = "https://github.com/DynamicsNinja/privatepaste"
+homepage = "https://github.com/DynamicsNinja/privatepaste"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve PrivatePaste on"
+required = true
+
+[env]
+PP_DB_KEY = "${base64:32}"
+PP_MAX_FILE_MB = "25"
+PP_MAX_IMAGE_MB = "20"
+PP_MAX_TEXT_KB = "1024"
+PP_PASSWORD = "${password:24}"
+PP_TRUST_CLOUDFLARE = "false"
+
+[[domains]]
+service = "privatepaste"
+port = 8080
+host = "${q.main_domain}"

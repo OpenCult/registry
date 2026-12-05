@@ -1,0 +1,42 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/paymenter). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "paymenter"
+name = "Paymenter"
+tagline = "Modern billing and payment management system for hosting providers"
+description = "Paymenter is a modern billing and payment management system for hosting providers, with automation, invoicing, and client management features."
+categories = ["finance", "developer-tools", "business", "automation"]
+license = "MIT"
+source = "https://github.com/Paymenter/Paymenter"
+homepage = "https://paymenter.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Paymenter on"
+required = true
+
+[env]
+APP_KEY = "base64:${env.APP_KEY_VALUE}"
+APP_KEY_VALUE = "${base64:32}"
+APP_URL = "https://${q.main_domain}"
+MYSQL_DATABASE = "paymenter"
+MYSQL_PASSWORD = "${password:16}"
+MYSQL_ROOT_PASSWORD = "${password:20}"
+MYSQL_USER = "paymenter"
+
+[[domains]]
+service = "paymenter"
+port = 80
+host = "${q.main_domain}"
+path = "/"

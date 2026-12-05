@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/chromium). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "chromium"
+name = "Chromium"
+tagline = "Open-source browser project that is designed to provide a safer"
+description = "Chromium is an open-source browser project that is designed to provide a safer, faster, and more stable way for all users to experience the web in a containerized environment."
+categories = ["developer-tools"]
+license = "BSD-3-Clause"
+source = "https://github.com/chromium/chromium"
+homepage = "https://docs.linuxserver.io/images/docker-chromium"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy, whose image is a third-party wrapper. License BSD-3-Clause is the upstream project's (checked: github.com/chromium/chromium LICENSE). Cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve Chromium on"
+required = true
+
+[[domains]]
+service = "chromium"
+port = 3000
+host = "${q.domain}"

@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/heimdall). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "heimdall"
+name = "Heimdall"
+tagline = "Application dashboard and launcher for your self-hosted services"
+description = "Heimdall is an application dashboard and launcher for your self-hosted services: organise links into a clean start page with icons, categories, search and optional per-app status pings."
+categories = ["monitoring", "productivity"]
+license = "MIT"
+source = "https://github.com/linuxserver/Heimdall"
+homepage = "https://heimdall.site"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Heimdall on"
+required = true
+
+[[domains]]
+service = "heimdall"
+port = 80
+host = "${q.main_domain}"

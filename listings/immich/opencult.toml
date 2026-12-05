@@ -1,0 +1,42 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/immich). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "immich"
+name = "Immich"
+tagline = "Photo and video backup app and an alternative to Google Photos"
+categories = ["photos", "video", "backup", "media"]
+license = "AGPL-3.0"
+source = "https://github.com/immich-app/immich"
+homepage = "https://immich.app/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Immich on"
+required = true
+
+[env]
+DB_DATABASE_NAME = "immich"
+DB_HOSTNAME = "immich-database"
+DB_PASSWORD = "${password:32}"
+DB_PORT = "5432"
+DB_USERNAME = "immich"
+REDIS_DBINDEX = "0"
+REDIS_HOSTNAME = "immich-redis"
+REDIS_PORT = "6379"
+TZ = "UTC"
+
+[[domains]]
+service = "immich-server"
+port = 2283
+host = "${q.main_domain}"

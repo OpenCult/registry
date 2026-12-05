@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/silex). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "silex"
+name = "Silex"
+tagline = "Free and open-source website builder for professional designers"
+description = "It lets you create static websites visually with a drag-and-drop editor, custom CSS and JavaScript, and publish them anywhere."
+categories = ["cms", "automation"]
+license = "AGPL-3.0"
+source = "https://github.com/silexlabs/Silex"
+homepage = "https://www.silex.me"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Silex on"
+required = true
+
+[env]
+SILEX_SESSION_SECRET = "${password:32}"
+SILEX_URL = "http://${q.main_domain}"
+
+[[domains]]
+service = "silex"
+port = 6805
+host = "${q.main_domain}"

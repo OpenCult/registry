@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/openseo). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "openseo"
+name = "OpenSEO"
+tagline = "Open source, self-hosted alternative to Semrush and Ahrefs for keyword research"
+description = "OpenSEO is an open source, self-hosted alternative to Semrush and Ahrefs for keyword research, rank tracking, backlinks, and site audits."
+categories = ["marketing", "analytics"]
+license = "MIT"
+source = "https://github.com/every-app/open-seo"
+homepage = "https://openseo.so"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OpenSEO on"
+required = true
+
+[env]
+DATAFORSEO_API_KEY = ""
+OPENROUTER_API_KEY = ""
+OPENROUTER_MODEL = "openai/gpt-4o-mini"
+OPENSEO_HOST = "${q.main_domain}"
+OPENSEO_TELEMETRY_DISABLED = ""
+
+[[domains]]
+service = "openseo"
+port = 3001
+host = "${q.main_domain}"

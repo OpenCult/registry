@@ -1,0 +1,80 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/xsshunter). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "xsshunter"
+name = "XSSHunter"
+tagline = "Open-source platform designed to identify and exploit blind Cross-Site Scripting (XSS) vulnerabilities"
+description = "It provides security researchers, bug bounty hunters, and penetration testers with a comprehensive toolkit for detecting XSS flaws that are otherwise difficult to discover through traditional testing methods."
+categories = ["security"]
+license = "MIT"
+source = "https://github.com/rs-loves-bugs/xsshunter"
+homepage = "https://github.com/rs-loves-bugs/xsshunter"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "admin_domain"
+type = "domain"
+prompt = "Domain to serve XSSHunter on"
+required = true
+
+[[questions]]
+id = "xss_domain"
+type = "domain"
+prompt = "Domain to serve XSSHunter on"
+required = true
+
+[env]
+ALLOW_EMPTY_USERPATH = "true"
+APP_PORT = "8080"
+BUCKET_NAME = ""
+CLIENT_ID = ""
+CLIENT_SECRET = ""
+CONTROL_PANEL_ENABLED = "true"
+DATABASE_HOST = "xsshunterexpress-db"
+EMAIL_FROM = ""
+EMAIL_NOTIFICATIONS_ENABLED = "false"
+GMAIL_ACCOUNTS = ""
+HOSTNAME = "${q.admin_domain}"
+NODE_ENV = "production"
+OAUTH_LOGIN = "false"
+PANEL_LOGIN = "true"
+PANEL_PASSWORD = "${password:32}"
+PANEL_USERNAME = "admin@${q.admin_domain}"
+PORT = "8080"
+POSTGRES_DB = "xsshunterexpress"
+POSTGRES_PASSWORD = "${password:16}"
+POSTGRES_USER = "xsshunterexpress"
+SCREENSHOTS_DIR = "/app/payload-fire-images"
+SENDGRID_API_KEY = ""
+SENDGRID_UNSUBSRIBE_GROUP_ID = ""
+SENTRY_DSN = ""
+SENTRY_ENABLED = "false"
+SESSION_SECRET_KEY = "${base64:64}"
+TRUFFLEHOG_HOST = "xsshunterexpress-trufflehog"
+TRUFFLEHOG_PORT = "8000"
+TRUFFLEHOG_URL = "http://${env.TRUFFLEHOG_HOST}:${env.TRUFFLEHOG_PORT}/trufflehog"
+USE_CLOUD_STORAGE = "false"
+XSS_HOSTNAME = "xss.${q.admin_domain}"
+
+[[domains]]
+service = "xsshunterexpress-service"
+port = 8080
+host = "${q.admin_domain}"
+
+[[domains]]
+service = "xsshunterexpress-service"
+port = 8080
+host = "xss.${q.admin_domain}"
+
+[[mounts]]
+path = "files/./payload-fire-images"
+content = "Directory for storing XSS payload screenshots and collected data"

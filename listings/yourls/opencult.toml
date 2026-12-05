@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/yourls). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "yourls"
+name = "YOURLS"
+tagline = "YOURLS (Your Own URL Shortener) is a set of PHP scripts that will allow you to run your own URL shortening service (a…"
+description = "YOURLS (Your Own URL Shortener) is a set of PHP scripts that will allow you to run your own URL shortening service (a la TinyURL or Bitly)."
+categories = ["productivity", "developer-tools"]
+license = "MIT"
+source = "https://github.com/YOURLS/YOURLS"
+homepage = "https://yourls.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve YOURLS on"
+required = true
+
+[env]
+MYSQL_PASSWORD = "${password:32}"
+MYSQL_ROOT_PASSWORD = "${password:32}"
+YOURLS_ADMIN_PASSWORD = "${password:32}"
+YOURLS_ADMIN_USER = "admin"
+YOURLS_HOST = "${q.main_domain}"
+
+[[domains]]
+service = "yourls-app"
+port = 80
+host = "${q.main_domain}"

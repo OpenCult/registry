@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/kimai). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "kimai"
+name = "Kimai"
+tagline = "Time-tracking app for freelancers and teams"
+categories = ["finance", "business"]
+license = "AGPL-3.0"
+source = "https://github.com/kimai/kimai"
+homepage = "https://www.kimai.org"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Kimai on"
+required = true
+
+[env]
+KI_ADMINMAIL = "admin@kimai.local"
+KI_ADMINPASS = "${password:32}"
+KI_APP_SECRET = "${password:32}"
+KI_HOST = "${q.main_domain}"
+KI_MYSQL_PASSWORD = "${password:32}"
+KI_MYSQL_ROOT_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "app"
+port = 8001
+host = "${q.main_domain}"

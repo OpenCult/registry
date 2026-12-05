@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/openhabittracker). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "openhabittracker"
+name = "OpenHabitTracker"
+tagline = "Take notes, plan tasks and track habits - free, ad-free, open source, with all data on your own server"
+description = "Native apps for Windows, Linux, Android, iOS and macOS sync to it."
+categories = ["productivity", "notes", "health"]
+license = "GPL-3.0"
+source = "https://github.com/Jinjinov/OpenHabitTracker"
+homepage = "https://openhabittracker.net"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OpenHabitTracker on"
+required = true
+
+[env]
+OHT_EMAIL = "admin@example.com"
+OHT_JWT_SECRET = "${base64:48}"
+OHT_PASSWORD = "${password:24}"
+OHT_USERNAME = "admin"
+
+[[domains]]
+service = "openhabittracker"
+port = 8080
+host = "${q.main_domain}"

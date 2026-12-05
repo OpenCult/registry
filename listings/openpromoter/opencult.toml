@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/openpromoter). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "openpromoter"
+name = "OpenPromoter"
+tagline = "Open-source affiliate and referral program software for SaaS"
+description = "It tracks referrals from Stripe, Paddle and Lemon Squeezy, checks for fraud and prepares partner payouts with 0% payout fees."
+categories = ["business", "finance"]
+license = "AGPL-3.0"
+source = "https://github.com/openpromoter/openpromoter"
+homepage = "https://openpromoter.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OpenPromoter on"
+required = true
+
+[env]
+APP_URL = "https://${q.main_domain}"
+BETTER_AUTH_SECRET = "${base64:32}"
+EMAIL_FROM = "OpenPromoter <hello@${q.main_domain}>"
+ENCRYPTION_KEY = "${base64:32}"
+POSTGRES_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "openpromoter"
+port = 3000
+host = "${q.main_domain}"

@@ -1,0 +1,40 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/dossier). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "dossier"
+name = "Dossier"
+tagline = "Personal job search app with a career profile"
+description = "Dossier is a personal job search app with a career profile, resume and cover letter drafting, PDF export, and an application tracking board. It supports local and hosted AI providers."
+categories = ["productivity", "ai"]
+license = "AGPL-3.0"
+source = "https://github.com/AienTech/dossier"
+homepage = "https://github.com/AienTech/dossier"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Dossier on"
+required = true
+
+[env]
+DOSSIER_ADMIN_PASSWORD = "${password:24}"
+DOSSIER_BACKUP_RETENTION_DAYS = "14"
+DOSSIER_SECRET = "${hex:64}"
+DOSSIER_TELEMETRY = "off"
+POSTGRES_PASSWORD = "${hex:48}"
+TZ = "UTC"
+
+[[domains]]
+service = "dossier"
+port = 3000
+host = "${q.main_domain}"

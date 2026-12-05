@@ -1,0 +1,47 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/passbolt). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "passbolt"
+name = "Passbolt"
+tagline = "Open-source password manager built for teams"
+categories = ["passwords", "security", "productivity"]
+license = "AGPL-3.0"
+source = "https://github.com/passbolt/passbolt_api"
+homepage = "https://www.passbolt.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Passbolt on"
+required = true
+
+[env]
+PASSBOLT_APP_FULL_BASE_URL = "http://${q.main_domain}"
+PASSBOLT_DB_HOST = "mariadb"
+PASSBOLT_DB_NAME = "passbolt"
+PASSBOLT_DB_PASSWORD = "${password:32}"
+PASSBOLT_DB_PORT = "3306"
+PASSBOLT_DB_ROOT_PASSWORD = "${password:32}"
+PASSBOLT_DB_USER = "passbolt"
+PASSBOLT_EMAIL_FROM = "passbolt@${q.main_domain}"
+PASSBOLT_EMAIL_HOST = "smtp.example.com"
+PASSBOLT_EMAIL_PASS = "${password:16}"
+PASSBOLT_EMAIL_PORT = "587"
+PASSBOLT_EMAIL_TLS = "true"
+PASSBOLT_EMAIL_USER = "noreply@example.com"
+PASSBOLT_PLUGINS_JWT_AUTHENTICATION_ENABLED = "true"
+
+[[domains]]
+service = "passbolt"
+port = 80
+host = "${q.main_domain}"

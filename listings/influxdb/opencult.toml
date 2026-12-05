@@ -1,0 +1,31 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/influxdb). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "influxdb"
+name = "InfluxDB"
+tagline = "InfluxDB 2.7 is the platform purpose-built to collect, store, process and visualize time series data"
+categories = ["storage", "databases"]
+license = "Apache-2.0"
+source = "https://github.com/influxdata/influxdb"
+homepage = "https://www.influxdata.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve InfluxDB on"
+required = true
+
+[[domains]]
+service = "influxdb"
+port = 8086
+host = "${q.main_domain}"

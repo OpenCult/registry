@@ -1,0 +1,41 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/gami-fied). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "gami-fied"
+name = "Gami.Fied"
+tagline = "Gamification engine for any app"
+description = "Send events from your app and it handles XP, levels, badges, streaks, challenges, leaderboards and a reward store, with a dashboard to manage it all."
+categories = ["developer-tools"]
+license = "AGPL-3.0"
+source = "https://github.com/gami-fied/gami.fied"
+homepage = "https://gami.fied.cc"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Gami.Fied on"
+required = true
+
+[env]
+BETTER_AUTH_SECRET = "${base64:48}"
+ENCRYPTION_MASTER_KEY = "${base64:48}"
+GAMI_VERSION = "1.3.0"
+PLATFORM_BOOTSTRAP_SECRET = "${base64:48}"
+POSTGRES_PASSWORD = "${password:32}"
+PUBLIC_URL = "https://${q.main_domain}"
+REDIS_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "dashboard"
+port = 3000
+host = "${q.main_domain}"

@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/dexio). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "dexio"
+name = "Dexio"
+tagline = "One wiki for all your agents"
+description = "AI agents read and write linked markdown pages over MCP from any machine, and people see what they know in a web app: the link graph, every page and its history."
+categories = ["wiki", "knowledge-base", "notes", "mcp"]
+license = "AGPL-3.0"
+source = "https://github.com/dexio-wiki/dexio"
+homepage = "https://dexio.wiki"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Dexio on"
+required = true
+
+[env]
+DEXIO_PUBLIC_URL = "https://${q.main_domain}"
+DEXIO_SECRET_KEY = "${password:64}"
+
+[[domains]]
+service = "dexio"
+port = 8080
+host = "${q.main_domain}"

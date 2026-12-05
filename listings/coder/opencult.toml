@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/coder). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "coder"
+name = "Coder"
+tagline = "Open-source cloud development environment (CDE) that you host in your cloud or on-premises"
+categories = ["developer-tools"]
+license = "AGPL-3.0"
+source = "https://github.com/coder/coder"
+homepage = "https://coder.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Coder on"
+required = true
+
+[env]
+CODER_ACCESS_URL = ""
+CODER_HTTP_ADDRESS = "0.0.0.0:7080"
+POSTGRES_DB = "coder"
+POSTGRES_PASSWORD = "${password:32}"
+POSTGRES_USER = "coder"
+
+[[domains]]
+service = "coder"
+port = 7080
+host = "${q.main_domain}"

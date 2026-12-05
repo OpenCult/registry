@@ -1,0 +1,103 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/rybbit). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "rybbit"
+name = "Rybbit"
+tagline = "Open-source and privacy-friendly alternative to Google Analytics that is 10x more intuitive"
+categories = ["analytics"]
+license = "AGPL-3.0"
+source = "https://github.com/rybbit-io/rybbit"
+homepage = "https://rybbit.io"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Rybbit on"
+required = true
+
+[env]
+BASE_URL = "http://${q.main_domain}"
+BETTER_AUTH_SECRET = "${base64:32}"
+CLICKHOUSE_DB = "analytics"
+CLICKHOUSE_PASSWORD = "${password:32}"
+CLICKHOUSE_USER = "default"
+DISABLE_SIGNUP = "false"
+DISABLE_TELEMETRY = "false"
+POSTGRES_DB = "analytics"
+POSTGRES_PASSWORD = "${password:32}"
+POSTGRES_USER = "frog"
+REDIS_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "rybbit_backend"
+port = 3001
+host = "${q.main_domain}"
+path = "/api"
+
+[[domains]]
+service = "rybbit_client"
+port = 3002
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/./clickhouse_config/enable_json.xml"
+content = """
+<clickhouse>
+    <settings>
+        <enable_json_type>1</enable_json_type>
+    </settings>
+</clickhouse>
+"""
+
+[[mounts]]
+path = "files/./clickhouse_config/logging_rules.xml"
+content = """
+<clickhouse>
+    <logger>
+        <level>warning</level>
+        <console>true</console>
+    </logger>
+    <query_thread_log remove="remove"/>
+    <query_log remove="remove"/>
+    <text_log remove="remove"/>
+    <trace_log remove="remove"/>
+    <metric_log remove="remove"/>
+    <asynchronous_metric_log remove="remove"/>
+    <session_log remove="remove"/>
+    <part_log remove="remove"/>
+    <latency_log remove="remove"/>
+    <processors_profile_log remove="remove"/>
+</clickhouse>
+"""
+
+[[mounts]]
+path = "files/./clickhouse_config/network.xml"
+content = """
+<clickhouse>
+    <listen_host>0.0.0.0</listen_host>
+</clickhouse>
+"""
+
+[[mounts]]
+path = "files/./clickhouse_config/user_logging.xml"
+content = """
+<clickhouse>
+    <profiles>
+        <default>
+            <log_queries>0</log_queries>
+            <log_query_threads>0</log_query_threads>
+            <log_processors_profiles>0</log_processors_profiles>
+        </default>
+    </profiles>
+</clickhouse>
+"""

@@ -1,0 +1,56 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/gatus). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "gatus"
+name = "Gatus"
+tagline = "Automated service health dashboard for monitoring HTTP, DNS, TCP, ICMP, and other endpoints"
+categories = ["monitoring"]
+license = "Apache-2.0"
+source = "https://github.com/TwiN/gatus"
+homepage = "https://gatus.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Gatus on"
+required = true
+
+[env]
+MONITOR_NAME = "Example website"
+MONITOR_URL = "https://example.org/"
+
+[[domains]]
+service = "gatus"
+port = 8080
+host = "${q.main_domain}"
+
+[[mounts]]
+path = "files/config.yaml"
+content = """
+storage:
+  type: sqlite
+  path: /data/data.db
+
+ui:
+  title: Gatus
+  header: Gatus
+
+endpoints:
+  - name: ${env.MONITOR_NAME}
+    group: external
+    url: "${env.MONITOR_URL}"
+    interval: 5m
+    conditions:
+      - "[STATUS] == 200"
+      - "[CERTIFICATE_EXPIRATION] > 48h"
+"""

@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/prozesswerk). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "prozesswerk"
+name = "Prozesswerk"
+tagline = "Describe business processes in plain language and get editable BPMN 2.0 diagrams"
+description = "Self-hosted and model-agnostic — works with any OpenAI-compatible LLM."
+categories = ["automation", "ai"]
+license = "MIT"
+source = "https://github.com/guidoesser/prozesswerk"
+homepage = ""
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Prozesswerk on"
+required = true
+
+[env]
+LLM_API_KEY = "${password:32}"
+LLM_BASE_URL = "https://api.openai.com/v1"
+LLM_MODEL = "gpt-4o"
+
+[[domains]]
+service = "prozesswerk"
+port = 8000
+host = "${q.main_domain}"

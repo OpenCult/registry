@@ -1,0 +1,31 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/dockroute). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "dockroute"
+name = "DockRoute"
+tagline = "External-DNS for plain Docker hosts"
+description = "External-DNS for plain Docker hosts: watches container labels and reconciles DNS records and Cloudflare Tunnel routes, never touching records it cannot prove it manages."
+categories = ["networking", "automation"]
+license = "MIT"
+source = "https://github.com/Dockroute/Dockroute"
+homepage = "https://www.dockroute.dev"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[env]
+CLOUDFLARE_ACCOUNT_ID = ""
+CLOUDFLARE_API_TOKEN = ""
+CLOUDFLARE_TUNNEL_ID = ""
+DOCKROUTE_DEFAULT_TARGET = ""
+DOCKROUTE_DOMAIN_FILTER = ""
+DOCKROUTE_OWNER_ID = "default"
+DOCKROUTE_POLICY = "sync"
+DOCKROUTE_PROVIDER = "log"

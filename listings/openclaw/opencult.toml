@@ -1,0 +1,41 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/openclaw). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "openclaw"
+name = "Openclaw"
+tagline = "WhatsApp gateway CLI with Pi RPC agent - self-hosted AI-powered messaging platform"
+categories = ["chat", "ai", "networking", "automation"]
+license = "MIT"
+source = "https://github.com/openclaw/openclaw"
+homepage = "https://openclaw.ai/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve Openclaw on"
+required = true
+
+[env]
+AUTH_PASSWORD = "${password:32}"
+AUTH_USERNAME = "dokploy"
+OPENCLAW_BRIDGE_PORT = "18790"
+OPENCLAW_GATEWAY_BIND = "lan"
+OPENCLAW_GATEWAY_PORT = "18789"
+OPENCLAW_GATEWAY_TOKEN = "${password:32}"
+OPENCLAW_PLUGINS = "discord,memory-core"
+OPENROUTER_API_KEY = "YOUR-API-KEY"
+
+[[domains]]
+service = "openclaw"
+port = 8080
+host = "${q.domain}"

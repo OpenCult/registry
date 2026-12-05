@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/quireink). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "quireink"
+name = "Quire Ink"
+tagline = "A self-hosted blog in one container"
+description = "A self-hosted blog in one container: a real editor over Markdown with tables, footnotes and mathematics, scheduled publishing, newsletters over your own SMTP, comments with a built-in spam gate, cookie-free analytics, full-text search and a book reading mode. Importers bring a WordPress, Ghost, Substack or Medium blog across with its redirects and images. There is no database service to run and nothing is fetched from a third party: two SQLite files and an uploads folder are the whole of it. After the first start, open the container logs for the one-time link that claims the blog and creates your account."
+categories = ["cms", "blogging"]
+license = "AGPL-3.0"
+source = "https://github.com/joiha-steven/quireink"
+homepage = "https://quireink.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Quire Ink on"
+required = true
+
+[env]
+QUIREINK_HOST = "${q.main_domain}"
+
+[[domains]]
+service = "quireink"
+port = 3000
+host = "${q.main_domain}"

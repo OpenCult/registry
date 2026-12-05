@@ -1,0 +1,41 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/upsnap). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "upsnap"
+name = "Upsnap"
+tagline = "Simple network device monitor and dashboard built on PocketBase"
+categories = ["networking", "monitoring"]
+license = "MIT"
+source = "https://github.com/seriousm4x/upsnap"
+homepage = "https://github.com/seriousm4x/upsnap"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Upsnap on"
+required = true
+
+[env]
+TZ = "Europe/Berlin"
+UPSNAP_INTERVAL = "*/10 * * * * *"
+UPSNAP_PASSWORD = "${password:32}"
+UPSNAP_PING_PRIVILEGED = "true"
+UPSNAP_SCAN_RANGE = "192.168.1.0/24"
+UPSNAP_SCAN_TIMEOUT = "500ms"
+UPSNAP_WEBSITE_TITLE = "Upsnap Network Monitor"
+
+[[domains]]
+service = "upsnap"
+port = 8090
+host = "${q.main_domain}"
+path = "/"

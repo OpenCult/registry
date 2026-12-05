@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/typesense). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "typesense"
+name = "Typesense"
+tagline = "Fast, open-source search engine for building modern search experiences"
+categories = ["search"]
+license = "GPL-3.0"
+source = "https://github.com/typesense/typesense"
+homepage = "https://typesense.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Typesense on"
+required = true
+
+[env]
+TYPESENSE_API_KEY = "${password:16}"
+TYPESENSE_ENABLE_CORS = "true"
+
+[[domains]]
+service = "typesense"
+port = 8108
+host = "${q.main_domain}"

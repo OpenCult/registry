@@ -1,0 +1,42 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/dozzle). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "dozzle"
+name = "Dozzle"
+tagline = "Real-time log viewer for Docker containers"
+categories = ["monitoring", "developer-tools"]
+license = "MIT"
+source = "https://github.com/amir20/dozzle"
+homepage = "https://dozzle.dev"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Dozzle on"
+required = true
+
+[[questions]]
+id = "username"
+type = "text"
+prompt = "Username for the Dozzle admin account"
+default = "admin"
+
+[env]
+DOCKER_SOCKET = "/var/run/docker.sock"
+DOZZLE_PASSWORD = "${password:16}"
+DOZZLE_USERNAME = "${q.username}"
+
+[[domains]]
+service = "dozzle"
+port = 8080
+host = "${q.main_domain}"

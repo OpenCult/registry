@@ -1,0 +1,41 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/grist). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "grist"
+name = "Grist"
+tagline = "Open-source spreadsheet and database alternative that combines the flexibility of spreadsheets with the power of…"
+description = "Grist is an open-source spreadsheet and database alternative that combines the flexibility of spreadsheets with the power of databases."
+categories = ["office", "databases", "productivity"]
+license = "Apache-2.0"
+source = "https://github.com/gristlabs/grist-core"
+homepage = "https://www.getgrist.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "default_email"
+type = "email"
+prompt = "Email for the Grist admin account"
+required = true
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Grist on"
+required = true
+
+[env]
+GRIST_DEFAULT_EMAIL = "${q.default_email}"
+
+[[domains]]
+service = "grist"
+port = 8484
+host = "${q.main_domain}"

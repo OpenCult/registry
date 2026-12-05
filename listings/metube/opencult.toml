@@ -1,0 +1,64 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/metube). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "metube"
+name = "MeTube"
+tagline = "Web-based YouTube downloader that allows downloading videos and audio using yt-dlp"
+categories = ["file-sharing", "video", "media"]
+license = "AGPL-3.0"
+source = "https://github.com/alexta69/metube"
+homepage = "https://github.com/alexta69/metube"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve MeTube on"
+required = true
+
+[env]
+AUDIO_DOWNLOAD_DIR = "/downloads"
+CERTFILE = ""
+CREATE_CUSTOM_DIRS = "true"
+CUSTOM_DIRS = "true"
+CUSTOM_DIRS_EXCLUDE_REGEX = "(^|/)[.@].*$"
+DEFAULT_OPTION_PLAYLIST_ITEM_LIMIT = "0"
+DEFAULT_OPTION_PLAYLIST_STRICT_MODE = "false"
+DEFAULT_THEME = "auto"
+DELETE_FILE_ON_TRASHCAN = "false"
+DOWNLOAD_DIR = "/downloads"
+DOWNLOAD_DIRS_INDEXABLE = "false"
+DOWNLOAD_MODE = "limited"
+ENABLE_ACCESSLOG = "false"
+GID = "1000"
+HTTPS = "false"
+KEYFILE = ""
+LOGLEVEL = "INFO"
+MAX_CONCURRENT_DOWNLOADS = "3"
+OUTPUT_TEMPLATE = "%(title)s.%(ext)s"
+OUTPUT_TEMPLATE_CHAPTER = "%(title)s - %(section_number)s %(section_title)s.%(ext)s"
+OUTPUT_TEMPLATE_PLAYLIST = "%(playlist_title)s/%(title)s.%(ext)s"
+PUBLIC_HOST_AUDIO_URL = ""
+PUBLIC_HOST_URL = ""
+ROBOTS_TXT = ""
+STATE_DIR = "/downloads/.metube"
+TEMP_DIR = "/downloads"
+UID = "1000"
+UMASK = "022"
+URL_PREFIX = "/"
+YTDL_OPTIONS = "{}"
+YTDL_OPTIONS_FILE = ""
+
+[[domains]]
+service = "metube"
+port = 8081
+host = "${q.main_domain}"

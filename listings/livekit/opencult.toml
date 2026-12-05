@@ -1,0 +1,157 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/livekit). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "livekit"
+name = "Livekit"
+tagline = "Open source platform for developers building realtime media applications"
+categories = ["video", "music", "media", "communication"]
+license = "Apache-2.0"
+source = "https://github.com/livekit/livekit"
+homepage = "https://livekit.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve Livekit on"
+required = true
+
+[env]
+API_KEY = "API${password:12}"
+API_SECRET = "${password:44}"
+HTTP_RELAY_PORT = "9090"
+INGRESS_UDP_PORT = "7885"
+LIVEKIT_PORT = "7880"
+LIVEKIT_TCP_PORT = "7881"
+LIVEKIT_UDP_PORT = "7882"
+LIVEKIT_URL = "livekit.${q.domain}"
+REDIS_ADDRESS = "redis:6379"
+REDIS_PASSWORD = "${password:32}"
+RTMP_PORT = "1935"
+RTMP_URL = "livekit-turn.${q.domain}"
+TURN_TLS_PORT = "5349"
+TURN_UDP_PORT = "3478"
+WHIP_PORT = "8080"
+WHIP_URL = "livekit-whip.${q.domain}"
+
+[[domains]]
+service = "livekit"
+port = 7880
+host = "${env.LIVEKIT_URL}"
+
+[[domains]]
+service = "livekit"
+port = 5349
+host = "${env.RTMP_URL}"
+
+[[domains]]
+service = "ingress"
+port = 8080
+host = "${env.WHIP_URL}"
+
+[[mounts]]
+path = "files/redis.conf"
+content = """
+bind 0.0.0.0
+protected-mode yes
+port 6379
+timeout 0
+tcp-keepalive 300
+requirepass ${env.REDIS_PASSWORD}
+"""
+
+[[mounts]]
+path = "files/livekit.yaml"
+content = """
+port: ${env.LIVEKIT_PORT}
+bind_addresses:
+    - ""
+rtc:
+    tcp_port: ${env.LIVEKIT_TCP_PORT}
+    udp_port: ${env.LIVEKIT_UDP_PORT}
+    use_external_ip: true
+    enable_loopback_candidate: false
+redis:
+    address: ${env.REDIS_ADDRESS}
+    username: ""
+    password: ${env.REDIS_PASSWORD}
+    db: 0
+    use_tls: false
+    sentinel_master_name: ""
+    sentinel_username: ""
+    sentinel_password: ""
+    sentinel_addresses: []
+    cluster_addresses: []
+    max_redirects: null
+turn:
+    enabled: true
+    domain: ${env.RTMP_URL}
+    tls_port: ${env.TURN_TLS_PORT}
+    udp_port: ${env.TURN_UDP_PORT}
+    external_tls: true
+ingress:
+    rtmp_base_url: rtmp://${env.LIVEKIT_URL}:${env.RTMP_PORT}/x
+    whip_base_url: https://${env.WHIP_URL}/w
+keys:
+    ${env.API_KEY}: ${env.API_SECRET}
+"""
+
+[[mounts]]
+path = "files/egress.yaml"
+content = """
+redis:
+    address: ${env.REDIS_ADDRESS}
+    username: ""
+    password: ${env.REDIS_PASSWORD}
+    db: 0
+    use_tls: false
+    sentinel_master_name: ""
+    sentinel_username: ""
+    sentinel_password: ""
+    sentinel_addresses: []
+    cluster_addresses: []
+    max_redirects: null
+api_key: ${env.API_KEY}
+api_secret: ${env.API_SECRET}
+ws_url: wss://${env.LIVEKIT_URL}
+"""
+
+[[mounts]]
+path = "files/ingress.yaml"
+content = """
+redis:
+    address: ${env.REDIS_ADDRESS}
+    username: ""
+    password: ${env.REDIS_PASSWORD}
+    db: 0
+    use_tls: false
+    sentinel_master_name: ""
+    sentinel_username: ""
+    sentinel_password: ""
+    sentinel_addresses: []
+    cluster_addresses: []
+    max_redirects: null
+api_key: ${env.API_KEY}
+api_secret: ${env.API_SECRET}
+ws_url: wss://${env.LIVEKIT_URL}
+rtmp_port: ${env.RTMP_PORT}
+whip_port: ${env.WHIP_PORT}
+http_relay_port: ${env.HTTP_RELAY_PORT}
+logging:
+    json: false
+    level: ""
+development: false
+rtc_config:
+    udp_port: ${env.INGRESS_UDP_PORT}
+    use_external_ip: true
+    enable_loopback_candidate: false
+"""

@@ -1,0 +1,43 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/homelable). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "homelable"
+name = "Homelable"
+tagline = "Self-hosted homelab infrastructure visualisation, documentation, network scanning and live monitoring"
+categories = ["networking", "monitoring", "knowledge-base"]
+license = "MIT"
+source = "https://github.com/Pouzor/homelable"
+homepage = "https://homelable.net"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Homelable on"
+required = true
+
+[env]
+AUTH_MODE = "local"
+AUTH_USERNAME = "admin"
+CORS_ORIGINS = '["https://${q.main_domain}", "http://${q.main_domain}"]'
+INITIAL_ADMIN_PASSWORD = "${password:32}"
+SCANNER_RANGES = '["192.168.1.0/24"]'
+SECRET_KEY = "${base64:32}"
+SQLITE_PATH = "/app/data/homelab.db"
+STATUS_CHECKER_ENABLED = "true"
+STATUS_CHECKER_INTERVAL = "60"
+
+[[domains]]
+service = "homelable"
+port = 80
+host = "${q.main_domain}"
+path = "/"

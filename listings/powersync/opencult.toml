@@ -1,0 +1,104 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/powersync). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "powersync"
+name = "PowerSync"
+tagline = "Sync engine for local-first apps"
+description = "Syncs PostgreSQL data to mobile devices and browsers with real-time replication."
+categories = ["file-sharing", "databases"]
+license = "Apache-2.0"
+source = "https://github.com/powersync-ja/powersync-service"
+homepage = "https://www.powersync.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve PowerSync on"
+required = true
+
+[env]
+ADMIN_TOKEN = "${password:32}"
+JWKS_KEY = "${password:48}"
+POSTGRES_PASSWORD = "${password:32}"
+
+[[domains]]
+service = "powersync"
+port = 8080
+host = "${q.main_domain}"
+path = "/probes/liveness"
+
+[[mounts]]
+path = "files/powersync.yaml"
+content = """
+telemetry:
+  disable_telemetry_sharing: true
+
+# Replication source: the bundled Postgres (wal_level=logical).
+# Point this at your own database to sync real data.
+replication:
+  connections:
+    - type: postgresql
+      uri: postgresql://powersync:${env.POSTGRES_PASSWORD}@postgres:5432/powersync
+      sslmode: disable
+
+# Bucket storage. Must be a different database than the replication source.
+storage:
+  type: postgresql
+  uri: postgresql://powersync:${env.POSTGRES_PASSWORD}@postgres:5432/powersync_storage
+  sslmode: disable
+
+port: 8080
+
+# Sync rules: syncs the demo "lists" table to all clients.
+# Edit these for your own schema: https://docs.powersync.com/usage/sync-rules
+sync_rules:
+  content: |
+    bucket_definitions:
+      global:
+        data:
+          - SELECT * FROM lists
+
+client_auth:
+  # HS256 key for signing development tokens.
+  # See https://docs.powersync.com/installation/authentication-setup/custom
+  jwks:
+    keys:
+      - kty: oct
+        alg: HS256
+        kid: powersync-dev
+        k: ${env.JWKS_KEY}
+  audience: ["powersync"]
+
+api:
+  tokens:
+    - ${env.ADMIN_TOKEN}
+"""
+
+[[mounts]]
+path = "files/init-powersync.sql"
+content = """
+-- Separate database for PowerSync bucket storage.
+CREATE DATABASE powersync_storage OWNER powersync;
+
+-- Demo table synced by the default sync rules.
+CREATE TABLE lists (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+INSERT INTO lists (name) VALUES ('Welcome to PowerSync');
+
+-- Publication used by PowerSync logical replication.
+CREATE PUBLICATION powersync FOR ALL TABLES;
+"""

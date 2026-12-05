@@ -1,0 +1,55 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/firefly-iii). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "firefly-iii"
+name = "Firefly III"
+tagline = "Personal finance manager for tracking budgets and expenses"
+categories = ["finance"]
+license = "AGPL-3.0"
+source = "https://github.com/firefly-iii/firefly-iii"
+homepage = "https://www.firefly-iii.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Firefly III on"
+required = true
+
+[[questions]]
+id = "site_owner"
+type = "email"
+prompt = "Email for the Firefly III admin account"
+required = true
+
+[env]
+APP_KEY = "base64:${env.APP_KEY_VALUE}"
+APP_KEY_VALUE = "${base64:32}"
+APP_URL = "https://${q.main_domain}"
+DB_DATABASE = "firefly"
+DB_PASSWORD = "${password:32}"
+DB_USERNAME = "firefly"
+DEFAULT_LANGUAGE = "en_US"
+DEFAULT_LOCALE = "equal"
+MYSQL_DATABASE = "${env.DB_DATABASE}"
+MYSQL_PASSWORD = "${env.DB_PASSWORD}"
+MYSQL_RANDOM_ROOT_PASSWORD = "yes"
+MYSQL_USER = "${env.DB_USERNAME}"
+SITE_OWNER = "${q.site_owner}"
+STATIC_CRON_TOKEN = "${hex:32}"
+TRUSTED_PROXIES = "**"
+TZ = "UTC"
+
+[[domains]]
+service = "firefly-iii"
+port = 8080
+host = "${q.main_domain}"

@@ -1,0 +1,61 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/ackee). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "ackee"
+name = "Ackee"
+tagline = "Self-hosted analytics tool for your website"
+categories = ["analytics"]
+license = "MIT"
+source = "https://github.com/electerious/Ackee"
+homepage = "https://ackee.electerious.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve Ackee on"
+required = true
+
+[[questions]]
+id = "ackee_mongodb"
+type = "secret"
+prompt = "ACKEE_MONGODB"
+required = true
+
+[[questions]]
+id = "ackee_password"
+type = "secret"
+prompt = "ACKEE_PASSWORD"
+required = true
+
+[[questions]]
+id = "ackee_username"
+type = "secret"
+prompt = "ACKEE_USERNAME"
+required = true
+
+[[questions]]
+id = "mongo_initdb_root_password"
+type = "secret"
+prompt = "MONGO_INITDB_ROOT_PASSWORD"
+required = true
+
+[env]
+ACKEE_MONGODB = "${q.ackee_mongodb}"
+ACKEE_PASSWORD = "${q.ackee_password}"
+ACKEE_USERNAME = "${q.ackee_username}"
+MONGO_INITDB_ROOT_PASSWORD = "${q.mongo_initdb_root_password}"
+
+[[domains]]
+service = "ackee"
+port = 3000
+host = "${q.domain}"

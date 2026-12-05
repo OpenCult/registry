@@ -1,0 +1,52 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/openstatus). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "openstatus"
+name = "OpenStatus"
+tagline = "Open-source synthetic monitoring platform with beautiful status pages, uptime and API monitoring as code, and alerting"
+categories = ["monitoring"]
+license = "AGPL-3.0"
+source = "https://github.com/openstatusHQ/openstatus"
+homepage = "https://www.openstatus.dev"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "dashboard_domain"
+type = "domain"
+prompt = "Domain to serve OpenStatus on"
+required = true
+
+[[questions]]
+id = "status_page_domain"
+type = "domain"
+prompt = "Domain to serve OpenStatus on"
+required = true
+
+[env]
+AUTH_SECRET = "${base64:32}"
+CRON_SECRET = "${password:32}"
+DASHBOARD_HOST = "${q.dashboard_domain}"
+RESEND_API_KEY = ""
+STATUS_PAGE_HOST = "${q.status_page_domain}"
+SUPER_ADMIN_TOKEN = "${password:32}"
+TINYBIRD_TOKEN = ""
+TINYBIRD_URL = ""
+
+[[domains]]
+service = "dashboard"
+port = 3000
+host = "${q.dashboard_domain}"
+
+[[domains]]
+service = "status-page"
+port = 3000
+host = "${q.status_page_domain}"

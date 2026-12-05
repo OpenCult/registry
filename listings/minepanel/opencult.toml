@@ -1,0 +1,46 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/minepanel). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "minepanel"
+name = "Minepanel"
+tagline = "Web panel for managing Minecraft servers with Docker"
+description = "Create, configure, start/stop, and monitor multiple instances from a modern UI."
+categories = ["games", "developer-tools"]
+license = "AGPL-3.0"
+source = "https://github.com/Ketbome/minepanel"
+homepage = "https://minepanel.ketbome.lat"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Minepanel on"
+required = true
+
+[env]
+BASE_DIR = "/app"
+CLIENT_PASSWORD = "${password:16}"
+CLIENT_USERNAME = "admin"
+FRONTEND_URL = "http://${q.main_domain}"
+JWT_SECRET = "${base64:32}"
+NEXT_PUBLIC_BACKEND_URL = "http://api-${q.main_domain}"
+NEXT_PUBLIC_DEFAULT_LANGUAGE = "en"
+
+[[domains]]
+service = "frontend"
+port = 3000
+host = "${q.main_domain}"
+
+[[domains]]
+service = "backend"
+port = 8091
+host = "api-${q.main_domain}"

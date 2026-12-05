@@ -1,0 +1,48 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/colanode). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "colanode"
+name = "Colanode Server"
+tagline = "Open-source and local-first Slack and Notion alternative that puts you in control of your data"
+categories = ["knowledge-base", "productivity"]
+license = "Apache-2.0"
+source = "https://github.com/colanode/colanode"
+homepage = "https://colanode.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Colanode Server on"
+required = true
+
+[env]
+MINIO_ROOT_PASSWORD = "your_minio_password"
+MINIO_ROOT_USER = "admin"
+POSTGRES_DB = "colanode_db"
+POSTGRES_PASSWORD = "your_postgres_password"
+POSTGRES_USER = "colanode_user"
+SERVER_AVATAR = "https://colanode.com/assets/logo-black.png"
+SERVER_NAME = "My Colanode"
+SMTP_EMAIL_FROM = "your_email@example.com"
+SMTP_EMAIL_FROM_NAME = "Colanode"
+SMTP_ENABLED = "false"
+SMTP_HOST = "smtp.gmail.com"
+SMTP_PASSWORD = "your_smtp_password"
+SMTP_PORT = "587"
+SMTP_USER = "your_smtp_username"
+VALKEY_PASSWORD = "your_valkey_password"
+
+[[domains]]
+service = "server"
+port = 3000
+host = "${q.main_domain}"

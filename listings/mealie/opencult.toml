@@ -1,0 +1,116 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/mealie). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "mealie"
+name = "Mealie"
+tagline = "Mealie is an intuitive and easy to use recipe management app"
+description = "It's designed to make your life easier by being the best recipes management experience on the web and providing you with an easy to use interface to manage your growing collection of recipes."
+categories = ["food"]
+license = "AGPL-3.0"
+source = "https://github.com/mealie-recipes/mealie"
+homepage = "https://mealie.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Mealie (sqlite version) on"
+required = true
+
+[[questions]]
+id = "allow_signup"
+type = "secret"
+prompt = "ALLOW_SIGNUP"
+required = true
+
+[[questions]]
+id = "api_docs"
+type = "secret"
+prompt = "API_DOCS"
+required = true
+
+[[questions]]
+id = "base_url"
+type = "secret"
+prompt = "BASE_URL"
+required = true
+
+[[questions]]
+id = "smtp_auth_strategy"
+type = "secret"
+prompt = "SMTP_AUTH_STRATEGY"
+required = true
+
+[[questions]]
+id = "smtp_from_email"
+type = "secret"
+prompt = "SMTP_FROM_EMAIL"
+required = true
+
+[[questions]]
+id = "smtp_from_name"
+type = "secret"
+prompt = "SMTP_FROM_NAME"
+required = true
+
+[[questions]]
+id = "smtp_host"
+type = "secret"
+prompt = "SMTP_HOST"
+required = true
+
+[[questions]]
+id = "smtp_password"
+type = "secret"
+prompt = "SMTP_PASSWORD"
+required = true
+
+[[questions]]
+id = "smtp_port"
+type = "secret"
+prompt = "SMTP_PORT"
+required = true
+
+[[questions]]
+id = "smtp_user"
+type = "secret"
+prompt = "SMTP_USER"
+required = true
+
+[[questions]]
+id = "tz"
+type = "secret"
+prompt = "TZ"
+required = true
+
+[env]
+ALLOW_SIGNUP = "${q.allow_signup}"
+API_DOCS = "${q.api_docs}"
+BASE_URL = "${q.base_url}"
+DAILY_SCHEDULE_TIME = "01:00"
+DEFAULT_GROUP = "Home"
+DEFAULT_HOUSEHOLD = "Family"
+SECURITY_MAX_LOGIN_ATTEMPTS = "10"
+SECURITY_USER_LOCKOUT_TIME = "24"
+SMTP_AUTH_STRATEGY = "${q.smtp_auth_strategy}"
+SMTP_FROM_EMAIL = "${q.smtp_from_email}"
+SMTP_FROM_NAME = "${q.smtp_from_name}"
+SMTP_HOST = "${q.smtp_host}"
+SMTP_PASSWORD = "${q.smtp_password}"
+SMTP_PORT = "${q.smtp_port}"
+SMTP_USER = "${q.smtp_user}"
+TZ = "${q.tz}"
+
+[[domains]]
+service = "mealie"
+port = 9000
+host = "${q.main_domain}"

@@ -1,0 +1,34 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/penpot). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "penpot"
+name = "Penpot"
+tagline = "Web-based open-source design tool that bridges the gap between designers and developers"
+categories = ["drawing", "productivity"]
+license = "MPL-2.0"
+source = "https://github.com/penpot/penpot"
+homepage = "https://penpot.app/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MPL-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Penpot on"
+required = true
+
+[env]
+DOMAIN_NAME = "${q.main_domain}"
+
+[[domains]]
+service = "penpot-frontend"
+port = 8080
+host = "${q.main_domain}"

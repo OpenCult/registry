@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/typecho). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "typecho"
+name = "Typecho"
+tagline = "Typecho 是一个轻量级的开源博客程序，基于 PHP 开发，支持多种数据库，简洁而强大。"
+categories = ["blogging", "cms", "developer-tools"]
+license = "GPL-2.0"
+source = "https://github.com/typecho/typecho"
+homepage = "https://typecho.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Typecho on"
+required = true
+
+[env]
+DB_PASSWORD = "${password:16}"
+ROOT_PASSWORD = "${password:16}"
+
+[[domains]]
+service = "typecho"
+port = 80
+host = "${q.main_domain}"

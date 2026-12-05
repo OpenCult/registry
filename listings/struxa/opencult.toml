@@ -1,0 +1,54 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/struxa). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "struxa"
+name = "Struxa"
+tagline = "Self-hosted, open-source server management panel — a modern, fully typed replacement for Pterodactyl"
+categories = ["developer-tools", "games"]
+license = "MIT"
+source = "https://github.com/struxadotcloud/struxa"
+homepage = "https://struxa.cloud"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Struxa on"
+required = true
+
+[[questions]]
+id = "minio_access_key"
+type = "text"
+prompt = "minio access key"
+default = "admin"
+
+[env]
+APP_URL = "http://${q.main_domain}"
+BETTER_AUTH_SECRET = "${base64:32}"
+BETTER_AUTH_URL = "http://${q.main_domain}"
+CORS_ORIGIN = "http://${q.main_domain}"
+DATABASE_ENCRYPTION_KEY = "${hex:64}"
+DATABASE_URL = "mysql://struxa:${env.MYSQL_PASSWORD}@mysql:3306/struxa"
+IMAGE_TAG = "latest"
+MINIO_ACCESS_KEY = "${q.minio_access_key}"
+MINIO_BUCKET = "struxa"
+MINIO_ENDPOINT = "http://minio:9000"
+MINIO_SECRET_KEY = "${password:32}"
+MYSQL_DATABASE = "struxa"
+MYSQL_PASSWORD = "${password:32}"
+MYSQL_ROOT_PASSWORD = "${password:32}"
+MYSQL_USER = "struxa"
+
+[[domains]]
+service = "struxa"
+port = 3001
+host = "${q.main_domain}"

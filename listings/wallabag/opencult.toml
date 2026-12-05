@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/wallabag). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "wallabag"
+name = "wallabag"
+tagline = "Self-hosted read-it-later application for saving, classifying, and reading web articles"
+categories = ["bookmarks", "blogging"]
+license = "MIT"
+source = "https://github.com/wallabag/wallabag"
+homepage = "https://wallabag.org/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve wallabag on"
+required = true
+
+[env]
+MYSQL_ROOT_PASSWORD = "${password:32}"
+SYMFONY__ENV__DATABASE_PASSWORD = "${password:32}"
+SYMFONY__ENV__DOMAIN_NAME = "http://${q.main_domain}"
+SYMFONY__ENV__FROM_EMAIL = "wallabag@example.com"
+SYMFONY__ENV__SECRET = "${password:32}"
+SYMFONY__ENV__SERVER_NAME = "wallabag"
+
+[[domains]]
+service = "wallabag"
+port = 80
+host = "${q.main_domain}"

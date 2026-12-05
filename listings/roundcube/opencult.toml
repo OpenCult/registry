@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/roundcube). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "roundcube"
+name = "Roundcube"
+tagline = "Free and open source webmail software for the masses, written in PHP"
+categories = ["email"]
+license = "GPL-3.0"
+source = "https://github.com/roundcube/roundcubemail"
+homepage = "https://roundcube.net/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Roundcube on"
+required = true
+
+[env]
+DEFAULT_HOST = "tls://mail.example.com"
+SMTP_SERVER = "tls://mail.example.com"
+
+[[domains]]
+service = "roundcubemail"
+port = 80
+host = "${q.main_domain}"

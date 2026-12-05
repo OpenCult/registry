@@ -1,0 +1,38 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/kuukura). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "kuukura"
+name = "kuukura"
+tagline = "Self-hosted secrets vault for small teams"
+description = "kuukura is a self-hosted secrets vault for small teams: values are decrypted only on your server, reveals require a passkey, and every access is audit-logged. Requires a Google OAuth client ID and secret, set in the Environment tab before deploying."
+categories = ["security", "passwords"]
+license = "MIT"
+source = "https://github.com/victorlunam/kuukura"
+homepage = "https://kuukura-main-landing.neodev-f72.workers.dev"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve kuukura on"
+required = true
+
+[env]
+VAULT_DOMAIN = "${q.main_domain}"
+VAULT_OIDC_CLIENT_ID = ""
+VAULT_OIDC_CLIENT_SECRET = ""
+VAULT_TRUSTED_PROXIES = ""
+
+[[domains]]
+service = "kuukura"
+port = 8080
+host = "${q.main_domain}"

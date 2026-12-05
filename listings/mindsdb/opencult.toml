@@ -1,0 +1,32 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/mindsdb). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "mindsdb"
+name = "MindsDB"
+tagline = "MindsDB turns databases and apps into AI knowledge bases"
+description = "MindsDB turns databases and apps into AI knowledge bases — connect your data sources, then ask questions and build AI agents over them with SQL and a built-in editor."
+categories = ["ai", "databases"]
+license = "MIT"
+source = "https://github.com/mindsdb/mindshub"
+homepage = "https://mindsdb.com"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve MindsDB on"
+required = true
+
+[[domains]]
+service = "mindsdb"
+port = 47334
+host = "${q.main_domain}"

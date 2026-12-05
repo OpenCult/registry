@@ -1,0 +1,56 @@
+{
+  "_about": "Used by import-dokploy-all.mjs. exclude: blueprints never imported, with the reason. listing: fields to set after import (name, license, source, categories). A license here replaces the GitHub API's answer, so give the source you checked it against.",
+  "exclude": {
+    "windows": "Runs Windows, which is proprietary; the MIT license belongs to the Docker wrapper (dockur/windows).",
+    "macos": "Runs macOS, which is proprietary; the MIT license belongs to the Docker wrapper (dockur/macos).",
+    "enshrouded": "Server for a proprietary game; the MIT license belongs to the Docker wrapper.",
+    "mikrotik": "RouterOS CHR is proprietary and its free tier is speed-capped; the MIT license belongs to the container repo.",
+    "java": "A runtime image for game servers (pterodactyl/yolks), not a tool people use.",
+    "reef-keygen": "The linked repo (reef-chain/chain-upgrade) doesn't describe this tool.",
+    "tor-browser": "Tor Browser's license is mixed; the MIT license belongs to the Docker wrapper. Needs a human check.",
+    "cloudflared": "A connector for Cloudflare Tunnel; it needs a Cloudflare account and token to do anything.",
+    "dokploy-actions-runner": "A CI runner for Dokploy's own GitHub repos, not a tool for people.",
+    "3dokploy": "An add-on for Dokploy itself, not a standalone tool.",
+    "backrest": "Dokploy's compose file uses an invalid volume (`backrest/data`), so it doesn't start."
+  },
+  "listing": {
+    "superset": {
+      "license": "Apache-2.0",
+      "source": "https://github.com/apache/superset",
+      "checked": "github.com/apache/superset (GitHub API: Apache-2.0)"
+    },
+    "chromium": {
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/chromium/chromium",
+      "checked": "github.com/chromium/chromium LICENSE"
+    },
+    "blender": {
+      "license": "GPL-2.0-or-later",
+      "source": "https://projects.blender.org/blender/blender",
+      "checked": "Blender COPYING → doc/license/GPL-license.txt (GPL-2.0-or-later per doc/license/SPDX-license-identifiers.txt)"
+    },
+    "mealie": {
+      "name": "Mealie"
+    },
+    "hoppscotch": {
+      "name": "Hoppscotch"
+    },
+    "crawlab-master": {
+      "name": "Crawlab"
+    },
+    "chatto": {
+      "name": "Chatto"
+    },
+    "coder": {
+      "categories": [
+        "developer-tools"
+      ]
+    },
+    "docmost": {
+      "categories": [
+        "wiki",
+        "knowledge-base"
+      ]
+    }
+  }
+}

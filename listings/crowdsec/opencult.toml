@@ -1,0 +1,24 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/crowdsec). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "crowdsec"
+name = "Crowdsec"
+tagline = "CrowdSec provides open source solution for detecting and blocking malicious IPs"
+description = "CrowdSec provides open source solution for detecting and blocking malicious IPs, safeguarding both infrastructure and application security."
+categories = ["security", "networking"]
+license = "MIT"
+source = "https://github.com/crowdsecurity/crowdsec"
+homepage = "https://crowdsec.net/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[env]
+AUTH_LOG_PATH = "/var/log/auth.log"

@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/slash). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "slash"
+name = "Slash"
+tagline = "Modern, self-hosted bookmarking service and link shortener that helps you organize and share your favorite links"
+categories = ["bookmarks", "productivity"]
+license = "AGPL-3.0"
+source = "https://github.com/yourselfhosted/slash"
+homepage = "https://github.com/yourselfhosted/slash#readme"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Slash on"
+required = true
+
+[env]
+DB_NAME = "slash"
+DB_PASSWORD = "${password:32}"
+DB_USER = "slash"
+
+[[domains]]
+service = "slash-app"
+port = 5231
+host = "${q.main_domain}"

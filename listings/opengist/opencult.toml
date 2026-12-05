@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/opengist). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "opengist"
+name = "OpenGist"
+tagline = "Self-hosted pastebin alternative"
+categories = ["developer-tools"]
+license = "AGPL-3.0"
+source = "https://github.com/thomiceli/opengist"
+homepage = "https://github.com/thomiceli/opengist"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve OpenGist on"
+required = true
+
+[env]
+GID = "1001"
+OG_LOG_LEVEL = "info"
+UID = "1001"
+
+[[domains]]
+service = "opengist"
+port = 6157
+host = "${q.main_domain}"

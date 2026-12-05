@@ -1,0 +1,41 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/doublezero). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "doublezero"
+name = "Double Zero"
+tagline = "00 is a self hostable SES dashboard for sending and monitoring emails with AWS"
+categories = ["email"]
+license = "AGPL-3.0"
+source = "https://github.com/technomancy-dev/00"
+homepage = ""
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Double Zero on"
+required = true
+
+[env]
+AWS_ACCESS_KEY_ID = "your-aws-access-key"
+AWS_REGION = "your-aws-region"
+AWS_SECRET_ACCESS_KEY = "your-aws-secret-key"
+DOUBLEZERO_HOST = "${q.main_domain}"
+DOUBLEZERO_PORT = "4000"
+SECRET_KEY_BASE = "${base64:64}"
+SQS_URL = "your-aws-sqs-url"
+SYSTEM_EMAIL = ""
+
+[[domains]]
+service = "doublezero"
+port = 4000
+host = "${q.main_domain}"

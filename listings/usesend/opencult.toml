@@ -1,0 +1,47 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/usesend). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "usesend"
+name = "useSend"
+tagline = "Open source alternative to Resend, Sendgrid, Postmark etc"
+categories = ["email", "marketing", "business"]
+license = "AGPL-3.0"
+source = "https://github.com/usesend/usesend"
+homepage = "https://usesend.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve useSend on"
+required = true
+
+[env]
+API_RATE_LIMIT = "1"
+AWS_ACCESS_KEY = "'Fill'"
+AWS_DEFAULT_REGION = "us-east-1"
+AWS_SECRET_KEY = "'Fill'"
+DATABASE_URL = "postgresql://postgres:postgres@usesend-db-prod:5432/usesend"
+DOCKER_OUTPUT = "1"
+GITHUB_ID = "'Fill'"
+GITHUB_SECRET = "'Fill'"
+NEXTAUTH_SECRET = "${base64:64}"
+NEXTAUTH_URL = "http://localhost:3000"
+POSTGRES_DB = "usesend"
+POSTGRES_PASSWORD = "postgres"
+POSTGRES_USER = "postgres"
+REDIS_URL = "redis://usesend-redis-prod:6379"
+
+[[domains]]
+service = "usesend"
+port = 3000
+host = "${q.main_domain}"

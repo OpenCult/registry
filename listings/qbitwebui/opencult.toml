@@ -1,0 +1,39 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/qbitwebui). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "qbitwebui"
+name = "qBittorrent Web UI"
+tagline = "A modern web interface for managing multiple qBittorrent instances"
+description = "Built with React, Hono, and Bun."
+categories = ["file-sharing", "media"]
+license = "MIT"
+source = "https://github.com/Maciejonos/qbitwebui"
+homepage = "https://github.com/Maciejonos/qbitwebui"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve qBittorrent Web UI on"
+required = true
+
+[env]
+DATABASE_PATH = "/data/qbitwebui.db"
+ENCRYPTION_KEY = "${password:32}"
+PORT = "3000"
+SALT_PATH = "/data/.salt"
+
+[[domains]]
+service = "qbitwebui"
+port = 3000
+host = "${q.main_domain}"
+path = "/"

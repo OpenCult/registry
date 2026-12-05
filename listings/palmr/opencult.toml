@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/palmr). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "palmr"
+name = "Palmr"
+tagline = "Palmr the open-source, self-hosted alternative to WeTransfer"
+description = "Share files securely, without tracking or limitations."
+categories = ["file-sharing"]
+license = "Apache-2.0"
+source = "https://github.com/kyantech/Palmr"
+homepage = "https://palmr.kyantech.com.br/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Palmr on"
+required = true
+
+[env]
+ENCRYPTION_KEY = ""
+
+[[domains]]
+service = "palmr"
+port = 5487
+host = "${q.main_domain}"

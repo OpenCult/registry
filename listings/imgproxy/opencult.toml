@@ -1,0 +1,60 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/imgproxy). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "imgproxy"
+name = "imgproxy"
+tagline = "Fast and secure image processing server, fronted by nginx with built-in response caching for repeated transformations"
+categories = ["photos", "media", "networking"]
+license = "Apache-2.0"
+source = "https://github.com/imgproxy/imgproxy"
+homepage = "https://imgproxy.net/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License Apache-2.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve imgproxy on"
+required = true
+
+[env]
+IMGPROXY_ALLOWED_SOURCES = "http://${q.main_domain},https://${q.main_domain}"
+IMGPROXY_ALLOW_ORIGIN = "*"
+IMGPROXY_CONCURRENCY = ""
+IMGPROXY_DEVELOPMENT_ERRORS_MODE = "false"
+IMGPROXY_DOWNLOAD_TIMEOUT = "5"
+IMGPROXY_ENABLE_WEBP_DETECTION = "true"
+IMGPROXY_ENFORCE_WEBP = "true"
+IMGPROXY_KEEP_ALIVE_TIMEOUT = "10"
+IMGPROXY_KEY = "${hex:128}"
+IMGPROXY_LOG_LEVEL = "error"
+IMGPROXY_MAX_CLIENTS = "10"
+IMGPROXY_MAX_SRC_FILE_SIZE = "20971520"
+IMGPROXY_MAX_SRC_RESOLUTION = "50"
+IMGPROXY_QUALITY = "80"
+IMGPROXY_READ_TIMEOUT = "10"
+IMGPROXY_SALT = "${hex:128}"
+IMGPROXY_SO_REUSEPORT = ""
+IMGPROXY_TTL = "30600"
+IMGPROXY_USER_AGENT = ""
+IMGPROXY_USE_ETAG = "true"
+IMGPROXY_WRITE_TIMEOUT = "10"
+NGINX_CACHE_EXPIRES = "30d"
+NGINX_CACHE_INACTIVE = "30d"
+NGINX_CACHE_KEYS_ZONE_SIZE = "32m"
+NGINX_CACHE_LEVELS = "1:2"
+NGINX_CACHE_MAX_SIZE = "500m"
+NGINX_CACHE_USE_TEMP_PATH = "off"
+
+[[domains]]
+service = "nginx"
+port = 80
+host = "${q.main_domain}"

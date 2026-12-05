@@ -1,0 +1,36 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/docling-serve). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "docling-serve"
+name = "Docling Serve"
+tagline = "Running Docling as an API service for document processing and conversion with AI-powered capabilities"
+categories = ["documents", "developer-tools", "ai", "office"]
+license = "MIT"
+source = "https://github.com/docling-project/docling-serve"
+homepage = ""
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License MIT as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Docling Serve on"
+required = true
+
+[env]
+DOCLING_SERVE_ENABLE_UI = "1"
+DOCLING_SERVE_HOST = "0.0.0.0"
+DOCLING_SERVE_PORT = "5001"
+
+[[domains]]
+service = "docling-serve"
+port = 5001
+host = "${q.main_domain}"

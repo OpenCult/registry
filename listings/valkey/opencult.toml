@@ -1,0 +1,71 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/valkey). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "valkey"
+name = "Valkey"
+tagline = "Open-source fork of Redis, backed by AWS and the Linux Foundation"
+description = "It provides a high-performance, in-memory data structure store with Redis compatibility."
+categories = ["databases"]
+license = "BSD-3-Clause"
+source = "https://github.com/valkey-io/valkey"
+homepage = "https://valkey.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License BSD-3-Clause as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[env]
+VALKEY_PASSWORD = "${password:32}"
+
+[[mounts]]
+path = "files/valkey.conf"
+content = """
+# Valkey configuration file
+# For more information, see: https://github.com/valkey-io/valkey
+
+# Network
+bind 0.0.0.0
+port 6379
+protected-mode yes
+
+# General
+daemonize no
+supervised no
+pidfile /data/valkey.pid
+loglevel notice
+logfile ""
+
+# Snapshotting
+save 900 1
+save 300 10
+save 60 10000
+stop-writes-on-bgsave-error yes
+rdbcompression yes
+rdbchecksum yes
+dbfilename dump.rdb
+dir /data
+
+# Replication
+replica-serve-stale-data yes
+replica-read-only yes
+
+# Security
+requirepass ${env.VALKEY_PASSWORD}
+
+# Memory management
+maxmemory-policy noeviction
+
+# Append only file
+appendonly yes
+appendfilename "appendonly.aof"
+appendfsync everysec
+no-appendfsync-on-rewrite no
+auto-aof-rewrite-percentage 100
+auto-aof-rewrite-min-size 64mb
+"""

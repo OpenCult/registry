@@ -1,0 +1,35 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/siyuan). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "siyuan"
+name = "SiYuan"
+tagline = "Privacy-first, self-hosted personal knowledge management system"
+description = "SiYuan is a privacy-first, self-hosted personal knowledge management system: block-based notes with bidirectional links, a visual graph, flashcards and rich export — your own local-first notebook, synced through your server."
+categories = ["notes", "knowledge-base", "productivity"]
+license = "AGPL-3.0"
+source = "https://github.com/siyuan-note/siyuan"
+homepage = "https://siyuan.io"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve SiYuan on"
+required = true
+
+[env]
+ACCESS_AUTH_CODE = "${password:32}"
+
+[[domains]]
+service = "siyuan"
+port = 6806
+host = "${q.main_domain}"
