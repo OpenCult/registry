@@ -20,6 +20,7 @@ notes = "GPL-3.0 per the GitHub API. No account, ads, in-app purchases or tracki
 type = "web"
 url = "https://statusclear.hub2.workers.dev/app/"
 host = "Conqueror102"
+label = "Open the iPhone web app"
 
 [[access]]
 type = "download"
