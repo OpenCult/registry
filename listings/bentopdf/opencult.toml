@@ -1,4 +1,4 @@
-# Compose files imported from Dokploy (Dokploy/templates@508eccf, blueprints/bentopdf).
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/bentopdf). Listing text reviewed by OpenCult on 2026-12-05.
 schema = "opencult/v0"
 
 [listing]
