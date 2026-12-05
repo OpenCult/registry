@@ -1,4 +1,9 @@
-# OpenCult registry
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OpenCult/opencult/main/brand/assets/logo/lockup-white.svg">
+  <img src="https://raw.githubusercontent.com/OpenCult/opencult/main/brand/assets/logo/lockup.svg" alt="OpenCult" width="228" height="48">
+</picture>
+
+# Registry
 
 The catalog behind [opencult.org](https://opencult.org): one directory per listing, each with an `opencult.toml` manifest ([spec](https://github.com/OpenCult/opencult/blob/main/docs/03-template-spec.md)).
 
