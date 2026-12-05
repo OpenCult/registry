@@ -1,0 +1,41 @@
+schema = "opencult/v0"
+
+[listing]
+id = "whots"
+name = "Whots"
+tagline = "The Nigerian Whot card game, with online multiplayer and AI opponents"
+description = "Play Nigerian Whot against friends in real time or against a ladder of AI bots, as a guest or with an account. Rust and Axum game server, SvelteKit client."
+categories = ["games"]
+license = "MIT"
+source = "https://github.com/digitaldrreamer/whots"
+homepage = "https://whots.drreamer.digital"
+
+[listing.charter]
+cost = "free"
+data = "disclosed"
+notes = "MIT per the GitHub API. Guest play needs no account. An account stores an email with a password or passkey for sign-in. No analytics or tracking code in the repo (checked at ef522bc). The public instance is run by digitaldrreamer."
+
+[[access]]
+type = "web"
+url = "https://whots.drreamer.digital"
+host = "digitaldrreamer"
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "domain"
+type = "domain"
+prompt = "Domain to serve Whots on"
+required = true
+
+[env]
+POSTGRES_PASSWORD = "${password:32}"
+JWT_SECRET = "${password:64}"
+APP_DOMAIN = "${q.domain}"
+
+[[domains]]
+service = "web"
+port = 3000
+host = "${q.domain}"

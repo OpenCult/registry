@@ -20,6 +20,7 @@ jobs:
       - name: Check every compose listing resolves
         run: |
           for dir in listings/*/; do
+            grep -q '^type = "compose"' "$dir/opencult.toml" || continue
             opencult deploy "$dir" --yes --dry-run --dir "$RUNNER_TEMP/$(basename "$dir")"
           done
       - name: Build the index

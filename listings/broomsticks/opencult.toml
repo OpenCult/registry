@@ -1,0 +1,19 @@
+schema = "opencult/v0"
+
+[listing]
+id = "broomsticks"
+name = "Broomsticks"
+tagline = "Finds and redacts leaked secrets in Claude Code, Codex and Cursor chat transcripts"
+description = "Scans the transcripts that Claude Code, Codex and Cursor keep on your machine for API keys and other secrets, previews the redactions, and applies them after backing up each file. An optional local proxy redacts secrets from requests before they reach the model provider."
+categories = ["security", "developer-tools", "ai"]
+license = "MIT"
+source = "https://github.com/digitaldrreamer/broomsticks"
+
+[listing.charter]
+cost = "free"
+data = "no-data"
+notes = "MIT per the GitHub API and package.json. Scanning and cleanup run locally with no network access, and the repo has a no-network test. The optional proxy forwards only the requests your coding tools already send to Anthropic or OpenAI. Needs Node.js 22.13 or later."
+
+[[access]]
+type = "npx"
+package = "broomsticks"

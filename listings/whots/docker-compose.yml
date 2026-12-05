@@ -1,0 +1,65 @@
+# Built from source: the project publishes no images, so each service builds
+# from the GitHub repository. Email (SMTP) is left off; guest play and
+# password or passkey sign-in work without it.
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: whots
+      POSTGRES_USER: whots
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U whots -d whots"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--save", "", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  server:
+    build:
+      context: https://github.com/digitaldrreamer/whots.git#main:server
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://whots:${POSTGRES_PASSWORD}@postgres:5432/whots
+      REDIS_URL: redis://redis:6379/
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: "3001"
+      FRONTEND_URL: https://${APP_DOMAIN}
+      APP_URL: https://${APP_DOMAIN}
+      RUST_LOG: whots_server=info,tower_http=info
+
+  web:
+    build:
+      context: https://github.com/digitaldrreamer/whots.git#main:app
+    restart: unless-stopped
+    depends_on:
+      - server
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOST: 0.0.0.0
+      ORIGIN: https://${APP_DOMAIN}
+      INTERNAL_API_URL: http://server:3001
+
+volumes:
+  pg_data:
+  redis_data:
