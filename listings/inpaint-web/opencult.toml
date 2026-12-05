@@ -1,0 +1,22 @@
+schema = "opencult/v0"
+
+[listing]
+id = "inpaint-web"
+name = "Inpaint-web"
+tagline = "Remove watermarks and objects from images by painting over them, in your browser"
+description = "Paint over a watermark, a person or any other object, and Inpaint-web fills the area with the MI-GAN model. It can also upscale images 4x with Real-ESRGAN. Both models run in the browser with WebGPU or WebAssembly and are downloaded from Hugging Face on first use. Images are not uploaded."
+categories = ["photos","ai"]
+license = "GPL-3.0"
+source = "https://github.com/lxfater/inpaint-web"
+homepage = "https://inpaintweb.lxfater.com/"
+alternative_to = ["Cleanup.pictures"]
+
+[listing.charter]
+cost = "free"
+data = "no-data"
+notes = "GPL-3.0 per the GitHub API. Models: MI-GAN (MIT) and Real-ESRGAN (BSD-3-Clause), downloaded from Hugging Face. ONNX Runtime is loaded from jsDelivr. The official site, inpaintweb.lxfater.com, loads Microsoft Clarity, which records sessions, and Cloudflare Web Analytics (checked in a browser on 2026-12-05). inpaint-web.opencult.org is built from commit d1b6cfd and contacts only jsDelivr and Hugging Face."
+
+[[access]]
+type = "web"
+url = "https://inpaint-web.opencult.org/"
+host = "opencult"

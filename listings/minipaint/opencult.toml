@@ -1,0 +1,28 @@
+schema = "opencult/v0"
+
+[listing]
+id = "minipaint"
+name = "miniPaint"
+tagline = "Crop, resize, rotate and edit images in your browser"
+description = "miniPaint is an image editor with layers, selection, crop, resize, rotate, filters, drawing tools and text. Files are opened and saved in the browser and are not uploaded."
+categories = ["photos","drawing"]
+license = "MIT"
+source = "https://github.com/viliusle/miniPaint"
+homepage = "https://viliusle.github.io/miniPaint/"
+alternative_to = ["Photoshop","Pixlr"]
+
+[listing.charter]
+cost = "free"
+data = "no-data"
+notes = "MIT per the repository license file. Files are processed in the browser. Neither the official site nor minipaint.opencult.org contacted any other host in a browser test on 2026-12-05. OpenCult serves the files from v4.15.0 unchanged."
+
+[[access]]
+type = "web"
+url = "https://viliusle.github.io/miniPaint/"
+host = "viliusle"
+
+[[access]]
+type = "web"
+url = "https://minipaint.opencult.org/"
+host = "opencult"
+label = "Open OpenCult's copy"

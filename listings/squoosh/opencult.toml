@@ -1,0 +1,22 @@
+schema = "opencult/v0"
+
+[listing]
+id = "squoosh"
+name = "Squoosh"
+tagline = "Compress, convert and resize images in your browser, lossy or lossless"
+description = "Squoosh converts images to JPEG, WebP, AVIF, JPEG XL or PNG, with a side-by-side preview and quality settings. PNG output goes through OxiPNG, which is lossless. It can also resize and reduce the colour palette. Encoding runs in the browser with WebAssembly, so images are not uploaded."
+categories = ["photos","media"]
+license = "Apache-2.0"
+source = "https://github.com/GoogleChromeLabs/squoosh"
+homepage = "https://squoosh.app"
+alternative_to = ["TinyPNG","Compressor.io"]
+
+[listing.charter]
+cost = "free"
+data = "no-data"
+notes = "Apache-2.0 per the GitHub API. Images are processed in the browser. The official site, squoosh.app, sends a pageview to Google Analytics from any domain it runs on (checked in a browser on 2026-12-05). squoosh.opencult.org is built from commit e8d35e0 with that code limited to squoosh.app, and contacts no other host."
+
+[[access]]
+type = "web"
+url = "https://squoosh.opencult.org/"
+host = "opencult"

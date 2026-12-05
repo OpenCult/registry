@@ -1,19 +1,32 @@
-# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/bentopdf). Review before listing.
+# Compose files imported from Dokploy (Dokploy/templates@508eccf, blueprints/bentopdf).
 schema = "opencult/v0"
 
 [listing]
 id = "bentopdf"
 name = "BentoPDF"
-tagline = "Lightweight PDF conversion microservice that exposes a simple HTTP API for generating PDFs"
-categories = ["documents", "developer-tools", "productivity"]
+tagline = "Merge, split, compress, convert and edit PDFs in your browser"
+description = "BentoPDF merges, splits, compresses, rotates, crops, signs and converts PDFs, and can run OCR and turn Word or Excel files into PDFs. Processing runs in the browser, so files are not uploaded. Some tools download WebAssembly modules from jsDelivr when first used."
+categories = ["documents","productivity"]
 license = "AGPL-3.0"
-source = "https://github.com/alam00000/bentopdf/"
-homepage = "https://bentopdf.com/"
+source = "https://github.com/alam00000/bentopdf"
+homepage = "https://www.bentopdf.com/"
+alternative_to = ["Adobe Acrobat","Smallpdf","iLovePDF"]
 
 [listing.charter]
 cost = "free"
-data = "unreviewed"
-notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+data = "no-data"
+notes = "AGPL-3.0 per the GitHub API. Files are processed in the browser. In a browser test on 2026-12-05 the official site contacted only api.github.com, and bentopdf.opencult.org contacted no other host. OpenCult serves the self-hosted build of v2.8.12 unchanged."
+
+[[access]]
+type = "web"
+url = "https://www.bentopdf.com/"
+host = "BentoPDF"
+
+[[access]]
+type = "web"
+url = "https://bentopdf.opencult.org/"
+host = "opencult"
+label = "Open OpenCult's copy"
 
 [[access]]
 type = "compose"

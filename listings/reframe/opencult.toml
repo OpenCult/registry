@@ -1,0 +1,21 @@
+schema = "opencult/v0"
+
+[listing]
+id = "reframe"
+name = "Reframe"
+tagline = "Trim, crop, resize and convert videos in your browser"
+description = "Reframe resizes videos for Reels, TikTok, Shorts and other formats, and can trim, rotate, change speed, mute, add text or image overlays and adjust colour. It exports MP4, WebM, MKV or GIF. It runs FFmpeg compiled to WebAssembly, downloaded from jsDelivr, so videos are not uploaded."
+categories = ["video","media"]
+license = "MIT"
+source = "https://github.com/reframe-oss/reframe"
+homepage = "https://reframe-os.netlify.app"
+
+[listing.charter]
+cost = "free"
+data = "no-data"
+notes = "MIT per the GitHub API. Videos are processed in the browser. Upstream's README says the official site sends anonymous performance and error data to Datadog unless you opt out in Settings. reframe.opencult.org is built from commit 375a9f3 with no Datadog ID, so that code stays off; it contacted no other host in a browser test on 2026-12-05."
+
+[[access]]
+type = "web"
+url = "https://reframe.opencult.org/"
+host = "opencult"

@@ -1,0 +1,21 @@
+schema = "opencult/v0"
+
+[listing]
+id = "compresslol"
+name = "compress.lol"
+tagline = "Shrink a video to fit Discord's, WhatsApp's or an email size limit, in your browser"
+description = "compress.lol re-encodes a video to a size you choose, with presets for Discord, WhatsApp and email or any size from 1 MB to 2 GB. It measures the result and encodes again if the file is still too big. It can also trim the start or end, mute the sound or keep only the audio. Encoding uses WebCodecs, with ffmpeg.wasm for formats WebCodecs cannot read, so the video is not uploaded."
+categories = ["video","media"]
+license = "Apache-2.0"
+source = "https://github.com/sowahq/compress.lol"
+homepage = "https://compress.lol"
+
+[listing.charter]
+cost = "free"
+data = "no-data"
+notes = "Apache-2.0 per the GitHub API. Videos are processed in the browser. The code adds Umami analytics when PUBLIC_UMAMI_WEBSITE_ID is set, and the official site's wrangler.jsonc sets it. compresslol.opencult.org is built from v2.1.0 without that variable; in a browser test on 2026-12-05 it contacted only cdnjs.cloudflare.com, for a flag icon."
+
+[[access]]
+type = "web"
+url = "https://compresslol.opencult.org/"
+host = "opencult"

@@ -1,19 +1,25 @@
-# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/it-tools). Review before listing.
+# Compose files imported from Dokploy (Dokploy/templates@508eccf, blueprints/it-tools).
 schema = "opencult/v0"
 
 [listing]
 id = "it-tools"
 name = "IT Tools"
-tagline = "A collection of handy online it-tools for developers"
-categories = ["developer-tools", "productivity"]
+tagline = "Small tools for developers: encoders, generators, converters and formatters"
+description = "IT Tools collects small developer utilities in one page: UUID and token generators, hash and Base64 tools, JSON, YAML and SQL formatters, JWT and URL parsers, colour and date converters, and more. Everything runs in the browser."
+categories = ["developer-tools","productivity"]
 license = "GPL-3.0"
 source = "https://github.com/CorentinTh/it-tools"
 homepage = "https://it-tools.tech"
 
 [listing.charter]
 cost = "free"
-data = "unreviewed"
-notes = "Imported from Dokploy. License GPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+data = "no-data"
+notes = "GPL-3.0 per the GitHub API. Everything runs in the browser. The official site, it-tools.tech, sends visits to analytics.thomasset.co and Cloudflare Web Analytics (checked in a browser on 2026-12-05). it-tools.opencult.org serves the v2024.10.22 release build; it includes a Plausible client that is not configured, and it contacted no other host."
+
+[[access]]
+type = "web"
+url = "https://it-tools.opencult.org/"
+host = "opencult"
 
 [[access]]
 type = "compose"
