@@ -59,6 +59,6 @@ A listing may only claim what someone has checked, following the [charter](https
 
 Imported listings start as `unreviewed`, because an import copies how to deploy a tool, not a review of it.
 
-## Third-party content
+## License
 
-Listings imported from Dokploy include files from [Dokploy/templates](https://github.com/Dokploy/templates) under the MIT license. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[MIT](LICENSE). Listings imported from Dokploy include files from [Dokploy/templates](https://github.com/Dokploy/templates), also under the MIT license; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
