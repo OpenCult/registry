@@ -1,0 +1,37 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/picsur). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "picsur"
+name = "Picsur"
+tagline = "Simple, self-hosted image hosting service with an admin interface and Postgres backend"
+categories = ["photos", "media", "databases"]
+license = "AGPL-3.0"
+source = "https://github.com/CaramelFur/picsur"
+homepage = "https://github.com/CaramelFur/picsur"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Picsur on"
+required = true
+
+[env]
+PICSUR_ADMIN_PASSWORD = "${password:32}"
+PICSUR_DB_PASSWORD = "${password:32}"
+PICSUR_JWT_SECRET = "${jwt:jwt_secret}"
+POSTGRES_PASSWORD = "${env.PICSUR_DB_PASSWORD}"
+
+[[domains]]
+service = "picsur"
+port = 8080
+host = "${q.main_domain}"

@@ -1,0 +1,40 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/vikunja). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "vikunja"
+name = "Vikunja"
+tagline = "Open-source to-do list and task management app"
+categories = ["productivity", "project-management"]
+license = "AGPL-3.0"
+source = "https://github.com/go-vikunja/vikunja"
+homepage = "https://vikunja.io/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Vikunja on"
+required = true
+
+[env]
+VIKUNJA_DATABASE_DATABASE = "vikunja"
+VIKUNJA_DATABASE_HOST = "db"
+VIKUNJA_DATABASE_PASSWORD = "${password:32}"
+VIKUNJA_DATABASE_TYPE = "postgres"
+VIKUNJA_DATABASE_USER = "vikunja"
+VIKUNJA_SERVICE_JWTSECRET = "${jwt:db_password}"
+VIKUNJA_SERVICE_PUBLICURL = "https://${q.main_domain}"
+
+[[domains]]
+service = "vikunja"
+port = 3456
+host = "${q.main_domain}"

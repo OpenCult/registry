@@ -1,0 +1,42 @@
+# Imported from Dokploy (Dokploy/templates@508eccf, blueprints/convertx). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "convertx"
+name = "ConvertX"
+tagline = "Service for converting media files, with optional user registration and file management features"
+categories = ["media", "documents", "video"]
+license = "AGPL-3.0"
+source = "https://github.com/c4illin/ConvertX"
+homepage = "https://github.com/c4illin/ConvertX"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy. License AGPL-3.0 as reported by the GitHub API; cost and data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve ConvertX on"
+required = true
+
+[env]
+ACCOUNT_REGISTRATION = "false"
+ALLOW_UNAUTHENTICATED = "false"
+AUTO_DELETE_EVERY_N_HOURS = "24"
+FFMPEG_ARGS = ""
+HIDE_HISTORY = "false"
+HTTP_ALLOWED = "true"
+JWT_SECRET = "${jwt:32}"
+LANGUAGE = "en"
+WEBROOT = ""
+
+[[domains]]
+service = "convertx"
+port = 3000
+host = "${q.main_domain}"
