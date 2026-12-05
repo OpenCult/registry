@@ -1,0 +1,36 @@
+#:schema https://raw.githubusercontent.com/OpenCult/opencult/main/spec/opencult.schema.json
+# Imported from Dokploy (blueprints/vaultwarden). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "vaultwarden"
+name = "Vaultwarden"
+tagline = "Vaultwarden is a lightweight password manager that works with Bitwarden apps"
+categories = ["open-source"]
+license = "AGPL-3.0"
+source = "https://github.com/dani-garcia/vaultwarden"
+homepage = ""
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy; license checked against GitHub (AGPL-3.0); data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Vaultwarden on"
+required = true
+
+[env]
+DOMAIN = "https://${q.main_domain}"
+SIGNUPS_ALLOWED = "true"
+
+[[domains]]
+service = "vaultwarden"
+port = 80
+host = "${q.main_domain}"

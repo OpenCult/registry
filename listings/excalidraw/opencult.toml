@@ -1,0 +1,32 @@
+#:schema https://raw.githubusercontent.com/OpenCult/opencult/main/spec/opencult.schema.json
+# Imported from Dokploy (blueprints/excalidraw). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "excalidraw"
+name = "Excalidraw"
+tagline = "Excalidraw is an open-source whiteboard tool for sketching hand-drawn-style diagrams"
+categories = ["drawing"]
+license = "MIT"
+source = "https://github.com/excalidraw/excalidraw"
+homepage = "https://excalidraw.com/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy; license checked against GitHub (MIT); data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Excalidraw on"
+required = true
+
+[[domains]]
+service = "excalidraw"
+port = 80
+host = "${q.main_domain}"

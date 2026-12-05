@@ -1,0 +1,45 @@
+name: Validate and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install opencult
+        run: cargo install --locked --git https://github.com/OpenCult/opencult opencult
+      - run: opencult validate listings
+      - name: Check every compose listing resolves
+        run: |
+          for dir in listings/*/; do
+            opencult deploy "$dir" --yes --dry-run --dir "$RUNNER_TEMP/$(basename "$dir")"
+          done
+      - name: Build the index
+        run: |
+          mkdir -p site
+          opencult index listings --out site/index.json
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  pages:
+    if: github.event_name == 'push'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

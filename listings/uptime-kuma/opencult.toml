@@ -1,0 +1,32 @@
+#:schema https://raw.githubusercontent.com/OpenCult/opencult/main/spec/opencult.schema.json
+# Imported from Dokploy (blueprints/uptime-kuma). Review before listing.
+schema = "opencult/v0"
+
+[listing]
+id = "uptime-kuma"
+name = "Uptime Kuma"
+tagline = "Uptime Kuma is an open-source monitoring tool that tracks the uptime of your websites and services"
+categories = ["monitoring"]
+license = "MIT"
+source = "https://github.com/louislam/uptime-kuma"
+homepage = "https://uptime.kuma.pet/"
+
+[listing.charter]
+cost = "free"
+data = "unreviewed"
+notes = "Imported from Dokploy; license checked against GitHub (MIT); data practices not yet reviewed against the charter."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "main_domain"
+type = "domain"
+prompt = "Domain to serve Uptime Kuma on"
+required = true
+
+[[domains]]
+service = "uptime-kuma"
+port = 3001
+host = "${q.main_domain}"
