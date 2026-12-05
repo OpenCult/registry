@@ -1,0 +1,48 @@
+schema = "opencult/v0"
+
+[listing]
+id = "ballast"
+name = "Ballast"
+tagline = "Shows which apps use your memory and clears developer caches safely"
+description = "A RAM monitor and developer cache cleaner. The macOS app is signed and notarized; the Windows build is in beta; on Linux and WSL it runs in the terminal."
+categories = ["monitoring", "developer-tools"]
+license = "MIT"
+source = "https://github.com/Tekcify/ballast"
+homepage = "https://ballast.tekcify.com"
+
+[listing.charter]
+cost = "free"
+data = "no-data"
+notes = "MIT per the GitHub API. No analytics or telemetry code in the source (checked at 6a2fb41). It checks cdn.tekcify.com/ballast/latest.json for updates, which you can turn off in Settings. Downloads are the stable links from its README."
+
+[[access]]
+type = "download"
+
+[[access.assets]]
+os = "macos"
+url = "https://cdn.tekcify.com/ballast/Ballast.dmg"
+label = "Ballast.dmg (Apple silicon or Intel, macOS 14+)"
+
+[[access.assets]]
+os = "windows"
+arch = "x64"
+url = "https://cdn.tekcify.com/ballast/Ballast-windows-x64.exe"
+label = "Ballast-windows-x64.exe (beta)"
+
+[[access.assets]]
+os = "windows"
+arch = "arm64"
+url = "https://cdn.tekcify.com/ballast/Ballast-windows-arm64.exe"
+label = "Ballast-windows-arm64.exe (beta)"
+
+[[access.assets]]
+os = "linux"
+arch = "x64"
+url = "https://cdn.tekcify.com/ballast/Ballast-linux-x64"
+label = "Ballast-linux-x64 (terminal, beta)"
+
+[[access.assets]]
+os = "linux"
+arch = "arm64"
+url = "https://cdn.tekcify.com/ballast/Ballast-linux-arm64"
+label = "Ballast-linux-arm64 (terminal, beta)"

@@ -1,0 +1,21 @@
+schema = "opencult/v0"
+
+[listing]
+id = "fontroom"
+name = "Fontroom"
+tagline = "Previews a font pairing on a real website and mobile app before you write code"
+description = "Puts Google Fonts or your own font files on a full landing page and a phone app at real sizes, or on any website you paste, then gives you the setup code for your stack."
+categories = ["developer-tools"]
+license = "MIT"
+source = "https://github.com/Tekcify/fontroom"
+homepage = "https://fontroom.tekcify.com"
+
+[listing.charter]
+cost = "free"
+data = "disclosed"
+notes = "MIT per the GitHub API. Saved pairings stay in your browser's localStorage. A website you paste is fetched through Fontroom's preview proxy (api/preview.js) to render it, and preview fonts load from Google Fonts. No analytics code in the source (checked at 255fcb1)."
+
+[[access]]
+type = "web"
+url = "https://fontroom.tekcify.com"
+host = "Tekcify"

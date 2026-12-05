@@ -1,0 +1,51 @@
+schema = "opencult/v0"
+
+[listing]
+id = "hushboard"
+name = "Hushboard"
+tagline = "Locks your keyboard while you clean it, with the mouse still working"
+description = "A menu bar and system tray app that locks the keyboard so you can wipe it without typing into whatever is open. Unlock by holding the on-screen button, pressing Ctrl+Alt+U or waiting for the timer."
+categories = ["productivity"]
+license = "MIT"
+source = "https://github.com/Tekcify/hushboard"
+homepage = "https://hushboard.tekcify.com"
+
+[listing.charter]
+cost = "free"
+data = "no-data"
+notes = "MIT per the GitHub API. Per its README nothing you type is stored, logged or sent anywhere. No analytics or telemetry code in the source (checked at 4297dc8). Update checks go to cdn.tekcify.com."
+
+[[access]]
+type = "brew"
+package = "tekcify/tap/hushboard"
+cask = true
+
+[[access]]
+type = "download"
+
+[[access.assets]]
+os = "macos"
+arch = "universal"
+url = "https://cdn.tekcify.com/hushboard/Hushboard.dmg"
+
+[[access.assets]]
+os = "windows"
+arch = "x64"
+url = "https://cdn.tekcify.com/hushboard/Hushboard-x64-setup.exe"
+
+[[access.assets]]
+os = "linux"
+arch = "amd64"
+url = "https://github.com/Tekcify/hushboard/releases/download/v1.1.0/Hushboard_1.1.0_amd64.deb"
+label = "Hushboard_1.1.0_amd64.deb (Debian and Ubuntu)"
+
+[[access.assets]]
+os = "linux"
+arch = "x86_64"
+url = "https://github.com/Tekcify/hushboard/releases/download/v1.1.0/Hushboard-1.1.0-1.x86_64.rpm"
+label = "Hushboard-1.1.0-1.x86_64.rpm (Fedora and openSUSE)"
+
+[[access.assets]]
+os = "linux"
+arch = "amd64"
+url = "https://github.com/Tekcify/hushboard/releases/download/v1.1.0/Hushboard_1.1.0_amd64.AppImage"

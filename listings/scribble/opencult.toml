@@ -1,0 +1,42 @@
+schema = "opencult/v0"
+
+[listing]
+id = "scribble"
+name = "Scribble"
+tagline = "An infinite whiteboard for desktop, with shared drawing rooms"
+description = "A cross-platform infinite canvas built with .NET, Avalonia and SkiaSharp. Freeform, shapes, text and images; drawing, saving and recovery work offline, and rooms let several people draw together through a Scribble server."
+categories = ["drawing"]
+license = "GPL-3.0"
+source = "https://github.com/TruePadawan/Scribble"
+
+[listing.charter]
+cost = "free"
+data = "no-data"
+notes = "GPL-3.0 per the GitHub API. Local drawing works offline; shared rooms connect to the Scribble.Server address you set in appsettings.json. No analytics or telemetry code in the source (checked at 9eaf2f7). Beta release v0.4.1-beta; the Linux builds need the .NET 10 runtime per its README."
+
+[[access]]
+type = "download"
+
+[[access.assets]]
+os = "windows"
+arch = "x64"
+url = "https://github.com/TruePadawan/Scribble/releases/download/v0.4.1-beta/Scribble-0.4.1-beta.zip"
+label = "Scribble-0.4.1-beta.zip (portable)"
+
+[[access.assets]]
+os = "linux"
+arch = "amd64"
+url = "https://github.com/TruePadawan/Scribble/releases/download/v0.4.1-beta/scribble_0.4.1-beta_amd64.deb"
+label = "scribble_0.4.1-beta_amd64.deb (Debian and Ubuntu)"
+
+[[access.assets]]
+os = "linux"
+arch = "x86_64"
+url = "https://github.com/TruePadawan/Scribble/releases/download/v0.4.1-beta/scribble-0.4.1-beta.x86_64.rpm"
+label = "scribble-0.4.1-beta.x86_64.rpm (Fedora and openSUSE)"
+
+[[access.assets]]
+os = "linux"
+arch = "x86_64"
+url = "https://github.com/TruePadawan/Scribble/releases/download/v0.4.1-beta/scribble-0.4.1-beta.pkg.tar.zst"
+label = "scribble-0.4.1-beta.pkg.tar.zst (Arch Linux)"

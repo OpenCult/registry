@@ -1,0 +1,19 @@
+schema = "opencult/v0"
+
+[listing]
+id = "nodfix"
+name = "Nodfix"
+tagline = "Checks your Node.js version against official security advisories and updates pinned versions"
+description = "Scans the Node.js runtime you are using and the versions your project declares, recommends a patched release within the same major, and updates supported version pins after you approve."
+categories = ["security", "developer-tools"]
+license = "MIT"
+source = "https://github.com/appdever01/nodfix"
+
+[listing.charter]
+cost = "free"
+data = "no-data"
+notes = "MIT per the GitHub API and npm. Offline-first per its README. No analytics or telemetry code in the source (checked at 8d4bbf9)."
+
+[[access]]
+type = "npx"
+package = "nodfix"

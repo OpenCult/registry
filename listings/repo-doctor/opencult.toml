@@ -1,0 +1,33 @@
+schema = "opencult/v0"
+
+[listing]
+id = "repo-doctor"
+name = "Repo Doctor"
+tagline = "Explains why a cloned Node.js or Python project won't run locally"
+description = "Checks declared runtime versions, required environment variables and configured ports, and says what to fix. Normal checks read the project without running its scripts or changing files."
+categories = ["developer-tools"]
+license = "MIT"
+source = "https://github.com/appdever01/repo-doctor"
+
+[listing.charter]
+cost = "free"
+data = "no-data"
+notes = "MIT per the GitHub API. Works offline per its README. No analytics or telemetry code in the source (checked at bcf2a1f). Downloads are the v0.2.0 release; each has a .sha256 file beside it."
+
+[[access]]
+type = "download"
+
+[[access.assets]]
+os = "macos"
+arch = "aarch64"
+url = "https://github.com/appdever01/repo-doctor/releases/download/v0.2.0/repo-doctor-0.2.0-aarch64-apple-darwin.tar.gz"
+
+[[access.assets]]
+os = "linux"
+arch = "x86_64"
+url = "https://github.com/appdever01/repo-doctor/releases/download/v0.2.0/repo-doctor-0.2.0-x86_64-unknown-linux-gnu.tar.gz"
+
+[[access.assets]]
+os = "linux"
+arch = "aarch64"
+url = "https://github.com/appdever01/repo-doctor/releases/download/v0.2.0/repo-doctor-0.2.0-aarch64-unknown-linux-gnu.tar.gz"

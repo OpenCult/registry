@@ -1,0 +1,42 @@
+schema = "opencult/v0"
+
+[listing]
+id = "coolify-uptime-monitor"
+name = "Coolify Uptime Monitor"
+tagline = "Webhook alerts when an app, service or database on your Coolify server goes down"
+description = "Polls every resource on a Coolify instance through its API and sends an alert when one goes down, and again when it recovers. Runs as its own container so it stays up when what it watches does not."
+categories = ["monitoring"]
+license = "MIT"
+source = "https://github.com/appdever01/coolify-uptime-monitor"
+
+[listing.charter]
+cost = "free"
+data = "no-data"
+notes = "MIT per the GitHub API. Talks only to your Coolify API and the webhook you set. No analytics or telemetry code in the source (checked at 984e5bf). Email alerts are off in this recipe; they need SMTP settings."
+
+[[access]]
+type = "compose"
+file = "docker-compose.yml"
+
+[[questions]]
+id = "coolify_base_url"
+type = "url"
+prompt = "Address of your Coolify instance"
+help = "For example https://coolify.example.com"
+required = true
+env = "COOLIFY_BASE_URL"
+
+[[questions]]
+id = "coolify_token"
+type = "secret"
+prompt = "Coolify API token"
+help = "Create one in Coolify under Keys & Tokens. Read access is enough."
+required = true
+env = "COOLIFY_TOKEN"
+
+[[questions]]
+id = "alert_webhook_url"
+type = "url"
+prompt = "Webhook to send alerts to"
+required = true
+env = "ALERT_WEBHOOK_URL"

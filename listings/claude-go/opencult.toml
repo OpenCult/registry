@@ -1,0 +1,42 @@
+schema = "opencult/v0"
+
+[listing]
+id = "claude-go"
+name = "claude-go"
+tagline = "Switches Claude Code to another of your accounts when one reaches its usage limit"
+description = "Stops Claude Code when the current account reaches its usage limit, restarts it on another signed-in account with --resume, and tells you in one line. Each account signs in through the real claude auth login."
+categories = ["ai", "developer-tools"]
+license = "MIT"
+source = "https://github.com/Svector-anu/claude-go"
+
+[listing.charter]
+cost = "free"
+data = "no-data"
+notes = "MIT per the GitHub API. Per its README no tokens pass through it; it only decides which account runs. No analytics or telemetry code in the source (checked at fd7a638)."
+
+[[access]]
+type = "brew"
+package = "Svector-anu/tap/claude-go"
+
+[[access]]
+type = "download"
+
+[[access.assets]]
+os = "macos"
+arch = "arm64"
+url = "https://github.com/Svector-anu/claude-go/releases/latest/download/claude-go_darwin_arm64.tar.gz"
+
+[[access.assets]]
+os = "macos"
+arch = "amd64"
+url = "https://github.com/Svector-anu/claude-go/releases/latest/download/claude-go_darwin_amd64.tar.gz"
+
+[[access.assets]]
+os = "linux"
+arch = "amd64"
+url = "https://github.com/Svector-anu/claude-go/releases/latest/download/claude-go_linux_amd64.tar.gz"
+
+[[access.assets]]
+os = "linux"
+arch = "arm64"
+url = "https://github.com/Svector-anu/claude-go/releases/latest/download/claude-go_linux_arm64.tar.gz"

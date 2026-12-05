@@ -1,0 +1,20 @@
+schema = "opencult/v0"
+
+[listing]
+id = "vibe-to-ship"
+name = "vibe-to-ship"
+tagline = "An agent skill that checks build, tests and scope before a coding agent calls work done"
+description = "Adds a boot, triage, act, verify and learn loop to Claude Code, OpenCode, Cursor and other agents, backed by shell scripts that check the repository instead of trusting what the agent reports."
+categories = ["ai", "developer-tools"]
+license = "MIT"
+source = "https://github.com/sighlars/vibe-to-ship"
+homepage = "https://www.openlotus.io/vibe-to-ship"
+
+[listing.charter]
+cost = "free"
+data = "no-data"
+notes = "MIT per the GitHub API. No account, API key or cloud per its README; the scripts are plain POSIX shell. No analytics or telemetry code in the source (checked at 76e7586)."
+
+[[access]]
+type = "skill"
+repo = "https://github.com/sighlars/vibe-to-ship"

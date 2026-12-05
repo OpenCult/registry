@@ -1,0 +1,28 @@
+schema = "opencult/v0"
+
+[listing]
+id = "scout"
+name = "Scout"
+tagline = "Browser automation in one small Rust binary with an authenticated HTTP API"
+description = "Fetches a page, parses the DOM, runs the page's JavaScript in a sandboxed engine, fills forms, returns structured fields and takes screenshots. Starts in milliseconds and idles around five megabytes, with no Chromium download."
+categories = ["automation", "developer-tools"]
+license = "MIT"
+source = "https://github.com/GraphicMiles/Scout"
+
+[listing.charter]
+cost = "free"
+data = "no-data"
+notes = "MIT per the GitHub API. A runtime you run yourself; it fetches only the pages you send it. No analytics or telemetry code in the source (checked at 702b6fd). Release binaries cover macOS on Apple silicon and Linux x64."
+
+[[access]]
+type = "download"
+
+[[access.assets]]
+os = "macos"
+arch = "arm64"
+url = "https://github.com/GraphicMiles/Scout/releases/latest/download/scout-darwin-arm64"
+
+[[access.assets]]
+os = "linux"
+arch = "x64"
+url = "https://github.com/GraphicMiles/Scout/releases/latest/download/scout-linux-x64"

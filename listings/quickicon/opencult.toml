@@ -1,0 +1,43 @@
+schema = "opencult/v0"
+
+[listing]
+id = "quickicon"
+name = "QuickIcon"
+tagline = "Turns SVG files into typed React components from your clipboard, a file or a URL"
+description = "Converts an SVG from the clipboard, a local file or a remote URL into a React component with TypeScript support, camelCased attributes and size and colour props."
+categories = ["developer-tools"]
+license = "MIT"
+source = "https://github.com/azeezabass2005/quickicon"
+
+[listing.charter]
+cost = "free"
+data = "no-data"
+notes = "MIT per the GitHub API. Fetches a remote SVG only when you give it a URL. No analytics or telemetry code in the source (checked at 1224f0a)."
+
+[[access]]
+type = "download"
+
+[[access.assets]]
+os = "macos"
+arch = "aarch64"
+url = "https://github.com/azeezabass2005/quickicon/releases/latest/download/quickicon-macos-aarch64.tar.gz"
+
+[[access.assets]]
+os = "macos"
+arch = "x86_64"
+url = "https://github.com/azeezabass2005/quickicon/releases/latest/download/quickicon-macos-x86_64.tar.gz"
+
+[[access.assets]]
+os = "windows"
+arch = "x86_64"
+url = "https://github.com/azeezabass2005/quickicon/releases/latest/download/quickicon-windows-x86_64.exe.zip"
+
+[[access.assets]]
+os = "linux"
+arch = "x86_64"
+url = "https://github.com/azeezabass2005/quickicon/releases/latest/download/quickicon-linux-x86_64.tar.gz"
+
+[[access.assets]]
+os = "linux"
+arch = "aarch64"
+url = "https://github.com/azeezabass2005/quickicon/releases/latest/download/quickicon-linux-aarch64.tar.gz"
